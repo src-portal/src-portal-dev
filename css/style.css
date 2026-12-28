@@ -1,0 +1,4266 @@
+*{box-sizing:border-box}:root{--bg:#f4f6f8;--charcoal:#24262a;--blue:#0f5fc8;--blue-soft:#eaf3ff;--green:#1f9d55;--yellow:#f0b429;--red:#d64545;--text:#1f2933;--muted:#687385;--card:#fff;--border:#d9e2ec;--shadow:0 12px 30px rgba(31,41,51,.12)}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Yu Gothic",sans-serif;background:var(--bg);color:var(--text)}button{font:inherit}.hidden{display:none!important}.app-shell{width:100%;max-width:480px;min-height:100vh;margin:0 auto;background:var(--bg)}.app-header{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:linear-gradient(135deg,var(--charcoal),#111318);color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.22)}.brand-area{display:flex;align-items:center;gap:12px;min-width:0}.logo-box{display:grid;place-items:center;width:54px;height:54px;padding:5px;background:#fff;border-radius:14px;flex:0 0 auto}.src-logo{width:100%;height:100%;object-fit:contain}.portal-title{font-weight:900;font-size:18px;letter-spacing:.02em;white-space:nowrap}.portal-subtitle{margin-top:3px;font-size:11px;color:rgba(255,255,255,.8);white-space:nowrap}.beta-label{display:inline-block;margin-left:4px;padding:1px 7px 2px;border-radius:999px;background:var(--blue);color:#fff;font-size:12px;vertical-align:middle}.help-button{border:1px solid rgba(255,255,255,.25);border-radius:999px;background:rgba(255,255,255,.12);color:#fff;padding:8px 10px;font-size:13px}.main-content{padding:14px}.connection-card,.user-card,.notice-card,.next-card,.reminder-card,.event-switch-card,.event-info-card,.calendar-card,.detail-card{margin-bottom:14px;padding:16px;border-radius:22px;background:var(--card);box-shadow:var(--shadow)}.connection-card{padding:10px 14px;font-weight:900;color:var(--muted)}.connection-card.online{color:var(--green)}.connection-card.offline{color:var(--red)}.user-card{display:flex;align-items:center;justify-content:space-between;padding:12px 14px}.small-label{font-size:12px;color:var(--muted);font-weight:700}.current-user{margin-top:2px;font-size:18px;font-weight:900}.small-button{border:0;border-radius:999px;background:#eef2f7;color:var(--charcoal);padding:8px 12px;font-weight:800}.notice-card h2,.calendar-card h2{margin:0;font-size:18px}.notice-card p{margin:10px 0 0;color:var(--muted);line-height:1.6}.section-label{color:var(--blue);font-weight:900;font-size:14px}.next-plan-empty{margin-top:8px;color:var(--muted);font-weight:800}.next-plan-item{margin-top:8px;padding:13px;border-radius:16px;background:var(--blue-soft);font-weight:900;line-height:1.65}.event-switch-card{padding:10px}.event-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.event-tab{border:0;border-radius:18px;padding:14px 8px;background:#eef2f7;color:#52606d;font-weight:900}.event-tab.active{background:linear-gradient(135deg,var(--blue),#0b4fa4);color:white;box-shadow:0 8px 18px rgba(15,95,200,.28);transform:translateY(-1px)}.event-info-card h1{margin:0 0 6px;font-size:22px;line-height:1.2}.event-summary{margin:0 0 14px;color:var(--muted);font-weight:700}.event-main-info{display:grid;gap:8px;margin-bottom:14px;padding:13px;border-radius:16px;background:#f7f9fb;font-weight:900}.rule-strip{padding:13px;border-radius:16px;background:var(--blue-soft);border:1px solid #cfe3ff}.rule-title{font-size:12px;color:var(--muted);font-weight:800}.rule-value{margin-top:4px;font-size:16px;font-weight:900;color:var(--charcoal)}.calendar-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.month-button{width:44px;height:44px;border:0;border-radius:14px;background:var(--charcoal);color:#fff;font-size:28px;line-height:1}.weekday-row,.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr)}.weekday-row{margin-bottom:8px;color:var(--muted);font-size:12px;font-weight:700;text-align:center}.calendar-grid{gap:6px}.day-cell{min-height:56px;border:1px solid var(--border);border-radius:14px;background:#fff;padding:6px 4px;text-align:center;color:var(--text);cursor:pointer}.day-cell.empty{background:transparent;border:0;cursor:default}.day-cell.disabled{opacity:.35;background:#f7f9fb}.day-number{display:block;font-weight:900;font-size:15px}.day-note{display:block;margin-top:3px;font-size:11px;color:var(--muted)}.day-cell.today{border:2px solid var(--blue);background:var(--blue-soft)}.day-cell.one{border-color:#cfd8e3;background:#f7f9fb}.day-cell.warn{border-color:rgba(240,180,41,.65);background:#fff8e6}.day-cell.confirmed{border-color:rgba(31,157,85,.45);background:#e9f8ef}.day-cell.cancelled{border-color:rgba(214,69,69,.45);background:#fcebea}.day-cell.me{box-shadow:0 0 0 3px rgba(15,95,200,.22)}.day-cell.one .day-note{color:#52606d;font-weight:900}.day-cell.warn .day-note{color:#a66b00;font-weight:900}.day-cell.confirmed .day-note{color:var(--green);font-weight:900}.day-cell.cancelled .day-note{color:var(--red);font-weight:900}.calendar-legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;color:var(--muted);font-size:12px}.dot{display:inline-block;width:10px;height:10px;margin-right:4px;border-radius:999px}.dot-today{background:var(--blue)}.dot-one{background:#9aa5b1}.dot-warning{background:var(--yellow)}.dot-confirmed{background:var(--green)}.dot-cancelled{background:var(--red)}.dot-me{background:#b6d4ff}.back-button{border:0;background:#eef2f7;color:var(--charcoal);border-radius:999px;padding:10px 14px;font-weight:900}.detail-date{margin-top:18px;font-size:26px;font-weight:900}.detail-event{margin-top:8px;color:var(--blue);font-weight:900}.detail-time,.detail-place{margin-top:3px;color:var(--muted);font-weight:800}.progress-box{margin-top:18px;padding:14px;border-radius:18px;background:var(--blue-soft)}.progress-text{font-weight:900;font-size:18px}.progress-bar{height:10px;margin-top:10px;background:#cfe3ff;border-radius:999px;overflow:hidden}.progress-fill{height:100%;width:0;background:var(--blue);border-radius:999px;transition:.25s}.progress-box.confirmed{background:#e9f8ef}.progress-box.confirmed .progress-fill{background:var(--green)}.progress-box.cancelled{background:#fcebea}.progress-box.cancelled .progress-fill{background:var(--red)}.event-message{margin-top:12px;padding:12px;border-radius:16px;background:#fff4d6;font-weight:800;line-height:1.5}.participants-box{margin-top:18px}.participants-box h2{font-size:18px}.participant-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}.participant-list li{padding:10px 12px;border-radius:14px;background:#f7f9fb;font-weight:800}.participant-list li.me{background:var(--blue-soft);color:#0b4fa4}.empty-message{color:var(--muted);font-weight:700}.action-box{margin-top:16px}.my-status{font-weight:800;color:var(--muted)}.primary-button,.secondary-button{width:100%;border:0;border-radius:16px;padding:14px 16px;font-weight:900;margin-top:10px}.primary-button{background:var(--blue);color:#fff}.secondary-button{background:#fcebea;color:var(--red)}.app-footer{padding:18px 14px 28px;text-align:center;color:var(--muted);font-size:12px}.credit{margin-top:4px;opacity:.75}.modal-overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.45)}.modal-card{width:min(92vw,420px);max-height:90vh;overflow:auto;padding:18px;border-radius:24px;background:#fff;box-shadow:0 20px 70px rgba(0,0,0,.35)}.dialog-header{display:flex;align-items:center;justify-content:space-between}.dialog-header h2,.modal-card h2{margin:0}.dialog-header button{width:38px;height:38px;border:0;border-radius:999px;background:var(--charcoal);color:#fff;font-size:24px}.setup-text{color:var(--muted);font-weight:700;line-height:1.6}.name-button-grid{display:grid;gap:10px;margin-top:14px}.name-choice-button{width:100%;border:1px solid var(--border);border-radius:16px;background:#fff;color:var(--text);padding:14px 16px;font-weight:900;text-align:left}.help-list{padding-left:22px;line-height:1.7}@media(max-width:360px){.portal-title{font-size:16px}.portal-subtitle{font-size:10px}.logo-box{width:48px;height:48px}.help-button{padding:7px 8px;font-size:12px}.day-cell{min-height:50px}}
+
+.version-admin-trigger{border:0;background:transparent;color:var(--muted);font:inherit;padding:0}
+.admin-input{width:100%;padding:13px;border:1px solid var(--border);border-radius:14px;background:#fff;margin:10px 0 4px;font-size:18px}
+.admin-error{color:var(--red);font-weight:900;margin:8px 0 0}
+.admin-menu-list{display:grid;gap:10px;margin:14px 0}
+.admin-menu-button{width:100%;border:1px solid var(--border);border-radius:16px;background:#fff;color:var(--text);padding:14px 16px;font-weight:900;text-align:left}
+.admin-menu-button:disabled{opacity:.45;background:#f7f9fb}
+
+.member-admin-list{display:grid;gap:8px;margin:14px 0}
+.member-admin-item{padding:11px 12px;border-radius:14px;background:#f7f9fb;font-weight:900}
+.invite-preview-box{margin-top:12px;padding:14px;border-radius:16px;background:var(--blue-soft);font-weight:900;line-height:1.7}
+
+/* Ver.0.6.4: Firebase接続表示は通常非表示 */
+.connection-card{display:none!important}
+
+/* Ver.0.7.1: 通常画面のユーザー変更ボタンは非表示 */
+#changeUserButton{
+  display:none!important;
+}
+
+/* Ver.0.7.2: メンバー管理 */
+.member-add-box{margin:14px 0;padding:14px;border-radius:16px;background:#f7f9fb;border:1px solid var(--border)}
+.member-add-title{font-weight:900;margin-bottom:8px}
+.admin-check-label{display:flex;align-items:center;gap:8px;margin:8px 0 4px;color:var(--muted);font-weight:800}
+.member-admin-item{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.member-admin-main{font-weight:900}
+.member-admin-sub{margin-top:3px;font-size:12px;color:var(--muted);font-weight:800}
+.member-admin-badge{flex:0 0 auto;padding:4px 8px;border-radius:999px;background:var(--blue-soft);color:var(--blue);font-size:12px;font-weight:900}
+
+/* Ver.0.7.3: Build表示・メンバー切替 */
+.build-info{margin-top:4px;color:var(--muted);font-size:11px;font-weight:800}
+.member-admin-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.member-toggle-button{border:1px solid var(--border);border-radius:999px;background:#fff;color:var(--text);padding:6px 8px;font-size:12px;font-weight:900}
+.member-toggle-button.on{background:var(--blue-soft);color:var(--blue);border-color:#cfe3ff}
+.member-toggle-button.off{background:#fcebea;color:var(--red);border-color:rgba(214,69,69,.35)}
+
+/* Ver.0.7.4: メンバー編集・並び替え */
+.member-admin-item{align-items:flex-start}
+.member-admin-actions{min-width:112px}
+.member-edit-box{width:100%;margin-top:10px;padding:12px;border-radius:14px;background:#fff;border:1px solid var(--border)}
+.member-edit-row{display:grid;gap:8px;margin-top:8px}
+.member-edit-row input[type="text"]{width:100%;padding:11px;border:1px solid var(--border);border-radius:12px;font:inherit}
+.member-edit-checks{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0;color:var(--muted);font-weight:800}
+.member-small-button{border:1px solid var(--border);border-radius:999px;background:#fff;color:var(--text);padding:6px 8px;font-size:12px;font-weight:900}
+.member-small-button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+.member-order-buttons{display:flex;gap:6px}
+.member-admin-card-left{flex:1 1 auto;min-width:0}
+
+/* Ver.0.8.0: イベント管理 */
+.event-admin-box{margin:14px 0;padding:14px;border-radius:16px;background:#f7f9fb;border:1px solid var(--border)}
+.admin-form-label{display:block;margin-top:10px;color:var(--muted);font-size:12px;font-weight:900}
+.admin-textarea{min-height:78px;resize:vertical}
+.event-admin-list{display:grid;gap:8px;margin:14px 0}
+.event-admin-item{padding:11px 12px;border-radius:14px;background:#f7f9fb;font-weight:900}
+.event-admin-title{font-weight:900}
+.event-admin-sub{margin-top:4px;color:var(--muted);font-size:12px;font-weight:800;line-height:1.5}
+.event-status-badge{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:999px;background:var(--blue-soft);color:var(--blue);font-size:11px;font-weight:900}
+.event-status-badge.cancelled{background:#fcebea;color:var(--red)}
+
+/* Ver.0.8.1: 通常画面の次回イベント表示 */
+.next-event-card{
+  margin-bottom:14px;
+  padding:16px;
+  border-radius:22px;
+  background:var(--card);
+  box-shadow:var(--shadow);
+}
+.next-event-empty{
+  margin-top:8px;
+  color:var(--muted);
+  font-weight:800;
+}
+.next-event-item{
+  margin-top:8px;
+  padding:14px;
+  border-radius:16px;
+  background:var(--blue-soft);
+  font-weight:900;
+  line-height:1.7;
+}
+.next-event-title{
+  font-size:18px;
+  color:var(--charcoal);
+}
+.next-event-meta{
+  margin-top:6px;
+  color:var(--muted);
+  font-size:14px;
+  font-weight:800;
+}
+.next-event-memo{
+  margin-top:8px;
+  padding:10px;
+  border-radius:12px;
+  background:#fff;
+  color:var(--muted);
+  font-size:13px;
+  font-weight:800;
+}
+.next-event-cancelled{
+  background:#fcebea;
+}
+.next-event-cancelled .next-event-title{
+  color:var(--red);
+}
+
+/* Ver.0.8.2: イベント編集・削除 */
+.event-admin-actions{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  margin-top:8px;
+}
+.event-edit-box{
+  margin-top:10px;
+  padding:12px;
+  border-radius:14px;
+  background:#fff;
+  border:1px solid var(--border);
+}
+.event-edit-box .admin-input{
+  margin:5px 0 8px;
+}
+.event-small-button{
+  border:1px solid var(--border);
+  border-radius:999px;
+  background:#fff;
+  color:var(--text);
+  padding:6px 9px;
+  font-size:12px;
+  font-weight:900;
+}
+.event-small-button.primary{
+  background:var(--blue);
+  color:#fff;
+  border-color:var(--blue);
+}
+.event-small-button.danger{
+  background:#fcebea;
+  color:var(--red);
+  border-color:rgba(214,69,69,.35);
+}
+
+/* Ver.0.8.3a: カレンダーイベント連携 */
+.day-cell.has-event{position:relative;border-color:#cfe3ff}
+.day-cell.has-event::after{content:"";position:absolute;right:7px;top:7px;width:8px;height:8px;border-radius:999px;background:var(--blue)}
+.day-cell.has-event.run-event::after{background:#1f9d55}
+.day-cell.has-event.cancelled-event::after{background:var(--red)}
+.calendar-event-label{margin-top:4px;font-size:10px;font-weight:900;color:var(--blue);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.event-detail-content{display:grid;gap:10px;margin:12px 0 16px}
+.event-detail-card{padding:14px;border-radius:16px;background:#f7f9fb;border:1px solid var(--border);font-weight:900;line-height:1.7}
+.event-detail-title{font-size:18px;color:var(--charcoal)}
+.event-detail-sub{color:var(--muted);font-size:14px;font-weight:800}
+.event-detail-memo{padding:10px;border-radius:12px;background:#fff;color:var(--muted);font-size:13px;font-weight:800}
+
+/* Ver.0.8.3b: ラン＆ウォーク表示改善 */
+.day-cell.disabled.has-event{
+  opacity:1;
+  color:var(--text);
+  background:#f7fff9;
+  border-color:#b8e6c8;
+}
+.day-cell.disabled.has-event .day-number,
+.day-cell.disabled.has-event .day-note,
+.day-cell.disabled.has-event .calendar-event-label{
+  color:var(--text);
+  opacity:1;
+}
+.day-cell.run-event .calendar-event-label{
+  color:#147a3d;
+}
+.day-cell.has-event .calendar-event-label{
+  display:block;
+  margin-top:5px;
+  padding:2px 5px;
+  border-radius:999px;
+  background:#fff;
+  color:var(--blue);
+  font-size:10px;
+  font-weight:900;
+}
+.day-cell.disabled.has-event::after{
+  opacity:1;
+}
+
+/* Ver.0.8.4: events完全統一 */
+.day-cell.no-event{
+  opacity:.42;
+  background:#f3f4f6;
+  color:var(--muted);
+  cursor:default;
+}
+.day-cell.no-event:hover{
+  transform:none;
+  box-shadow:none;
+}
+.day-cell.has-event{
+  opacity:1;
+}
+.event-admin-box .secondary-button{
+  width:100%;
+  margin-top:8px;
+}
+
+/* Ver.0.8.5: イベント一覧整理 */
+.event-section-title{margin:16px 0 8px;font-weight:900;color:var(--charcoal)}
+.past-events-details{margin:16px 0;padding:12px;border-radius:16px;background:#f7f9fb;border:1px solid var(--border)}
+.past-events-details summary{cursor:pointer;font-weight:900;color:var(--charcoal);user-select:none}
+.past-events-details[open] summary{margin-bottom:10px}
+.past-events-details .event-admin-list{margin-bottom:0}
+
+/* Ver.0.8.6a: カレンダーUI最終調整 */
+.day-cell{
+  position:relative;
+}
+.day-cell.today{
+  border:3px solid #2563eb;
+  box-shadow:0 0 0 2px rgba(37,99,235,.14);
+}
+.day-number{
+  font-size:17px;
+  font-weight:900;
+  line-height:1.15;
+}
+.my-day-star{
+  display:inline-block;
+  margin-right:1px;
+  font-size:13px;
+  vertical-align:1px;
+}
+.participant-list li.me{
+  background:var(--blue-soft);
+  color:#0b4fa4;
+  font-weight:900;
+}
+
+/* ジム／ラン切替と案内エリアをコンパクト化 */
+.event-switch-card{
+  margin-bottom:8px;
+  padding:6px;
+  border-radius:18px;
+}
+.event-tabs{
+  gap:6px;
+}
+.event-tab{
+  padding:10px 6px;
+  border-radius:14px;
+}
+.event-info-card{
+  margin-bottom:10px;
+  padding:12px 14px;
+  border-radius:18px;
+}
+.event-info-card h1{
+  margin-bottom:3px;
+  font-size:20px;
+}
+.event-summary{
+  margin-bottom:8px;
+  font-size:13px;
+}
+.event-main-info{
+  gap:4px;
+  margin-bottom:8px;
+  padding:9px 11px;
+  border-radius:13px;
+  font-size:14px;
+}
+.rule-strip{
+  padding:9px 11px;
+  border-radius:13px;
+}
+.rule-value{
+  margin-top:2px;
+  font-size:15px;
+}
+
+/* Ver.0.8.6c: UI最終調整・修正版 */
+.day-number{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:0;
+  white-space:nowrap;
+  font-size:17px;
+  font-weight:900;
+  line-height:1;
+}
+.my-day-star{
+  display:inline-block;
+  flex:0 0 auto;
+  margin-right:0;
+  font-size:10px;
+  line-height:1;
+}
+.day-note{
+  margin-top:1px;
+  line-height:1.1;
+}
+.day-cell.run-event::after,
+.day-cell.cancelled-event::after{
+  display:none !important;
+}
+
+/* Ver.0.8.7: お知らせ機能 */
+.announcement-card{margin-bottom:14px;padding:16px;border-radius:22px;background:var(--card);box-shadow:var(--shadow)}
+.announcement-empty{margin-top:8px;color:var(--muted);font-weight:800}
+.announcement-list{display:grid;gap:9px;margin-top:9px}
+.announcement-item{padding:12px;border-radius:15px;background:#fff8e6;border:1px solid #f4d98b}
+.announcement-item-title{font-weight:900;color:var(--charcoal)}
+.announcement-item-body{margin-top:5px;color:var(--muted);font-size:14px;line-height:1.55;white-space:pre-wrap}
+.announcement-admin-box{margin:14px 0;padding:14px;border-radius:16px;background:#f7f9fb;border:1px solid var(--border)}
+.announcement-check-label{display:flex;align-items:center;gap:7px;margin:10px 0;font-weight:900;color:var(--muted)}
+.announcement-admin-list{display:grid;gap:9px;margin:14px 0}
+.announcement-admin-item{padding:12px;border-radius:15px;background:#f7f9fb;border:1px solid var(--border)}
+.announcement-admin-sub{margin-top:5px;color:var(--muted);font-size:13px;line-height:1.5;white-space:pre-wrap}
+.announcement-admin-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.announcement-edit-box{margin-top:10px;padding:12px;border-radius:14px;background:#fff;border:1px solid var(--border)}
+
+/* Ver.0.8.7a: お知らせUI改善 */
+.announcement-card{
+  padding:14px 16px;
+}
+.announcement-list{
+  gap:8px;
+  margin-top:8px;
+}
+.announcement-item{
+  padding:11px 12px;
+}
+.announcement-item-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:10px;
+}
+.announcement-item-title{
+  min-width:0;
+  font-size:16px;
+  line-height:1.35;
+}
+.announcement-item-date{
+  flex:0 0 auto;
+  color:var(--muted);
+  font-size:12px;
+  font-weight:800;
+  white-space:nowrap;
+}
+.announcement-item-body{
+  margin-top:4px;
+}
+
+/* Ver.0.8.8 システム設定 */
+.settings-section{
+  margin:14px 0;
+  padding:14px;
+  border:1px solid var(--border);
+  border-radius:16px;
+  background:#f7f9fb;
+}
+.settings-section h3{margin:0 0 10px}
+.settings-note{
+  margin:8px 0 0;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.5;
+}
+
+/* Ver.0.8.9: 過去日付の誤操作防止 */
+.day-cell.past-day{
+  opacity:.48;
+  filter:grayscale(.25);
+}
+.day-cell.past-day:hover{
+  transform:none;
+}
+
+/* Ver.0.9.0 Smart Dashboard */
+.dashboard-card.dashboard-card-smart{margin-bottom:12px;padding:14px;border-radius:22px;background:#fff;color:#10243e;box-shadow:0 8px 24px rgba(27,49,75,.09)}
+.dashboard-card-smart .dashboard-heading{margin-bottom:12px}
+.dashboard-card-smart .section-label{color:#10243e;font-size:17px;font-weight:950}
+.dashboard-card-smart .dashboard-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.dashboard-card-smart .dashboard-stat{min-width:0;padding:10px 5px 9px;border:1px solid #e7ebf0;border-radius:16px;background:#fff;text-align:center;box-shadow:0 4px 12px rgba(26,47,70,.06)}
+.dashboard-card-smart .dashboard-icon{display:flex;align-items:center;justify-content:center;width:38px;height:38px;margin:0 auto 7px;border-radius:50%;font-size:20px}
+.dashboard-card-smart .members{background:#eaf2ff}.dashboard-card-smart .run{background:#e8f8ef}.dashboard-card-smart .gym{background:#fff1e6}.dashboard-card-smart .news{background:#f2eafe}
+.dashboard-card-smart .dashboard-label{min-height:28px;color:#162238;font-size:10px;font-weight:900;line-height:1.35}
+.dashboard-card-smart .dashboard-value{margin-top:4px;font-size:21px;font-weight:950;line-height:1}
+.dashboard-card-smart .dashboard-stat:nth-child(1) .dashboard-value{color:#2474e5}.dashboard-card-smart .dashboard-stat:nth-child(2) .dashboard-value{color:#20a35a}.dashboard-card-smart .dashboard-stat:nth-child(3) .dashboard-value{color:#ef7a1a}.dashboard-card-smart .dashboard-stat:nth-child(4) .dashboard-value{color:#7852d8}
+.dashboard-card-smart .dashboard-next-event{display:flex;align-items:center;gap:10px;margin-top:10px;padding:11px 12px;border:1px solid #e7ebf0;border-radius:16px;background:#fff;box-shadow:0 4px 12px rgba(26,47,70,.06)}
+.dashboard-card-smart .dashboard-next-icon{font-size:28px}.dashboard-card-smart .dashboard-next-main{min-width:0;flex:1}.dashboard-card-smart .dashboard-next-label{color:#5e6c7d;font-size:11px;font-weight:900}
+.dashboard-card-smart .dashboard-next-value{margin-top:2px;color:#152239;font-size:12px;font-weight:900;line-height:1.35}.dashboard-card-smart .dashboard-next-arrow{color:#1673e6;font-size:28px;line-height:1}
+@media(max-width:420px){.dashboard-card.dashboard-card-smart{padding:12px;border-radius:18px}.dashboard-card-smart .dashboard-grid{gap:6px}.dashboard-card-smart .dashboard-stat{padding:8px 3px;border-radius:14px}.dashboard-card-smart .dashboard-icon{width:34px;height:34px;margin-bottom:5px;font-size:18px}.dashboard-card-smart .dashboard-label{min-height:26px;font-size:9px}.dashboard-card-smart .dashboard-value{font-size:18px}.dashboard-card-smart .dashboard-next-event{padding:9px 10px}.dashboard-card-smart .dashboard-next-icon{font-size:24px}.dashboard-card-smart .dashboard-next-value{font-size:11px}}
+
+/* Ver.0.9.0 Smart Header Fix */
+.app-header.app-header-image{
+  position:relative;
+  top:auto;
+  aspect-ratio:1536 / 476;
+  max-height:none;
+  padding:0;
+  overflow:hidden;
+}
+.header-banner-image{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center;
+  background:#07101c;
+}
+.header-help-button{
+  right:1.5%;
+  bottom:6%;
+  padding:6px 9px;
+  font-size:10px;
+}
+/* Ver.0.9.0d Help Button Position */
+.app-header.app-header-image{position:relative}
+.header-help-button{
+  position:absolute;
+  right:8px;
+  bottom:8px;
+  top:auto;
+  z-index:20;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:30px;
+  padding:6px 10px;
+  border:2px solid #1782ff;
+  border-radius:999px;
+  background:rgba(7,16,28,.92);
+  color:#fff;
+  font-size:10px;
+  font-weight:900;
+  line-height:1;
+  box-shadow:0 4px 12px rgba(0,0,0,.28);
+}
+.header-help-button.hidden{display:none}
+@media(min-width:600px){
+  .header-help-button{right:12px;bottom:12px;min-height:34px;padding:8px 13px;font-size:12px}
+}
+
+/* Ver.0.9.0e */
+.app-header.app-header-image{position:sticky;top:0;z-index:100}
+.dashboard-next-event{width:100%;appearance:none;-webkit-appearance:none;font-family:inherit;color:inherit;text-align:left;cursor:pointer}
+.dashboard-next-event:active{transform:scale(.99)}
+
+/* Ver.0.9.0g Header */
+html,body{
+  margin:0;
+  padding:0;
+}
+body{
+  background:#f4f6f8;
+}
+.app-header.app-header-image{
+  position:sticky;
+  top:0;
+  z-index:100;
+  display:block;
+  width:100%;
+  margin:0;
+  padding:0;
+  overflow:hidden;
+  border-radius:0;
+  background:#07101c;
+  aspect-ratio:1474 / 357;
+}
+.header-banner-image{
+  display:block;
+  width:100%;
+  height:100%;
+  margin:0;
+  padding:0;
+  object-fit:cover;
+  object-position:center;
+}
+/* 画像内の「使い方」ボタン上に透明な実ボタンを重ねる */
+.header-help-button{
+  position:absolute;
+  right:1.2%;
+  bottom:5.5%;
+  top:auto;
+  z-index:20;
+  width:18.5%;
+  height:25%;
+  min-width:86px;
+  min-height:32px;
+  padding:0;
+  border:0;
+  border-radius:999px;
+  background:transparent;
+  color:transparent;
+  font-size:0;
+  box-shadow:none;
+}
+.header-help-button:focus-visible{
+  outline:3px solid rgba(23,130,255,.95);
+  outline-offset:-3px;
+}
+.header-help-button:active{
+  background:rgba(255,255,255,.08);
+}
+
+/* Ver.0.9.0g Crop Fix */
+body{
+  padding-top:4px;
+}
+.app-header.app-header-image{
+  width:100%;
+  margin:0;
+  aspect-ratio:1474 / 392;
+  border-radius:0;
+}
+.header-banner-image{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+}
+
+/* Ver.0.9.0i Dashboard Interaction */
+.dashboard-stat-button{
+  width:100%;
+  appearance:none;
+  -webkit-appearance:none;
+  font-family:inherit;
+  color:inherit;
+  cursor:pointer;
+  transition:transform .1s ease,box-shadow .1s ease;
+}
+.dashboard-stat-button:active{
+  transform:scale(.97);
+  box-shadow:0 2px 7px rgba(26,47,70,.08);
+}
+.dashboard-stat-button:focus-visible{
+  outline:3px solid rgba(23,115,230,.35);
+  outline-offset:2px;
+}
+
+/* Ver.0.9.0m Member Overview */
+.member-overview-modal-card{
+  max-height:min(82vh,720px);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+
+.member-overview-controls{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:8px;
+  margin:0 0 8px;
+  font-size:12px;
+  font-weight:900;
+  color:#5d6a79;
+}
+.member-overview-controls select{
+  min-width:92px;
+  padding:7px 30px 7px 10px;
+  border:1px solid #d8e0e8;
+  border-radius:10px;
+  background:#fff;
+  color:#20324a;
+  font:inherit;
+}
+
+.member-overview-summary{
+  margin:2px 0 10px;
+  color:#5d6a79;
+  font-size:12px;
+  font-weight:900;
+}
+.member-overview-list{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  overflow-y:auto;
+  padding:2px 2px 4px;
+}
+.member-overview-row{
+  display:grid;
+  grid-template-columns:22px minmax(0,1fr) auto;
+  align-items:center;
+  gap:8px;
+  padding:10px 11px;
+  border:1px solid #e6ebf1;
+  border-radius:14px;
+  background:#fff;
+  box-shadow:0 3px 10px rgba(27,49,75,.05);
+}
+.member-today-status{
+  font-size:18px;
+  font-weight:900;
+  text-align:center;
+}
+.member-today-status.joining{color:#1da35a}
+.member-today-status.not-joining{color:#aab3bd}
+.member-overview-main{min-width:0}
+.member-overview-name{
+  color:#13243c;
+  font-size:15px;
+  font-weight:950;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.member-overview-breakdown{
+  display:flex;
+  gap:12px;
+  margin-top:4px;
+  color:#5f6d7d;
+  font-size:11px;
+  font-weight:850;
+}
+.member-overview-total{
+  color:#ef7a1a;
+  font-size:15px;
+  font-weight:950;
+  white-space:nowrap;
+}
+.member-overview-legend{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:5px 10px;
+  margin-top:10px;
+  padding:10px;
+  border-radius:12px;
+  background:#f5f7fa;
+  color:#667384;
+  font-size:10px;
+  font-weight:800;
+}
+.member-overview-note{
+  margin:8px 0 0;
+  color:#8a94a2;
+  font-size:10px;
+  text-align:center;
+}
+.beta-test-label{
+  margin-top:6px;
+  color:#8d98a6;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:.08em;
+}
+
+/* Ver.0.9.0n Member Modal Position */
+#memberOverviewModal,#adminMemberModal{
+  align-items:flex-start;
+  padding-top:var(--member-modal-top,180px);
+  padding-bottom:var(--member-modal-bottom,16px);
+}
+#memberOverviewModal .modal-card,#adminMemberModal .modal-card{
+  max-height:calc(100vh - var(--member-modal-top,180px) - var(--member-modal-bottom,16px));
+}
+#memberOverviewModal .dialog-header,#adminMemberModal .dialog-header{margin-bottom:8px}
+.member-overview-summary{margin-top:0;margin-bottom:10px}
+
+/* Ver.0.9.0r Admin Modal Layout */
+#adminPinModal,
+#adminMenuModal,
+#adminMemberModal,
+#announcementManageModal,
+#eventManageModal,
+#systemSettingsModal,
+#invitePreviewModal{
+  align-items:flex-start;
+  padding-top:var(--member-modal-top,180px);
+  padding-bottom:var(--member-modal-bottom,16px);
+}
+
+.admin-fixed-modal-card{
+  display:flex !important;
+  flex-direction:column !important;
+  overflow:hidden !important;
+  max-height:calc(100vh - var(--member-modal-top,180px) - var(--member-modal-bottom,16px)) !important;
+}
+
+.admin-fixed-modal-card .dialog-header{
+  position:sticky;
+  top:0;
+  z-index:10;
+  flex:0 0 auto;
+  margin:0;
+  padding:4px 0 12px;
+  background:#fff;
+  border-bottom:1px solid #e9eef4;
+}
+
+.admin-fixed-modal-card > .dialog-header ~ *{
+  flex-shrink:0;
+}
+
+/* 管理者メニュー内の一覧だけをスクロール */
+#adminMenuModal .admin-fixed-modal-card{
+  overflow:hidden !important;
+}
+#adminMenuModal .admin-fixed-modal-card > :not(.dialog-header){
+  min-height:0;
+}
+#adminMenuModal .admin-fixed-modal-card{
+  --admin-menu-header-space:58px;
+}
+#adminMenuModal .admin-fixed-modal-card > .dialog-header{
+  flex:0 0 auto;
+}
+#adminMenuModal .admin-fixed-modal-card{
+  padding-bottom:14px;
+}
+#adminMenuModal .admin-menu-list,
+#adminMenuModal .admin-actions,
+#adminMenuModal .menu-list{
+  overflow-y:auto;
+  min-height:0;
+  flex:1 1 auto;
+  overscroll-behavior:contain;
+}
+
+/* 各管理画面はヘッダー以外の内容領域だけをスクロール */
+#adminPinModal .admin-fixed-modal-card,
+#adminMemberModal .admin-fixed-modal-card,
+#announcementManageModal .admin-fixed-modal-card,
+#eventManageModal .admin-fixed-modal-card,
+#systemSettingsModal .admin-fixed-modal-card,
+#invitePreviewModal .admin-fixed-modal-card{
+  overflow-y:auto !important;
+  overscroll-behavior:contain;
+}
+#adminPinModal .admin-fixed-modal-card .dialog-header,
+#adminMemberModal .admin-fixed-modal-card .dialog-header,
+#announcementManageModal .admin-fixed-modal-card .dialog-header,
+#eventManageModal .admin-fixed-modal-card .dialog-header,
+#systemSettingsModal .admin-fixed-modal-card .dialog-header,
+#invitePreviewModal .admin-fixed-modal-card .dialog-header{
+  position:sticky;
+  top:0;
+}
+
+.modal-header-close-button{
+  flex:0 0 auto;
+  width:38px;
+  height:38px;
+  margin-left:auto;
+  border:0;
+  border-radius:50%;
+  background:#f2f5f8;
+  color:#26384d;
+  font-family:inherit;
+  font-size:24px;
+  font-weight:700;
+  line-height:1;
+  cursor:pointer;
+}
+.modal-header-close-button:active{
+  transform:scale(.96);
+  background:#e7edf4;
+}
+
+/* 下部閉じるボタンは表示しない */
+.modal-bottom-close-button{
+  display:none !important;
+}
+
+/* Ver.0.9.0s User Change Modal */
+#setupModal{
+  align-items:flex-start;
+  padding-top:var(--member-modal-top,180px);
+  padding-bottom:var(--member-modal-bottom,16px);
+}
+
+.user-change-fixed-modal-card{
+  display:flex !important;
+  flex-direction:column !important;
+  overflow:hidden !important;
+  max-height:calc(100vh - var(--member-modal-top,180px) - var(--member-modal-bottom,16px)) !important;
+}
+
+.user-change-fixed-modal-card .dialog-header{
+  position:sticky;
+  top:0;
+  z-index:10;
+  flex:0 0 auto;
+  margin:0;
+  padding:4px 0 12px;
+  background:#fff;
+  border-bottom:1px solid #e9eef4;
+}
+
+.user-change-fixed-modal-card .setup-text{
+  flex:0 0 auto;
+  margin:10px 0 8px;
+}
+
+.user-change-fixed-modal-card .name-button-grid{
+  min-height:0;
+  flex:1 1 auto;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  padding:2px 4px 6px 0;
+}
+/* Ver.0.9.0t Compact Admin Modals */
+:root{
+  --admin-modal-max-height:min(
+    72dvh,
+    calc(100dvh - var(--member-modal-top,180px) - 48px)
+  );
+}
+
+/* iPhone SafariのURLバーに隠れない高さへ制限 */
+#adminPinModal .admin-fixed-modal-card,
+#adminMenuModal .admin-fixed-modal-card,
+#adminMemberModal .admin-fixed-modal-card,
+#announcementManageModal .admin-fixed-modal-card,
+#eventManageModal .admin-fixed-modal-card,
+#systemSettingsModal .admin-fixed-modal-card,
+#invitePreviewModal .admin-fixed-modal-card,
+#setupModal .user-change-fixed-modal-card{
+  width:min(92vw,620px);
+  height:auto;
+  max-height:var(--admin-modal-max-height) !important;
+  overflow:hidden !important;
+  display:flex !important;
+  flex-direction:column !important;
+}
+
+/* タイトルと×は常に固定 */
+#adminPinModal .dialog-header,
+#adminMenuModal .dialog-header,
+#adminMemberModal .dialog-header,
+#announcementManageModal .dialog-header,
+#eventManageModal .dialog-header,
+#systemSettingsModal .dialog-header,
+#invitePreviewModal .dialog-header,
+#setupModal .dialog-header{
+  position:sticky;
+  top:0;
+  z-index:20;
+  flex:0 0 auto;
+  margin:0;
+  padding:4px 0 12px;
+  background:#fff;
+  border-bottom:1px solid #e8edf3;
+}
+
+/* 管理者メニュー：リストだけスクロール */
+#adminMenuModal .admin-menu-list{
+  min-height:0;
+  flex:1 1 auto;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  padding-right:4px;
+}
+#adminMenuModal .setup-text{
+  flex:0 0 auto;
+  margin:10px 0 0;
+}
+
+/* ユーザー変更：名前リストだけスクロール */
+#setupModal .setup-text{
+  flex:0 0 auto;
+  margin:10px 0 8px;
+}
+#setupModal .name-button-grid{
+  min-height:0;
+  flex:1 1 auto;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  padding-right:4px;
+}
+
+/* 各管理画面は中央の内容領域だけスクロール */
+#adminPinModal .admin-fixed-modal-card,
+#adminMemberModal .admin-fixed-modal-card,
+#announcementManageModal .admin-fixed-modal-card,
+#eventManageModal .admin-fixed-modal-card,
+#systemSettingsModal .admin-fixed-modal-card,
+#invitePreviewModal .admin-fixed-modal-card{
+  overflow-y:auto !important;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  padding-bottom:12px;
+}
+
+/* システム設定の保存ボタンを常時見える位置へ */
+#systemSettingsModal #saveSystemSettingsButton{
+  position:sticky;
+  bottom:0;
+  z-index:15;
+  flex:0 0 auto;
+  margin-top:12px;
+  padding-top:12px;
+  padding-bottom:12px;
+  background:#1673e6;
+  box-shadow:0 -10px 18px rgba(255,255,255,.96);
+}
+
+/* 保存エラーもボタン直下で確認可能 */
+#systemSettingsModal #systemSettingsError{
+  position:sticky;
+  bottom:0;
+  z-index:14;
+  background:#fff;
+  margin:0;
+  padding:8px 0 2px;
+}
+
+/* 小さいiPhoneではさらに少し短くする */
+@media(max-height:760px){
+  :root{
+    --admin-modal-max-height:min(
+      66dvh,
+      calc(100dvh - var(--member-modal-top,160px) - 54px)
+    );
+  }
+}
+
+/* Ver.0.9.0v Admin Menu Height */
+#adminMenuModal .admin-fixed-modal-card{
+  max-height:min(
+    82dvh,
+    calc(100dvh - var(--member-modal-top,180px) - 24px)
+  ) !important;
+}
+
+#adminMenuModal .admin-menu-list{
+  overflow-y:auto;
+  max-height:none;
+}
+
+@media(max-height:760px){
+  #adminMenuModal .admin-fixed-modal-card{
+    max-height:min(
+      76dvh,
+      calc(100dvh - var(--member-modal-top,160px) - 28px)
+    ) !important;
+  }
+}
+
+/* Ver.0.9.0w Member Legend Fix */
+#memberOverviewModal .member-overview-legend{
+  display:flex !important;
+  flex-direction:column !important;
+  gap:8px !important;
+  grid-template-columns:none !important;
+}
+#memberOverviewModal .member-legend-row{
+  display:flex !important;
+  align-items:center !important;
+  flex-wrap:nowrap !important;
+  gap:16px !important;
+}
+#memberOverviewModal .member-legend-row:first-child{
+  justify-content:space-between;
+}
+#memberOverviewModal .member-legend-row:last-child{
+  justify-content:flex-start;
+}
+#memberOverviewModal .member-legend-row span{
+  white-space:nowrap !important;
+  margin:0 !important;
+}
+
+/* Ver.0.9.0x Legend spacing */
+#memberOverviewModal .member-legend-row:first-child{
+  justify-content:flex-start !important;
+  gap:18px !important;
+}
+
+/* Ver.0.9.0y Public User Change */
+.current-user{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.current-user-emoji{
+  flex:0 0 auto;
+}
+.current-user-name-button{
+  appearance:none;
+  -webkit-appearance:none;
+  border:0;
+  padding:0;
+  margin:0;
+  background:transparent;
+  color:inherit;
+  font:inherit;
+  font-weight:inherit;
+  text-align:left;
+  cursor:pointer;
+}
+.current-user-name-button:active{
+  opacity:.6;
+}
+.compact-confirm-card{
+  width:min(88vw,420px);
+  padding:22px;
+}
+.compact-confirm-card h2{
+  margin:0 0 18px;
+  font-size:18px;
+  line-height:1.45;
+}
+.confirm-actions{
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+}
+.confirm-actions button{
+  min-width:110px;
+  min-height:42px;
+  border-radius:10px;
+  font-family:inherit;
+  font-weight:900;
+}
+#confirmUserChangeButton{
+  border:0;
+  background:#1673e6;
+  color:#fff;
+}
+#cancelUserChangeButton{
+  border:1px solid #d7dee8;
+  background:#fff;
+  color:#38485c;
+}
+
+/* Ver.0.9.1a β Help Content */
+#helpModal .help-content{
+  overflow-y:auto;
+  max-height:62dvh;
+  padding:4px 2px 2px;
+  line-height:1.75;
+}
+#helpModal .help-content p{
+  margin:0 0 16px;
+}
+#helpModal .help-content h3{
+  margin:18px 0 10px;
+  font-size:15px;
+}
+#helpModal .help-steps{
+  margin:0 0 16px;
+  padding-left:1.6em;
+}
+#helpModal .help-steps li{
+  margin-bottom:9px;
+}
+#helpModal .help-future-list{
+  margin:0 0 16px;
+  padding-left:0;
+  list-style:none;
+}
+#helpModal .help-future-list li{
+  margin-bottom:8px;
+}
+/* Ver.0.9.1b β Announcement List */
+#announcementCard{
+  overflow:hidden;
+}
+
+#announcementList{
+  max-height:230px;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  padding-right:4px;
+}
+
+/* 画面が低い場合は少し短くする */
+@media(max-height:760px){
+  #announcementList{
+    max-height:190px;
+  }
+}
+/* Ver.0.9.1c β Help Modal Position */
+#helpModal{
+  align-items:flex-start;
+  padding-top:calc(var(--member-modal-top,180px) + 18px);
+  padding-bottom:16px;
+}
+
+#helpModal .modal-card{
+  max-height:calc(100dvh - var(--member-modal-top,180px) - 50px);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+
+#helpModal .dialog-header{
+  flex:0 0 auto;
+}
+
+#helpModal .help-content{
+  min-height:0;
+  flex:1 1 auto;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+}
+
+/* Ver.0.9.2 β Same-day Status */
+#participantList li{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.participant-name{
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.same-day-status-clickable{
+  cursor:pointer;
+}
+.same-day-status-clickable:active{
+  transform:scale(.99);
+}
+.same-day-status-badge{
+  flex:0 0 auto;
+  padding:5px 9px;
+  border-radius:999px;
+  font-size:11px;
+  font-weight:900;
+  white-space:nowrap;
+}
+.same-day-status-badge.late{
+  background:#e7f8ed;
+  color:#138d45;
+}
+.same-day-status-badge.absent{
+  background:#fde8e8;
+  color:#d43636;
+}
+.same-day-status-badge.leaveEarly{
+  background:#fff0d5;
+  color:#cf7600;
+}
+.same-day-status-card{
+  width:min(88vw,420px);
+}
+.same-day-status-user{
+  margin:6px 0 12px;
+  color:#5f6d7d;
+  font-size:13px;
+  font-weight:850;
+}
+.same-day-status-options{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.same-day-status-options button{
+  min-height:46px;
+  border:1px solid #dfe5ec;
+  border-radius:12px;
+  background:#fff;
+  color:#1e2e42;
+  font-family:inherit;
+  font-size:14px;
+  font-weight:900;
+}
+
+/* Ver.0.9.3 β Month Jump */
+.calendar-title-button{
+  appearance:none;
+  -webkit-appearance:none;
+  border:0;
+  background:transparent;
+  color:inherit;
+  font-family:inherit;
+  font-size:inherit;
+  font-weight:inherit;
+  cursor:pointer;
+  padding:6px 10px;
+  border-radius:10px;
+}
+.calendar-title-button:active{
+  background:#eef4fb;
+  transform:scale(.98);
+}
+.month-jump-card{
+  width:min(88vw,420px);
+}
+.month-jump-fields{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin:8px 0 14px;
+}
+.month-jump-fields label{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  color:#5f6d7d;
+  font-size:12px;
+  font-weight:900;
+}
+.month-jump-fields select{
+  min-height:44px;
+  padding:8px 10px;
+  border:1px solid #dce3eb;
+  border-radius:10px;
+  background:#fff;
+  color:#17283d;
+  font-family:inherit;
+  font-size:15px;
+  font-weight:850;
+}
+.month-jump-current-button{
+  width:100%;
+  min-height:42px;
+  margin-bottom:14px;
+  border:1px solid #cfd9e6;
+  border-radius:10px;
+  background:#f7f9fc;
+  color:#2d5f9a;
+  font-family:inherit;
+  font-weight:900;
+}
+.month-jump-actions{
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+}
+.month-jump-actions button{
+  min-width:110px;
+  min-height:42px;
+  border-radius:10px;
+  font-family:inherit;
+  font-weight:900;
+}
+#cancelMonthJumpButton{
+  border:1px solid #d7dee8;
+  background:#fff;
+  color:#38485c;
+}
+#applyMonthJumpButton{
+  border:0;
+  background:#1673e6;
+  color:#fff;
+}
+
+/* Ver.0.9.3b β Initial Admin Selection */
+.setup-admin-unlock-target{
+  user-select:none;
+  -webkit-user-select:none;
+  touch-action:manipulation;
+}
+#setupAdminUnlockModal .compact-confirm-card{
+  width:min(88vw,420px);
+}
+#setupAdminUnlockModal .admin-pin-label{
+  display:block;
+  margin:8px 0 6px;
+  color:#5f6d7d;
+  font-size:13px;
+  font-weight:900;
+}
+#setupAdminUnlockPin{
+  width:100%;
+  min-height:46px;
+  box-sizing:border-box;
+  border:1px solid #d7dee8;
+  border-radius:10px;
+  padding:10px 12px;
+  font-size:18px;
+  text-align:center;
+}
+#applySetupAdminUnlockButton{
+  width:100%;
+  min-height:46px;
+  margin-top:14px;
+  border:0;
+  border-radius:10px;
+  background:#1673e6;
+  color:#fff;
+  font-family:inherit;
+  font-weight:900;
+}
+
+/* Ver.0.9.4b 招待コード管理 */
+.invite-code-create-row{display:flex;gap:8px;align-items:center;margin:10px 0}
+.invite-code-input{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.08em;font-weight:900}
+.member-invite-info{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px;align-items:center}
+.invite-status-label,.invite-code-label{display:inline-flex;align-items:center;padding:4px 8px;border-radius:999px;font-size:12px;font-weight:900}
+.invite-status-label{background:#eef3f7;color:#334155}
+.invite-code-label{background:#fff;border:1px solid var(--border);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.05em}
+.invite-action-button{background:var(--blue-soft);color:var(--blue)}
+@media(max-width:520px){.invite-code-create-row{align-items:stretch}.invite-code-create-row .member-small-button{white-space:nowrap}.member-admin-actions{min-width:100%;justify-content:flex-start;margin-top:8px}}
+
+
+/* Ver.0.9.4b β mobile member management redesign */
+.member-admin-list{display:grid;gap:10px}
+.member-admin-compact-card{display:block!important;padding:0!important;overflow:hidden;background:#f7f9fb;border:1px solid #e4eaf1}
+.member-admin-summary{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 15px;border:0;background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer}
+.member-admin-summary-text{min-width:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.member-admin-summary .member-admin-main{font-size:16px;line-height:1.35;overflow-wrap:anywhere}
+.member-admin-summary-status{font-size:12px;font-weight:900;color:#475569;white-space:nowrap}
+.member-admin-chevron{flex:0 0 auto;font-size:28px;line-height:1;color:#64748b;transition:transform .18s ease}
+.member-admin-compact-card.open .member-admin-chevron{transform:rotate(90deg)}
+.member-admin-detail{padding:0 14px 14px;border-top:1px solid #e4eaf1;background:#fff}
+.member-admin-meta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.member-admin-meta-grid>div{min-width:0;padding:10px;border-radius:12px;background:#f7f9fb}
+.member-admin-meta-grid span{display:block;margin-bottom:3px;font-size:11px;color:var(--muted);font-weight:900}
+.member-admin-meta-grid strong{display:block;font-size:14px;overflow-wrap:anywhere}
+.member-code-value{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.04em}
+.member-detail-actions{display:flex;gap:8px;flex-wrap:wrap}
+.member-detail-actions .member-small-button,.member-detail-actions .member-toggle-button{min-height:42px;padding:9px 12px}
+.member-detail-primary-actions{margin-bottom:10px}
+.member-detail-primary-actions>*{flex:1 1 150px}
+.member-detail-secondary-actions{padding-top:10px;border-top:1px solid #edf1f5}
+.member-detail-secondary-actions>*{flex:1 1 110px}
+.member-order-button{white-space:nowrap}
+.member-admin-detail .member-edit-box{margin:0 0 10px}
+@media(max-width:520px){
+  .member-add-box{padding:13px}
+  .member-admin-summary{padding:13px 12px}
+  .member-admin-summary-text{display:block}
+  .member-admin-summary-status{margin-top:4px}
+  .member-admin-meta-grid{grid-template-columns:1fr 1fr}
+  .member-admin-meta-grid>div:last-child{grid-column:1/-1}
+  .member-detail-actions{display:grid;grid-template-columns:1fr 1fr}
+  .member-detail-primary-actions>*{width:100%}
+  .member-detail-secondary-actions>*{width:100%}
+  .member-detail-secondary-actions .member-small-button:first-child{grid-column:1/-1}
+}
+
+
+/* Ver.0.9.4c: 招待コード初回認証 */
+.invite-auth-modal-card{max-width:520px}
+.invite-auth-code-input{font-size:1.35rem;font-weight:800;letter-spacing:.12em;text-align:center;text-transform:uppercase}
+#confirmInviteAuthButton:disabled{opacity:.65;cursor:wait}
+@media (max-width:600px){
+  .invite-auth-modal-card{width:calc(100% - 28px);padding:22px 18px}
+  .invite-auth-code-input{font-size:1.2rem;min-height:52px}
+}
+
+/* Ver.0.9.4d: 招待コード入力案内 */
+.invite-auth-help{margin:7px 0 12px;color:var(--muted);font-size:.9rem;line-height:1.55}
+.invite-auth-help strong{color:var(--blue)}
+
+
+/* Ver.1.0.0 Official Release */
+.next-event-card-button{cursor:pointer;transition:transform .1s ease,box-shadow .1s ease}
+.next-event-card-button:active{transform:scale(.99)}
+.next-event-card-button:focus-visible{outline:3px solid rgba(23,115,230,.35);outline-offset:2px}
+.next-event-card-button .next-event-item{pointer-events:none}
+.help-content{line-height:1.7}
+.help-section{margin:0 0 18px}
+.help-section h3{margin:0 0 8px;color:var(--charcoal)}
+.help-section p{margin:0;color:var(--muted);font-weight:700}
+.help-details{margin:10px 0;border:1px solid var(--border);border-radius:16px;background:#f7f9fb;overflow:hidden}
+.help-details summary{padding:13px 14px;cursor:pointer;font-weight:900;color:var(--charcoal);list-style:none}
+.help-details summary::-webkit-details-marker{display:none}
+.help-details summary::after{content:"＋";float:right;color:var(--blue)}
+.help-details[open] summary::after{content:"−"}
+.help-document{padding:0 14px 14px;color:var(--muted);font-size:13px;font-weight:700}
+.help-document h4{margin:2px 0 8px;color:var(--charcoal)}
+.help-document p{margin:8px 0}
+.help-document ul{margin:8px 0;padding-left:20px}
+.help-document-date{text-align:right;font-size:11px}
+.footer-product-name{font-size:14px;font-weight:900;color:var(--charcoal)}
+.official-release-label{margin-top:4px;color:var(--blue);font-size:12px;font-weight:900;letter-spacing:.05em}
+.release-date{margin-top:2px;font-size:11px;font-weight:800}
+
+
+/* Ver.1.3.0: Dashboard次回イベント・みんなの伝言板 */
+.dashboard-card-smart .next-event{background:#e9f7f6}
+.dashboard-next-event-content{display:flex;flex-direction:column;align-items:center;gap:3px;margin-top:3px;min-width:0}
+.dashboard-next-date{color:#167c78;font-size:17px;font-weight:950;line-height:1}
+.dashboard-next-name{display:block;width:100%;overflow:hidden;color:#162238;font-size:10px;font-weight:900;line-height:1.25;text-overflow:ellipsis;white-space:nowrap}
+.dashboard-next-event-content.empty{color:var(--muted);font-size:13px;font-weight:900}
+.dashboard-next-event{cursor:pointer}
+.dashboard-next-event:active{transform:translateY(1px)}
+#announcementCard{padding:12px 14px}
+#announcementList{max-height:130px}
+.message-board-card{
+  width:100%;
+  margin-bottom:14px;
+  padding:14px 16px;
+  border:0;
+  border-radius:22px;
+  background:var(--card);
+  color:var(--text);
+  box-shadow:var(--shadow);
+  display:block;
+  position:relative;
+  text-align:left;
+  cursor:pointer;
+}
+.message-board-card-main{min-width:0;width:100%;display:grid;gap:4px;padding-right:34px}
+.message-board-chevron{position:absolute;top:13px;right:16px;color:var(--blue);font-size:28px;line-height:1}
+.message-board-card:active{transform:scale(.99)}
+.message-board-card:focus-visible{outline:3px solid rgba(15,95,200,.3);outline-offset:2px}
+.message-board-preview,.message-board-list{display:grid;gap:8px;margin-top:9px}
+.message-board-empty{margin-top:8px;color:var(--muted);font-weight:800}
+.message-board-item{position:relative;padding:11px 12px;border:1px solid #d8e7f8;border-radius:15px;background:#f5f9ff}
+.message-board-item-head{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--charcoal);font-size:13px}
+.message-board-item-head span{color:var(--muted);font-size:11px;font-weight:800}
+.message-board-item-body{margin-top:5px;color:var(--text);font-size:14px;font-weight:700;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.message-board-delete-button{margin-top:8px;border:0;border-radius:999px;background:#fcebea;color:var(--red);padding:6px 11px;font-weight:900}
+.message-board-post-box{margin:14px 0;padding:14px;border:1px solid var(--border);border-radius:16px;background:#f7f9fb}
+.message-board-form-row{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px;margin-top:10px;font-weight:900}
+.message-board-modal-card{max-height:88vh}
+@media(max-height:760px){#announcementList{max-height:105px}}
+
+/* Ver.1.3.0a: Dashboard next-event card layout fix */
+.dashboard-card-smart .dashboard-grid > .dashboard-stat.dashboard-next-event{
+  display:block;
+  width:auto;
+  min-width:0;
+  margin:0;
+  padding:10px 5px 9px;
+  text-align:center;
+  white-space:normal;
+}
+.dashboard-card-smart .dashboard-grid > .dashboard-stat.dashboard-next-event .dashboard-icon{
+  margin:0 auto 7px;
+}
+.dashboard-card-smart .dashboard-grid > .dashboard-stat.dashboard-next-event .dashboard-label{
+  display:block;
+  min-height:28px;
+  text-align:center;
+}
+.dashboard-card-smart .dashboard-grid > .dashboard-stat.dashboard-next-event .dashboard-next-event-content{
+  display:flex;
+  width:100%;
+  min-width:0;
+  margin-top:4px;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+.dashboard-card-smart .dashboard-grid > .dashboard-stat.dashboard-next-event .dashboard-next-name{
+  display:block;
+  max-width:100%;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  word-break:keep-all;
+  overflow-wrap:normal;
+}
+@media(max-width:420px){
+  .dashboard-card-smart .dashboard-grid > .dashboard-stat.dashboard-next-event{
+    padding:8px 3px;
+  }
+  .dashboard-card-smart .dashboard-grid > .dashboard-stat.dashboard-next-event .dashboard-label{
+    min-height:26px;
+  }
+  .dashboard-card-smart .dashboard-grid > .dashboard-stat.dashboard-next-event .dashboard-next-date{
+    font-size:16px;
+  }
+  .dashboard-card-smart .dashboard-grid > .dashboard-stat.dashboard-next-event .dashboard-next-name{
+    font-size:9px;
+  }
+}
+
+/* Ver.1.3.0b: compact dashboard next-event hardening */
+.dashboard-card-smart .dashboard-grid{
+  align-items:stretch;
+}
+.dashboard-card-smart .dashboard-grid > .dashboard-stat{
+  height:132px;
+  overflow:hidden;
+}
+.dashboard-card-smart .dashboard-grid > .dashboard-stat.dashboard-next-event{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+}
+.dashboard-card-smart .dashboard-grid > .dashboard-stat.dashboard-next-event .dashboard-next-event-content{
+  flex:0 0 auto;
+  max-width:100%;
+  overflow:hidden;
+}
+.dashboard-card-smart .dashboard-grid > .dashboard-stat.dashboard-next-event .dashboard-next-name{
+  max-width:100%;
+}
+@media(max-width:420px){
+  .dashboard-card-smart .dashboard-grid > .dashboard-stat{
+    height:124px;
+  }
+}
+
+/* Ver.1.3.0f: align next-event date spacing with the other dashboard values */
+.dashboard-card-smart .dashboard-grid > .dashboard-stat.dashboard-next-event .dashboard-next-event-content{
+  margin-top:4px;
+}
+.dashboard-card-smart .dashboard-grid > .dashboard-stat.dashboard-next-event .dashboard-next-date{
+  font-size:21px;
+  line-height:1;
+}
+@media(max-width:420px){
+  .dashboard-card-smart .dashboard-grid > .dashboard-stat.dashboard-next-event .dashboard-next-date{
+    font-size:18px;
+  }
+}
+
+/* Ver.1.3.0f: match next-event label/value spacing to the other dashboard cards */
+.dashboard-card-smart .dashboard-grid > .dashboard-stat.dashboard-next-event{
+  margin-top:0;
+  gap:0;
+}
+.dashboard-card-smart .dashboard-grid > .dashboard-stat.dashboard-next-event .dashboard-next-event-content{
+  margin-top:4px;
+}
+
+
+/* Ver.1.3.0g: align the next-event icon and label vertically with the other dashboard cards */
+.dashboard-card-smart .dashboard-grid > .dashboard-stat.dashboard-next-event{
+  display:block;
+}
+
+/* Ver.1.3.0j: use one shared three-row layout for all dashboard cards */
+.dashboard-card-smart .dashboard-grid > .dashboard-stat{
+  display:grid;
+  grid-template-rows:38px 28px 1fr;
+  align-items:start;
+  justify-items:center;
+  row-gap:7px;
+}
+.dashboard-card-smart .dashboard-grid > .dashboard-stat .dashboard-icon{
+  grid-row:1;
+  margin:0;
+  align-self:start;
+}
+.dashboard-card-smart .dashboard-grid > .dashboard-stat .dashboard-label{
+  grid-row:2;
+  margin:0;
+  align-self:start;
+}
+.dashboard-card-smart .dashboard-grid > .dashboard-stat .dashboard-value,
+.dashboard-card-smart .dashboard-grid > .dashboard-stat .dashboard-next-event-content{
+  grid-row:3;
+  margin-top:4px;
+  align-self:start;
+}
+.dashboard-card-smart .dashboard-grid > .dashboard-stat.dashboard-next-event{
+  display:grid;
+}
+@media(max-width:420px){
+  .dashboard-card-smart .dashboard-grid > .dashboard-stat{
+    grid-template-rows:34px 26px 1fr;
+    row-gap:5px;
+  }
+}
+
+/* Ver.1.3.0j: match the next-event title row with the other dashboard cards */
+.dashboard-card-smart .dashboard-grid > .dashboard-stat.dashboard-next-event{
+  row-gap:7px;
+  text-align:center;
+}
+.dashboard-card-smart .dashboard-grid > .dashboard-stat.dashboard-next-event .dashboard-label{
+  width:100%;
+  text-align:center;
+  justify-self:stretch;
+}
+@media(max-width:420px){
+  .dashboard-card-smart .dashboard-grid > .dashboard-stat.dashboard-next-event{
+    row-gap:5px;
+  }
+}
+
+
+/* Ver.1.3.0j: rebuild next-event card with the same layout as the other dashboard cards */
+.dashboard-card-smart .dashboard-grid > button.dashboard-stat.dashboard-next-event{
+  display:grid;
+  grid-template-rows:38px 28px 1fr;
+  align-items:start;
+  justify-items:center;
+  row-gap:7px;
+  width:auto;
+  min-width:0;
+  height:132px;
+  margin:0;
+  padding:10px 5px 9px;
+  gap:7px;
+  text-align:center !important;
+  white-space:normal;
+}
+.dashboard-card-smart .dashboard-grid > button.dashboard-stat.dashboard-next-event > .dashboard-icon{
+  grid-row:1;
+  justify-self:center;
+  align-self:start;
+  margin:0;
+}
+.dashboard-card-smart .dashboard-grid > button.dashboard-stat.dashboard-next-event > .dashboard-label{
+  grid-row:2;
+  display:block;
+  width:100%;
+  min-height:28px;
+  margin:0;
+  padding:0;
+  justify-self:stretch;
+  align-self:start;
+  color:#162238;
+  font-size:10px;
+  font-weight:900;
+  line-height:1.35;
+  text-align:center !important;
+}
+.dashboard-card-smart .dashboard-grid > button.dashboard-stat.dashboard-next-event > .dashboard-next-event-content{
+  grid-row:3;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  justify-self:stretch;
+  align-self:start;
+  width:100%;
+  min-width:0;
+  margin:4px 0 0;
+  padding:0;
+  gap:3px;
+  text-align:center !important;
+}
+.dashboard-card-smart .dashboard-grid > button.dashboard-stat.dashboard-next-event .dashboard-next-date,
+.dashboard-card-smart .dashboard-grid > button.dashboard-stat.dashboard-next-event .dashboard-next-name{
+  width:100%;
+  margin:0;
+  padding:0;
+  text-align:center !important;
+}
+@media(max-width:420px){
+  .dashboard-card-smart .dashboard-grid > button.dashboard-stat.dashboard-next-event{
+    grid-template-rows:34px 26px 1fr;
+    height:124px;
+    padding:8px 3px;
+    row-gap:5px;
+    gap:5px;
+  }
+  .dashboard-card-smart .dashboard-grid > button.dashboard-stat.dashboard-next-event > .dashboard-label{
+    min-height:26px;
+    font-size:9px;
+  }
+}
+
+
+/* Ver.1.3.0k: force the next-event heading to the exact horizontal center */
+.dashboard-card-smart .dashboard-grid > button.dashboard-stat.dashboard-next-event{
+  width:100% !important;
+  box-sizing:border-box;
+  grid-template-columns:minmax(0,1fr);
+}
+.dashboard-card-smart .dashboard-grid > button.dashboard-stat.dashboard-next-event > .dashboard-label{
+  display:flex !important;
+  align-items:flex-start;
+  justify-content:center !important;
+  justify-self:stretch !important;
+  width:100% !important;
+  max-width:none !important;
+  box-sizing:border-box;
+  text-align:center !important;
+  white-space:nowrap;
+}
+
+
+/* Ver.1.4.0: reminder shown below the user's next plan */
+.reminder-card{
+  margin-bottom:14px;
+  padding:16px;
+  border-radius:22px;
+  background:var(--card);
+  box-shadow:var(--shadow);
+}
+.reminder-content{display:grid;gap:10px;margin-top:8px}
+.reminder-item{padding:13px 14px;border:1px solid #f4d58a;border-radius:16px;background:#fff8e6}
+.reminder-title{font-weight:900;line-height:1.5;color:#7a4d00}
+.reminder-detail{margin-top:4px;font-size:13px;font-weight:800;line-height:1.5;color:var(--muted)}
+
+/* Ver.1.5.0 Member Profiles */
+.member-profile-open-row{width:100%;font:inherit;text-align:left;cursor:pointer;appearance:none}
+.member-profile-open-row:active{transform:scale(.99)}
+.member-profile-chevron{margin-left:8px;color:#9ba6b3;font-size:22px;vertical-align:-2px}
+.member-profile-modal-card,.member-profile-edit-modal-card{max-height:min(84vh,760px);overflow-y:auto}
+.member-profile-identity{display:flex;align-items:center;gap:12px;padding:4px 2px 14px;border-bottom:1px solid #e8edf2}
+.member-profile-avatar{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#f2f6fb;font-size:28px;flex:0 0 auto}
+.member-profile-identity-main{min-width:0}
+.member-profile-updated{margin-left:auto;align-self:flex-start;padding-top:4px;white-space:nowrap;font-size:11px;font-weight:850;color:#7a8796}
+.member-profile-name{font-size:13px;font-weight:850;color:#687687}
+.member-profile-nickname{margin-top:2px;font-size:21px;font-weight:950;color:#152942}
+.member-profile-field{padding:13px 2px;border-bottom:1px solid #edf1f5}
+.member-profile-field-label{margin-bottom:5px;color:#657386;font-size:12px;font-weight:900}
+.member-profile-field-value{color:#172b45;font-size:15px;font-weight:750;line-height:1.55;overflow-wrap:anywhere}
+.member-profile-empty{margin:14px 0;padding:14px;border-radius:12px;background:#f5f7fa;color:#7d8997;font-size:13px;font-weight:800;text-align:center}
+.member-profile-attendance{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0;padding:12px;border-radius:12px;background:#f7f9fc;color:#53657a;font-size:12px;font-weight:900}
+#editOwnProfileButton{margin-top:8px}
+.profile-edit-note{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#f3f7fc;color:#596a7e;font-size:12px;font-weight:750;line-height:1.55}
+.member-profile-edit-modal-card .admin-textarea{min-height:72px}
+
+/* Ver.1.6.0 SRC-KYRO integration */
+.header-action-buttons{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.header-menu-button{width:38px;height:38px;border:1px solid rgba(255,255,255,.25);border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font-size:22px;font-weight:900;line-height:1}
+.kyro-mini-card{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;margin:0 0 14px;padding:12px 14px;border:1px solid #e2e7ee;border-radius:16px;background:#fff;box-shadow:var(--shadow);text-align:left;color:var(--text)}
+.kyro-mini-content{display:grid;min-width:0;gap:8px}
+.kyro-mini-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
+.kyro-mini-title{display:inline-flex;align-items:center;flex:0 0 auto;padding:4px 8px;border-radius:6px;background:#ffe600;color:#111;font-weight:950;font-size:12px;letter-spacing:.02em}
+.kyro-mini-updated{min-width:0;color:#738094;font-size:11px;font-weight:850;white-space:nowrap}
+.kyro-mini-status{display:flex;align-items:center;gap:18px;min-width:0;color:#26384f;font-size:14px;font-weight:950;line-height:1.35;white-space:nowrap}
+.kyro-mini-status>span{min-width:0}
+.kyro-mini-chevron{color:#687385;font-size:24px;font-weight:900}
+@media(max-width:380px){.kyro-mini-status{gap:10px;font-size:13px}.kyro-mini-updated{font-size:10px}}
+.kyro-badge{display:inline-flex;align-items:center;justify-content:center;margin-left:7px;padding:3px 6px;border-radius:5px;background:#ffe600;color:#111;font-size:10px;font-weight:950;line-height:1;letter-spacing:.02em;vertical-align:middle;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.member-overview-name{display:flex;align-items:center;flex-wrap:wrap;gap:2px}
+.member-kyro-badge{margin-left:6px}
+.member-kyro-legend-row{justify-content:flex-start!important;gap:5px!important}
+.member-kyro-legend-row .kyro-badge{margin-left:0}
+.admin-kyro-badge{margin-left:7px}
+.member-toggle-button.kyro-on{background:#ffe600!important;color:#111!important;border-color:#d8c400!important}
+.main-menu-list{display:grid;gap:10px;margin-top:16px}
+.main-menu-list button{width:100%;border:1px solid var(--border);border-radius:16px;background:#fff;padding:15px 16px;text-align:left;font-weight:900;color:var(--text)}
+.kyro-page-card{background:#f8fafc}
+.kyro-page-card .dialog-header{margin-bottom:4px}
+.kyro-stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kyro-stats-grid>div{padding:13px;border:1px solid #e0e6ed;border-radius:15px;background:#fff}
+.kyro-stats-grid span{display:block;color:var(--muted);font-size:12px;font-weight:800}
+.kyro-stats-grid strong{display:block;margin-top:5px;color:#111827;font-size:20px;font-weight:950}
+.kyro-info-section{margin-top:12px;padding:14px;border:1px solid #e0e6ed;border-radius:16px;background:#fff}
+.kyro-info-section h3{margin:0 0 8px;color:var(--blue);font-size:14px}
+.kyro-info-section p{margin:0;line-height:1.65;font-weight:750;white-space:pre-wrap}
+.kyro-member-list{display:flex;flex-wrap:wrap;gap:8px}
+.kyro-member-list>span{display:inline-flex;align-items:center;padding:7px 9px;border-radius:10px;background:#f1f4f8;font-size:13px;font-weight:850}
+.kyro-member-list .kyro-badge{margin-left:5px}
+.kyro-empty{color:var(--muted);background:transparent!important;padding:0!important}
+.kyro-updated{margin:0 2px 12px;text-align:left;color:var(--muted);font-size:11px;font-weight:750}
+@media(max-width:360px){.header-action-buttons{gap:5px}.header-menu-button{width:34px;height:34px;font-size:19px}.kyro-mini-status{font-size:12px}.kyro-stats-grid{grid-template-columns:1fr}}
+
+/* Ver.1.6.0a: member profile / KYRO modal header overlap fix */
+#memberProfileModal,
+#memberProfileEditModal,
+#kyroPageModal{
+  z-index:200;
+  align-items:flex-start;
+  padding-top:max(18px,env(safe-area-inset-top));
+  padding-bottom:max(18px,env(safe-area-inset-bottom));
+}
+
+#memberProfileModal .modal-card,
+#memberProfileEditModal .modal-card,
+#kyroPageModal .modal-card{
+  max-height:calc(100dvh - 36px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+}
+
+
+/* Ver.1.6.0b: all popup modals are displayed above the header */
+.modal-overlay{
+  z-index:200 !important;
+  align-items:flex-start !important;
+  padding-top:max(18px,env(safe-area-inset-top)) !important;
+  padding-bottom:max(18px,env(safe-area-inset-bottom)) !important;
+}
+
+.modal-overlay .modal-card{
+  max-height:calc(100dvh - 36px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+}
+
+
+/* Ver.1.7.0: みんなのおすすめ */
+.recommendations-modal-card{max-height:calc(100dvh - 24px);overflow:auto;padding-bottom:24px}
+.recommendations-intro{margin:8px 0 12px;color:var(--muted);font-size:13px;font-weight:700}
+.recommendations-toolbar{display:grid;gap:8px;margin-bottom:10px}
+.recommendations-toolbar select{width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:13px;background:#fff;font:inherit;font-weight:800;color:var(--text)}
+.recommendation-sort{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border-radius:13px;background:#eef2f7}
+.recommendation-sort button{border:0;border-radius:10px;padding:9px;background:transparent;color:var(--muted);font-weight:900}
+.recommendation-sort button.active{background:#fff;color:var(--blue);box-shadow:0 2px 8px rgba(31,41,51,.10)}
+.recommendation-open-form-button{margin-top:0}
+.recommendation-form-box{margin:12px 0;padding:14px;border:1px solid var(--border);border-radius:16px;background:#f7f9fb}
+.recommendation-comment-input{min-height:105px}
+.recommendation-cancel-button{width:100%;margin-top:8px;padding:12px;border:1px solid var(--border);border-radius:14px;background:#fff;color:var(--text);font-weight:900}
+.recommendations-summary{margin:14px 0 8px;color:var(--muted);font-size:12px;font-weight:900}
+.recommendations-list{display:grid;gap:10px}
+.recommendations-empty{padding:22px 10px;text-align:center;color:var(--muted);font-weight:800}
+.recommendation-card{padding:14px;border:1px solid var(--border);border-radius:17px;background:#fff;box-shadow:0 4px 13px rgba(31,41,51,.06)}
+.recommendation-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.recommendation-category{color:var(--blue);font-size:12px;font-weight:900}
+.recommendation-title{margin-top:3px;color:var(--charcoal);font-size:17px;font-weight:950;line-height:1.35;overflow-wrap:anywhere}
+.recommendation-comment{margin:10px 0 0;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.recommendation-location{margin-top:9px;color:var(--muted);font-size:13px;font-weight:800}
+.recommendation-link{display:inline-block;margin-top:8px;color:var(--blue);font-size:13px;font-weight:900;text-decoration:none}
+.recommendation-meta{margin-top:11px;color:var(--muted);font-size:11px;font-weight:800}
+.recommendation-card-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:11px;padding-top:10px;border-top:1px solid #edf0f3}
+.recommendation-like-button{border:1px solid #d8e0e8;border-radius:999px;background:#fff;padding:8px 12px;color:var(--text);font-weight:900}
+.recommendation-like-button.liked{border-color:#9fc5ff;background:var(--blue-soft);color:var(--blue)}
+.recommendation-owner-actions{display:flex;gap:6px}
+.recommendation-owner-actions button{border:1px solid var(--border);border-radius:999px;background:#fff;padding:7px 9px;font-size:12px;font-weight:900}
+.recommendation-owner-actions .danger{border-color:rgba(214,69,69,.35);background:#fcebea;color:var(--red)}
+@media(max-width:380px){.recommendation-card{padding:12px}.recommendation-title{font-size:16px}}
+
+/* Ver.1.7.0a: header-under user/menu bar (superseded in 1.7.0b) */
+.user-menu-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  width:100%;
+  padding:8px 14px;
+  border-bottom:1px solid #dfe5ec;
+  background:#fff;
+  box-shadow:0 3px 10px rgba(31,41,51,.06);
+}
+.top-user-button,
+.top-menu-button{
+  border:0;
+  background:transparent;
+  color:var(--text);
+  font:inherit;
+}
+.top-user-button{
+  display:inline-flex;
+  align-items:center;
+  min-width:0;
+  gap:7px;
+  padding:5px 2px;
+  text-align:left;
+}
+.top-user-button strong{
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-size:17px;
+  font-weight:950;
+}
+.top-menu-button{
+  flex:0 0 auto;
+  padding:7px 9px;
+  border-radius:10px;
+  font-size:14px;
+  font-weight:900;
+}
+.top-user-button:active,
+.top-menu-button:active{background:#eef2f7}
+.top-user-button:focus-visible,
+.top-menu-button:focus-visible{outline:3px solid rgba(23,115,230,.28);outline-offset:1px}
+@media(max-width:360px){
+  .user-menu-bar{padding:7px 11px}
+  .top-user-button strong{font-size:16px}
+  .top-menu-button{font-size:13px}
+}
+
+
+/* Ver.1.7.0b: restore the existing user card design and add menu inside it */
+.user-menu-bar{display:none!important}
+.user-menu-card{
+  gap:12px;
+  margin-bottom:14px;
+  padding:12px 14px;
+}
+.user-menu-card-main{
+  min-width:0;
+  flex:1 1 auto;
+}
+.user-menu-card .current-user{
+  min-width:0;
+}
+.user-menu-card .current-user-name-button{
+  min-width:0;
+}
+.user-menu-card .current-user-name-button strong{
+  display:block;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-size:18px;
+  font-weight:950;
+}
+.user-card-menu-button{
+  flex:0 0 auto;
+  border:0;
+  border-radius:999px;
+  background:#eef2f7;
+  color:var(--charcoal);
+  padding:9px 12px;
+  font-weight:900;
+  white-space:nowrap;
+}
+.user-card-menu-button:active{opacity:.7}
+.user-card-menu-button:focus-visible{
+  outline:3px solid rgba(23,115,230,.28);
+  outline-offset:2px;
+}
+@media(max-width:360px){
+  .user-menu-card{padding:11px 12px;gap:8px}
+  .user-menu-card .current-user-name-button strong{font-size:17px}
+  .user-card-menu-button{padding:8px 10px;font-size:13px}
+}
+
+/* Ver.1.7.0b: admin menu uses the same vertical scale as the member window */
+#adminMenuModal{
+  align-items:flex-start;
+  padding-top:var(--member-modal-top,180px);
+  padding-bottom:var(--member-modal-bottom,16px);
+}
+#adminMenuModal .admin-fixed-modal-card{
+  height:calc(100dvh - var(--member-modal-top,180px) - var(--member-modal-bottom,16px));
+  max-height:calc(100dvh - var(--member-modal-top,180px) - var(--member-modal-bottom,16px)) !important;
+}
+#adminMenuModal .admin-menu-list{
+  align-content:start;
+}
+@media(max-height:760px){
+  #adminMenuModal{
+    padding-top:var(--member-modal-top,160px);
+  }
+  #adminMenuModal .admin-fixed-modal-card{
+    height:calc(100dvh - var(--member-modal-top,160px) - 16px);
+    max-height:calc(100dvh - var(--member-modal-top,160px) - 16px) !important;
+  }
+}
+
+
+/* Ver.1.7.0c: wrap long calendar event names inside the day cell */
+.calendar-grid{
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  align-items:stretch;
+}
+.day-cell{
+  min-width:0;
+  height:100%;
+  overflow:hidden;
+}
+.day-cell.has-event .calendar-event-label{
+  display:-webkit-box;
+  width:100%;
+  max-width:100%;
+  margin-top:4px;
+  padding:2px 1px;
+  overflow:hidden;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  word-break:break-all;
+  text-overflow:ellipsis;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  line-clamp:2;
+  line-height:1.2;
+}
+
+
+/* Ver.1.7.0d: expand event management window to member-window height */
+#eventManageModal{
+  align-items:flex-start;
+  padding-top:var(--member-modal-top,180px);
+  padding-bottom:var(--member-modal-bottom,16px);
+}
+#eventManageModal .admin-fixed-modal-card{
+  height:calc(100dvh - var(--member-modal-top,180px) - var(--member-modal-bottom,16px));
+  max-height:calc(100dvh - var(--member-modal-top,180px) - var(--member-modal-bottom,16px)) !important;
+}
+@media(max-height:760px){
+  #eventManageModal{padding-top:var(--member-modal-top,160px)}
+  #eventManageModal .admin-fixed-modal-card{
+    height:calc(100dvh - var(--member-modal-top,160px) - 16px);
+    max-height:calc(100dvh - var(--member-modal-top,160px) - 16px) !important;
+  }
+}
+
+/* Ver.1.7.1: compact next plan and recommendation preview */
+.next-card-link{
+  cursor:pointer;
+  transition:transform .1s ease,box-shadow .1s ease;
+}
+.next-card-link:not(.is-empty):active{transform:scale(.99)}
+.next-card-link:focus-visible{outline:3px solid rgba(23,115,230,.28);outline-offset:2px}
+.next-plan-compact{
+  display:grid;
+  gap:5px;
+  padding:11px 13px;
+}
+.next-plan-reminder{display:block;color:#7a4d00;font-weight:950;line-height:1.45}
+.next-plan-name{display:block;color:var(--charcoal);font-weight:950}
+.next-plan-meta{
+  display:block;
+  overflow:hidden;
+  color:#425466;
+  font-size:13px;
+  font-weight:850;
+  line-height:1.35;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}
+.recommendation-mini-card{
+  width:100%;
+  margin:0 0 14px;
+  padding:12px 14px;
+  border:0;
+  border-radius:18px;
+  background:#fff;
+  color:var(--text);
+  box-shadow:var(--shadow);
+  display:block;
+  position:relative;
+  text-align:left;
+  cursor:pointer;
+}
+.recommendation-mini-main{min-width:0;width:100%;display:grid;gap:4px;padding-right:34px}
+.recommendation-mini-title{color:var(--blue);font-size:14px;font-weight:950}
+.recommendation-mini-preview{
+  min-width:0;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:#425466;
+  font-size:13px;
+  font-weight:850;
+  overflow:hidden;
+}
+.recommendation-mini-preview>span:first-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.recommendation-mini-likes{flex:0 0 auto;color:var(--blue);white-space:nowrap}
+.recommendation-mini-chevron{position:absolute;top:11px;right:14px;color:var(--blue);font-size:28px;line-height:1}
+.recommendation-mini-card:active{transform:scale(.99)}
+.recommendation-mini-card:focus-visible{outline:3px solid rgba(240,180,41,.35);outline-offset:2px}
+@media(max-width:380px){
+  .next-plan-meta{font-size:12px;letter-spacing:-.02em}
+  .recommendation-mini-card{padding:11px 12px}
+}
+
+
+/* Ver.1.7.1b: message board card interaction unified with recommendations */
+
+/* Ver.1.7.1b: expand every window opened from the administrator menu */
+#setupModal,
+#adminMemberModal,
+#invitePreviewModal,
+#announcementManageModal,
+#eventManageModal,
+#systemSettingsModal,
+#adminKyroModal{
+  align-items:flex-start;
+  padding-top:var(--member-modal-top,180px);
+  padding-bottom:var(--member-modal-bottom,16px);
+}
+#setupModal .user-change-fixed-modal-card,
+#adminMemberModal .admin-fixed-modal-card,
+#invitePreviewModal .admin-fixed-modal-card,
+#announcementManageModal .admin-fixed-modal-card,
+#eventManageModal .admin-fixed-modal-card,
+#systemSettingsModal .admin-fixed-modal-card,
+#adminKyroModal .admin-fixed-modal-card{
+  height:calc(100dvh - var(--member-modal-top,180px) - var(--member-modal-bottom,16px));
+  max-height:calc(100dvh - var(--member-modal-top,180px) - var(--member-modal-bottom,16px)) !important;
+  overflow:auto;
+}
+@media(max-height:760px){
+  #setupModal,
+  #adminMemberModal,
+  #invitePreviewModal,
+  #announcementManageModal,
+  #eventManageModal,
+  #systemSettingsModal,
+  #adminKyroModal{
+    padding-top:var(--member-modal-top,160px);
+  }
+  #setupModal .user-change-fixed-modal-card,
+  #adminMemberModal .admin-fixed-modal-card,
+  #invitePreviewModal .admin-fixed-modal-card,
+  #announcementManageModal .admin-fixed-modal-card,
+  #eventManageModal .admin-fixed-modal-card,
+  #systemSettingsModal .admin-fixed-modal-card,
+  #adminKyroModal .admin-fixed-modal-card{
+    height:calc(100dvh - var(--member-modal-top,160px) - 16px);
+    max-height:calc(100dvh - var(--member-modal-top,160px) - 16px) !important;
+  }
+}
+
+/* Ver.1.7.1f: expand all modal windows while preserving iPhone Safari scrolling */
+.modal-overlay{
+  overflow:hidden !important;
+}
+.modal-overlay .modal-card{
+  width:min(92vw,420px);
+  height:calc(100dvh - 36px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+  min-height:calc(100dvh - 36px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+  max-height:calc(100dvh - 36px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  touch-action:pan-y;
+}
+.modal-overlay .modal-card > .dialog-header{
+  position:sticky;
+  top:-18px;
+  z-index:5;
+  margin:-18px -18px 12px;
+  padding:18px 18px 10px;
+  background:#fff;
+}
+
+/* Keep administrator-related windows at their existing top position and extend only downward. */
+#setupModal .modal-card,
+#adminPinModal .modal-card,
+#adminMenuModal .modal-card,
+#adminMemberModal .modal-card,
+#invitePreviewModal .modal-card,
+#announcementManageModal .modal-card,
+#eventManageModal .modal-card,
+#systemSettingsModal .modal-card,
+#adminKyroModal .modal-card{
+  height:calc(100dvh - var(--member-modal-top,180px) - 12px - env(safe-area-inset-bottom)) !important;
+  min-height:calc(100dvh - var(--member-modal-top,180px) - 12px - env(safe-area-inset-bottom)) !important;
+  max-height:calc(100dvh - var(--member-modal-top,180px) - 12px - env(safe-area-inset-bottom)) !important;
+}
+
+/* Empty community screens also retain the expanded window size. */
+#messageBoardModal .message-board-modal-card,
+#recommendationsModal .recommendations-modal-card{
+  height:calc(100dvh - 36px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+  min-height:calc(100dvh - 36px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+}
+
+@media(max-height:760px){
+  #setupModal .modal-card,
+  #adminPinModal .modal-card,
+  #adminMenuModal .modal-card,
+  #adminMemberModal .modal-card,
+  #invitePreviewModal .modal-card,
+  #announcementManageModal .modal-card,
+  #eventManageModal .modal-card,
+  #systemSettingsModal .modal-card,
+  #adminKyroModal .modal-card{
+    height:calc(100dvh - var(--member-modal-top,160px) - 10px - env(safe-area-inset-bottom)) !important;
+    min-height:calc(100dvh - var(--member-modal-top,160px) - 10px - env(safe-area-inset-bottom)) !important;
+    max-height:calc(100dvh - var(--member-modal-top,160px) - 10px - env(safe-area-inset-bottom)) !important;
+  }
+}
+
+
+/* Ver.1.7.1f: expanded primary modals with one reliable Safari scroll area */
+/* Compact confirmations and short pickers intentionally keep their original size. */
+#setupModal,
+#messageBoardModal,
+#helpModal,
+#memberOverviewModal,
+#memberProfileModal,
+#memberProfileEditModal,
+#mainMenuModal,
+#recommendationsModal,
+#kyroPageModal,
+#adminKyroModal,
+#adminPinModal,
+#adminMenuModal,
+#adminMemberModal,
+#eventDetailModal,
+#announcementManageModal,
+#eventManageModal,
+#systemSettingsModal,
+#invitePreviewModal{
+  align-items:flex-start !important;
+  justify-content:center !important;
+  padding-top:max(10px,env(safe-area-inset-top)) !important;
+  padding-right:12px !important;
+  padding-bottom:max(10px,env(safe-area-inset-bottom)) !important;
+  padding-left:12px !important;
+  overflow:hidden !important;
+}
+
+#setupModal > .modal-card,
+#messageBoardModal > .modal-card,
+#helpModal > .modal-card,
+#memberOverviewModal > .modal-card,
+#memberProfileModal > .modal-card,
+#memberProfileEditModal > .modal-card,
+#mainMenuModal > .modal-card,
+#recommendationsModal > .modal-card,
+#kyroPageModal > .modal-card,
+#adminKyroModal > .modal-card,
+#adminPinModal > .modal-card,
+#adminMenuModal > .modal-card,
+#adminMemberModal > .modal-card,
+#eventDetailModal > .modal-card,
+#announcementManageModal > .modal-card,
+#eventManageModal > .modal-card,
+#systemSettingsModal > .modal-card,
+#invitePreviewModal > .modal-card{
+  display:block !important;
+  width:min(94vw,620px) !important;
+  height:calc(100dvh - max(10px,env(safe-area-inset-top)) - max(10px,env(safe-area-inset-bottom))) !important;
+  min-height:0 !important;
+  max-height:none !important;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+  overscroll-behavior:contain !important;
+  -webkit-overflow-scrolling:touch !important;
+  touch-action:pan-y !important;
+  padding:18px !important;
+  scroll-padding-top:76px;
+}
+
+/* Use the enlarged card itself as the only vertical scroll container. */
+#helpModal .help-content,
+#memberOverviewModal .member-overview-list,
+#setupModal .name-button-grid,
+#adminMenuModal .admin-menu-list,
+#messageBoardModal .message-board-list,
+#recommendationsModal .recommendations-list,
+#recommendationsModal .recommendation-list{
+  max-height:none !important;
+  height:auto !important;
+  overflow:visible !important;
+  flex:none !important;
+}
+
+/* Keep title and close control visible while the card scrolls. */
+#setupModal .dialog-header,
+#messageBoardModal .dialog-header,
+#helpModal .dialog-header,
+#memberOverviewModal .dialog-header,
+#memberProfileModal .dialog-header,
+#memberProfileEditModal .dialog-header,
+#mainMenuModal .dialog-header,
+#recommendationsModal .dialog-header,
+#kyroPageModal .dialog-header,
+#adminKyroModal .dialog-header,
+#adminPinModal .dialog-header,
+#adminMenuModal .dialog-header,
+#adminMemberModal .dialog-header,
+#eventDetailModal .dialog-header,
+#announcementManageModal .dialog-header,
+#eventManageModal .dialog-header,
+#systemSettingsModal .dialog-header,
+#invitePreviewModal .dialog-header{
+  position:sticky !important;
+  top:-18px !important;
+  z-index:30 !important;
+  margin:-18px -18px 12px !important;
+  padding:18px 18px 12px !important;
+  background:#fff !important;
+  border-bottom:1px solid #e8edf3;
+}
+
+@supports not (height:100dvh){
+  #setupModal > .modal-card,
+  #messageBoardModal > .modal-card,
+  #helpModal > .modal-card,
+  #memberOverviewModal > .modal-card,
+  #memberProfileModal > .modal-card,
+  #memberProfileEditModal > .modal-card,
+  #mainMenuModal > .modal-card,
+  #recommendationsModal > .modal-card,
+  #kyroPageModal > .modal-card,
+  #adminKyroModal > .modal-card,
+  #adminPinModal > .modal-card,
+  #adminMenuModal > .modal-card,
+  #adminMemberModal > .modal-card,
+  #eventDetailModal > .modal-card,
+  #announcementManageModal > .modal-card,
+  #eventManageModal > .modal-card,
+  #systemSettingsModal > .modal-card,
+  #invitePreviewModal > .modal-card{
+    height:calc(100vh - 20px) !important;
+  }
+}
+
+
+/* Ver.1.8.0b2: compact season summary and detail modal */
+.season-activity-card{
+  width:100%;margin:0 0 14px;padding:15px 16px;border-radius:18px;border:1px solid #cfe1f5;
+  background:linear-gradient(135deg,#fff 0%,#f5f9ff 100%);box-shadow:0 10px 24px rgba(28,54,84,.08);
+  color:inherit;text-align:left;cursor:pointer;font:inherit;
+}
+.season-activity-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.season-activity-heading-right{display:flex;align-items:center;gap:8px}
+.season-activity-admin-badge{flex:none;background:#fff3cd;color:#7a5600;border:1px solid #f1d78a;border-radius:999px;padding:4px 8px;font-size:11px;font-weight:800}
+.season-activity-chevron{font-size:28px;font-weight:800;color:#60758b;line-height:1}
+.season-activity-period{margin-top:6px;color:#60758b;font-size:12px}
+.season-activity-count-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.season-activity-count{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 12px;border-radius:14px;background:#f5f9ff;border:1px solid #dceaf8;font-size:13px;color:#40566c}
+.season-activity-count strong{font-size:25px;color:#1467b3;line-height:1}
+.season-activity-count-gym strong{color:#159447}
+.season-activity-card:active{transform:scale(.995)}
+.season-activity-modal-card{max-width:620px;max-height:calc(100vh - 36px);overflow:auto}
+.season-detail-period{color:#566b80;font-size:13px;margin:2px 0 12px}
+.season-detail-user{font-size:16px;color:#273b50;margin-bottom:14px}
+.season-detail-list{display:grid;gap:12px}
+.season-detail-type{border-radius:17px;padding:14px;border:1px solid}
+.season-detail-type h3{margin:0 0 11px;font-size:17px}
+.season-detail-run{background:#f5f9ff;border-color:#cfe2f7}
+.season-detail-gym{background:#f5fbf5;border-color:#cde9d2}
+.season-detail-comparison{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:8px;align-items:stretch}
+.season-detail-comparison>div{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:78px;padding:8px;border-radius:12px;background:rgba(255,255,255,.76)}
+.season-detail-label{font-size:12px;color:#66798c;font-weight:800}
+.season-detail-comparison strong{font-size:30px;color:#1266b4;line-height:1.2}
+.season-detail-gym .season-detail-comparison strong{color:#178a42}
+.season-detail-difference{font-weight:900;font-size:16px;color:#657589}
+.season-detail-difference.increase{background:#fff0f3;color:#d92d55}
+.season-detail-difference.same{background:#eaf8ec;color:#23823d}
+.season-detail-difference.decrease{background:#f2f4f6;color:#586777}
+.season-detail-message{margin:10px 2px 0;font-size:13px;font-weight:800;line-height:1.5;color:#52687d}
+.season-detail-message.increase{color:#d92d55}
+.season-detail-message.same{color:#23823d}
+.season-detail-team{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:13px;padding:12px;border-radius:14px;background:#fffaf0;border:1px solid #f2dfb6;font-size:13px;color:#52677b}
+.season-detail-rules{margin-top:12px;padding:12px;border-radius:14px;background:#fffaf0;border:1px solid #f2dfb6;color:#536779;font-size:12px;line-height:1.5}
+.season-detail-rules p{margin:4px 0}
+.season-detail-navigation{display:grid;grid-template-columns:minmax(76px,1fr) minmax(112px,auto) minmax(76px,1fr);gap:8px;align-items:center;margin-top:14px;margin-bottom:14px}
+.season-detail-navigation button{border:0;border-radius:11px;padding:10px 8px;background:#edf5ff;color:#1467b3;font-weight:800;white-space:nowrap}
+.season-detail-navigation button:disabled{opacity:.35}
+.season-detail-navigation strong{text-align:center;font-size:13px;color:#38536d;white-space:nowrap}
+@media(max-width:420px){
+  .season-detail-comparison{grid-template-columns:1fr 1fr}.season-detail-difference{grid-column:1/-1;min-height:48px!important}
+  .season-detail-navigation{grid-template-columns:minmax(64px,1fr) minmax(104px,auto) minmax(64px,1fr);gap:6px;margin-bottom:12px}
+  .season-detail-navigation button{padding:9px 6px}
+  .season-detail-navigation strong{font-size:12px}
+}
+@media(max-width:360px){.season-activity-count-grid{grid-template-columns:1fr}}
+
+/* Ver.1.8.0a3: gym subsidy detail */
+.detail-place{line-height:1.65}
+.gym-calendar-link{color:var(--blue);text-decoration:none;font-weight:900;white-space:nowrap}
+.gym-calendar-link:focus,.gym-calendar-link:hover{text-decoration:underline}
+.gym-detail-time{display:inline-block;margin-left:10px;white-space:nowrap}
+.progress-subtext{margin-top:8px;font-size:14px;line-height:1.5;font-weight:800;color:#52606d}
+.progress-box.confirmed .progress-subtext{color:#28724a}
+
+/* Ver.1.8.0a4: gym top summary link and time */
+.gym-summary-time{display:inline-block;margin-left:10px;white-space:nowrap}
+@media (max-width:430px){.gym-summary-time{margin-left:6px}}
+
+
+/* Ver.1.8.0a5: run top location link and time */
+.run-location-link{color:var(--blue);text-decoration:underline;font-weight:900;white-space:nowrap}
+.run-location-link:visited{color:var(--blue)}
+.run-location-link:focus,.run-location-link:hover{color:var(--blue);text-decoration:underline}
+.run-summary-time{display:inline-block;margin-left:10px;white-space:nowrap}
+@media (max-width:430px){.run-summary-time{margin-left:6px}}
+
+
+/* Ver.1.8.0b2: unify all top location link colors before/after visit */
+.run-location-link:link,
+.run-location-link:visited,
+.run-location-link:hover,
+.run-location-link:active,
+.run-location-link:focus,
+.gym-location-link:link,
+.gym-location-link:visited,
+.gym-location-link:hover,
+.gym-location-link:active,
+.gym-location-link:focus,
+.gym-calendar-link:link,
+.gym-calendar-link:visited,
+.gym-calendar-link:hover,
+.gym-calendar-link:active,
+.gym-calendar-link:focus{
+  color:var(--blue);
+  text-decoration:underline;
+  font-weight:900;
+}
+
+
+/* Ver.1.8.0b2: unify season card spacing and modal close buttons */
+.modal-header-close-button{
+  width:32px;
+  height:32px;
+  min-width:32px;
+  flex:0 0 32px;
+  background:var(--charcoal);
+  color:#fff;
+  font-size:20px;
+  font-weight:800;
+  line-height:1;
+}
+.modal-header-close-button:hover,
+.modal-header-close-button:focus-visible{
+  background:var(--charcoal);
+  color:#fff;
+}
+.modal-header-close-button:active{
+  background:#111318;
+  color:#fff;
+}
+.season-activity-modal-card .modal-header{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 32px;
+  align-items:start;
+  gap:12px;
+}
+.season-activity-modal-card .modal-header h2{
+  min-width:0;
+  margin:0;
+  padding-top:2px;
+  line-height:1.35;
+  overflow-wrap:anywhere;
+}
+.season-activity-modal-card .modal-header .modal-header-close-button{
+  justify-self:end;
+}
+
+
+/* Ver.1.8.0c: member legend position and season summary mobile layout */
+#memberOverviewModal .member-overview-legend{
+  margin:10px 0 12px;
+}
+.season-activity-count{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:5px;
+  padding:10px 10px;
+}
+.season-activity-count > span{
+  min-width:0;
+  white-space:nowrap;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:-0.02em;
+}
+.season-activity-count strong{
+  flex:none;
+  white-space:nowrap;
+  font-size:24px;
+}
+@media(max-width:390px){
+  .season-activity-count-grid{gap:8px;}
+  .season-activity-count{padding:9px 8px;gap:3px;}
+  .season-activity-count > span{font-size:11.5px;}
+  .season-activity-count strong{font-size:23px;}
+}
+@media(max-width:340px){
+  .season-activity-count-grid{grid-template-columns:1fr;}
+  .season-activity-count > span{font-size:13px;}
+}
+
+
+/* Ver.1.8.0d: run training results */
+.training-results-box{margin-top:12px;padding:14px;border-radius:16px;background:#eef6ff;border:1px solid #cfe3ff}
+.training-results-title{font-weight:900;color:var(--blue);margin-bottom:8px}
+.training-results-list{display:grid;gap:7px}
+.training-result-row{padding:9px 11px;border-radius:12px;background:#fff;font-weight:800;line-height:1.5;overflow-wrap:anywhere}
+.training-results-admin{margin-top:12px;padding:14px;border-radius:16px;background:#fff8e6;border:1px solid rgba(240,180,41,.45)}
+.training-results-note{margin:7px 0 0;color:var(--muted);font-size:12px;line-height:1.55}
+
+
+/* Ver.1.8.0f: iPhone-style close button shared by every modal */
+.modal-header-close-button{
+  position:relative;
+  display:inline-grid;
+  place-items:center;
+  width:34px;
+  height:34px;
+  min-width:34px;
+  flex:0 0 34px;
+  margin-left:auto;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  background:#f1f1f1;
+  color:transparent;
+  font-size:0;
+  line-height:1;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  appearance:none;
+}
+.modal-header-close-button::before,
+.modal-header-close-button::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:19px;
+  height:4px;
+  border-radius:999px;
+  background:#050505;
+  transform-origin:center;
+}
+.modal-header-close-button::before{
+  transform:translate(-50%,-50%) rotate(45deg);
+}
+.modal-header-close-button::after{
+  transform:translate(-50%,-50%) rotate(-45deg);
+}
+.modal-header-close-button:hover,
+.modal-header-close-button:focus-visible{
+  background:#ededed;
+  color:transparent;
+  outline:none;
+}
+.modal-header-close-button:focus-visible{
+  box-shadow:0 0 0 3px rgba(15,95,200,.22);
+}
+.modal-header-close-button:active{
+  background:#e4e4e4;
+  color:transparent;
+  transform:scale(.96);
+}
+.dialog-header{
+  gap:12px;
+}
+.dialog-header h2,
+.modal-header h2{
+  min-width:0;
+}
+
+
+/* Ver.1.8.0g: prevent legacy close-button layers from overlapping */
+.modal-header-close-button{
+  background:#f1f1f1 !important;
+  color:transparent !important;
+  font-size:0 !important;
+  text-indent:-9999px;
+  overflow:hidden;
+  box-shadow:none !important;
+}
+.modal-header-close-button:hover,
+.modal-header-close-button:focus-visible{
+  background:#ededed !important;
+  color:transparent !important;
+}
+.modal-header-close-button:active{
+  background:#e4e4e4 !important;
+  color:transparent !important;
+}
+.modal-header-close-button::before,
+.modal-header-close-button::after{
+  z-index:1;
+}
+
+/* Ver.1.8.0i: KYRO personal data paste import */
+.kyro-import-card{max-width:760px}
+.kyro-import-textarea{min-height:210px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;line-height:1.5;white-space:pre}
+.kyro-import-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.kyro-import-summary{margin:12px 0;padding:12px 14px;border:1px solid #cfe0f5;border-radius:14px;background:#f3f7fc;font-weight:700;color:#34435a}
+.kyro-import-preview{display:grid;gap:8px;margin-top:10px}
+.kyro-import-row{display:grid;grid-template-columns:minmax(90px,1fr) minmax(90px,1fr) auto auto;gap:8px;align-items:center;padding:10px 12px;border:1px solid #dde5ee;border-radius:12px;background:#fff}
+.kyro-import-row strong{color:#172235}
+.kyro-import-distance{font-variant-numeric:tabular-nums;text-align:right;font-weight:800;color:#1168c5}
+.kyro-import-rank{min-width:3em;text-align:right;font-weight:800;color:#e17616}
+.kyro-import-warning{border-color:#f0cf78;background:#fff9e8}
+.kyro-import-error-row{border-color:#f3b1b1;background:#fff4f4;color:#a92323}
+@media(max-width:520px){
+  .kyro-import-actions{grid-template-columns:1fr}
+  .kyro-import-row{grid-template-columns:1fr auto}
+  .kyro-import-row .kyro-import-name{grid-column:1}
+  .kyro-import-row .kyro-import-user{grid-column:1;color:#637083;font-size:.88rem}
+  .kyro-import-distance{grid-column:2;grid-row:1}
+  .kyro-import-rank{grid-column:2;grid-row:2}
+}
+
+/* Ver.1.9.0: AI-assisted KYRO import */
+.ai-prompt-copy-button{width:100%;margin:4px 0 8px}
+.kyro-name-row{margin-top:8px}
+.member-kyro-name-input{margin-top:8px;min-width:180px}
+
+/* Ver.1.9.0b: KYRO personal activity display */
+.member-profile-kyro{margin:14px 0;padding:14px;border:1px solid #efd28a;border-radius:15px;background:linear-gradient(135deg,#fffdf5,#fff8e7);color:#26384a}
+.member-profile-kyro-title{font-size:15px;font-weight:950;color:#1f3347;margin-bottom:11px}.member-profile-kyro-title span{font-size:11px;color:#68798c;font-weight:800}
+.member-profile-kyro-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.member-profile-kyro-grid>div{padding:10px;border-radius:12px;background:rgba(255,255,255,.78);border:1px solid #f1e1b8}
+.member-profile-kyro-grid span{display:block;font-size:11px;color:#6b7888;font-weight:850;margin-bottom:4px}.member-profile-kyro-grid strong{display:block;font-size:20px;color:#1f2d3d}
+.member-profile-kyro-date{margin-top:9px;color:#6c7988;text-align:right}.member-profile-kyro-date span{display:block;font-size:11px;font-weight:800}.member-profile-kyro-date strong{display:block;margin-top:2px;font-size:12px;font-weight:850;color:#23364d}
+.season-detail-kyro{margin-top:13px;padding:13px;border-radius:16px;background:linear-gradient(135deg,#fffdf7,#fff8e8);border:1px solid #efd28a;color:#405369}
+.season-detail-kyro-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:9px;border-bottom:1px solid #ead9ad}.season-detail-kyro-heading strong{font-size:15px;color:#23384c}.season-detail-kyro-heading span{font-size:10px;color:#7b7461;font-weight:800}
+.season-detail-kyro-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:10px}.season-detail-kyro-grid>div{padding:4px 9px;text-align:center;border-right:1px solid #ead9ad}.season-detail-kyro-grid>div:last-child{border-right:0}
+.season-detail-kyro-grid span{display:block;font-size:10px;color:#6e7b89;font-weight:850;margin-bottom:5px}.season-detail-kyro-grid strong{display:block;font-size:16px;color:#203349;white-space:nowrap}
+@media(max-width:390px){.season-detail-kyro-grid{grid-template-columns:1fr 1fr}.season-detail-kyro-grid>div:nth-child(2){border-right:0}.season-detail-kyro-grid>div:last-child{grid-column:1/-1;border-right:0;border-top:1px solid #ead9ad;margin-top:8px;padding-top:10px}.season-detail-kyro-heading{align-items:flex-start;flex-direction:column;gap:3px}}
+
+/* Ver.1.9.0c: KYRO previous-update comparison and stronger visual separation */
+.season-detail-kyro{background:linear-gradient(135deg,#eaf4ff,#dcecff);border-color:#78aee8;color:#29445f;box-shadow:0 8px 18px rgba(55,112,177,.12)}
+.season-detail-kyro-heading{border-bottom-color:#a8c9ec}.season-detail-kyro-heading strong{color:#1d4f83}.season-detail-kyro-heading span{color:#4e7196}
+.season-detail-kyro-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.season-detail-kyro-grid>div{border:1px solid #bdd6ef!important;border-radius:12px;background:rgba(255,255,255,.72);padding:9px;text-align:center}.season-detail-kyro-grid>div:last-child{grid-column:1/-1}
+.season-detail-kyro-grid span{color:#55718d}.season-detail-kyro-grid strong{color:#173f68;font-size:15px}
+.member-profile-kyro{background:linear-gradient(135deg,#eaf4ff,#dcecff);border-color:#78aee8;box-shadow:0 8px 18px rgba(55,112,177,.1)}
+.member-profile-kyro-title{color:#1d4f83}.member-profile-kyro-grid>div{background:rgba(255,255,255,.74);border-color:#bdd6ef}.member-profile-kyro-grid span{color:#55718d}.member-profile-kyro-grid strong{color:#173f68;font-size:18px}
+
+
+/* Ver.1.9.0d: KYRO brand badge in season activity detail */
+.season-detail-kyro-heading strong{display:flex;align-items:center;gap:7px;min-width:0}
+.season-detail-kyro-badge{display:inline-flex;align-items:center;justify-content:center;padding:4px 10px;border-radius:8px;background:#ffe100;color:#111;font-weight:950;letter-spacing:.02em;line-height:1;box-shadow:inset 0 -1px 0 rgba(0,0,0,.12)}
+.season-detail-kyro-reference{color:#1d4f83;font-weight:900;white-space:nowrap}
+@media(max-width:390px){.season-detail-kyro-heading strong{gap:5px}.season-detail-kyro-badge{padding:4px 8px}}
+
+
+/* Ver.1.9.0e: KYRO heading color lock and metric icons */
+.season-detail-kyro-badge{
+  padding:3px 8px;
+  color:#000!important;
+  -webkit-text-fill-color:#000!important;
+  text-shadow:none!important;
+  font-size:14px;
+}
+.season-detail-kyro-heading .season-detail-kyro-badge,
+.season-detail-kyro-heading strong .season-detail-kyro-badge{color:#000!important;-webkit-text-fill-color:#000!important}
+.season-detail-kyro-grid>div>span{display:flex;align-items:center;justify-content:center;gap:4px}
+@media(max-width:390px){.season-detail-kyro-badge{padding:3px 7px;font-size:13px}}
+
+/* Ver.1.9.0f: Match KYRO reference panel visual weight to run/gym panels */
+.season-detail-kyro{
+  margin-top:16px;
+  padding:16px;
+  border-radius:19px;
+}
+.season-detail-kyro-heading{
+  padding:1px 2px 13px;
+  gap:10px;
+}
+.season-detail-kyro-heading strong{
+  gap:8px;
+  font-size:18px;
+}
+.season-detail-kyro-heading>span{
+  font-size:12px;
+}
+.season-detail-kyro-badge{
+  padding:5px 11px;
+  border-radius:9px;
+  font-size:17px;
+}
+.season-detail-kyro-reference{
+  font-size:16px;
+}
+.season-detail-kyro-grid{
+  gap:10px;
+  margin-top:13px;
+}
+.season-detail-kyro-grid>div{
+  min-height:112px;
+  padding:15px 11px;
+  border-radius:15px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+.season-detail-kyro-grid>div:last-child{
+  min-height:100px;
+}
+.season-detail-kyro-grid span{
+  font-size:12px;
+  gap:6px;
+  margin-bottom:9px;
+}
+.season-detail-kyro-grid strong{
+  font-size:22px;
+  line-height:1.15;
+}
+@media(max-width:390px){
+  .season-detail-kyro{padding:14px}
+  .season-detail-kyro-heading{gap:6px;padding-bottom:11px}
+  .season-detail-kyro-heading strong{gap:6px;font-size:16px}
+  .season-detail-kyro-heading>span{font-size:10px}
+  .season-detail-kyro-badge{padding:4px 9px;font-size:15px}
+  .season-detail-kyro-reference{font-size:14px}
+  .season-detail-kyro-grid{gap:8px;margin-top:11px}
+  .season-detail-kyro-grid>div{min-height:102px;padding:12px 8px}
+  .season-detail-kyro-grid>div:last-child{min-height:90px}
+  .season-detail-kyro-grid span{font-size:11px;margin-bottom:7px}
+  .season-detail-kyro-grid strong{font-size:19px}
+}
+
+/* Ver.1.9.0g: Match the KYRO reference badge size to the SRC-KYRO-Club badge */
+.season-detail-kyro-badge{
+  padding:4px 8px;
+  border-radius:6px;
+  font-size:12px;
+  line-height:1;
+}
+@media(max-width:390px){
+  .season-detail-kyro-badge{
+    padding:4px 8px;
+    font-size:12px;
+  }
+}
+
+
+/* Ver.1.9.0h: KYRO badge parity and cumulative-distance list */
+.season-detail-kyro-badge{
+  padding:5px 10px!important;
+  border-radius:6px!important;
+  font-size:14px!important;
+  line-height:1!important;
+  background:#ffe600!important;
+  color:#000!important;
+  -webkit-text-fill-color:#000!important;
+  font-weight:950!important;
+}
+.season-detail-kyro-rank-card{
+  appearance:none;
+  width:100%;
+  min-height:118px;
+  border:1px solid #bdd6ef!important;
+  border-radius:14px;
+  background:rgba(255,255,255,.76);
+  color:inherit;
+  padding:14px 9px;
+  text-align:center;
+  cursor:pointer;
+  font:inherit;
+}
+.season-detail-kyro-rank-card span{display:flex;align-items:center;justify-content:center;gap:4px;color:#55718d;font-size:12px;font-weight:850;margin-bottom:7px}
+.season-detail-kyro-rank-card strong{display:block;color:#173f68;font-size:22px;white-space:nowrap}
+.season-detail-kyro-rank-card small{display:block;margin-top:7px;color:#1767b7;font-size:11px;font-weight:900}
+.season-detail-kyro-rank-card:active{transform:scale(.985)}
+.season-detail-kyro-rank-card:focus-visible{outline:3px solid rgba(23,115,230,.28);outline-offset:2px}
+.kyro-distance-list-modal-card{width:min(94vw,620px);max-height:calc(100dvh - 34px);overflow:auto}
+.kyro-distance-list-note{margin:0;color:#65758a;font-size:13px;line-height:1.55;font-weight:750}.kyro-distance-list-updated{margin:4px 0 14px;color:#6c7988;font-size:12px;line-height:1.55;font-weight:800;text-align:center}.kyro-distance-list-updated strong{font-size:12px;font-weight:850;color:#23364d}
+.kyro-distance-list{display:grid;gap:8px}
+.kyro-distance-row{position:relative;display:grid;grid-template-columns:86px minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px 13px;border:1px solid #dbe5ef;border-radius:14px;background:#fff}
+.kyro-distance-row.is-current{border-color:#2d83dc;background:#eaf4ff;box-shadow:0 0 0 2px rgba(45,131,220,.10)}
+.kyro-distance-row.is-pending{background:#f6f7f9;color:#7d8793}
+.kyro-distance-rank{display:flex;align-items:center;justify-content:center;gap:5px;color:#60748b;font-size:14px;font-weight:950;text-align:center;white-space:nowrap}
+.kyro-rank-change{font-size:12px;font-weight:950;line-height:1}.kyro-rank-change.is-up{color:#1677c8}.kyro-rank-change.is-down{color:#c45a5a}
+.kyro-distance-member{display:flex;min-width:0;flex-direction:column;gap:2px}
+.kyro-distance-member strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#1f2f43;font-size:16px}
+.kyro-distance-member small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#758397;font-size:11px;font-weight:750}
+.kyro-distance-value{color:#163f6a;font-size:16px;font-weight:950;white-space:nowrap}
+.kyro-distance-you{position:absolute;right:10px;top:-8px;padding:2px 7px;border-radius:999px;background:#176dcc;color:#fff;font-size:10px;font-weight:900}
+.kyro-distance-empty{padding:24px;text-align:center;color:#6f7c8c;font-weight:800}
+@media(max-width:390px){
+  .season-detail-kyro-badge{padding:5px 10px!important;font-size:14px!important}
+  .season-detail-kyro-rank-card{min-height:104px;padding:12px 7px}
+  .season-detail-kyro-rank-card strong{font-size:19px}
+  .kyro-distance-row{grid-template-columns:78px minmax(0,1fr) auto;padding:11px 10px;gap:8px}
+  .kyro-distance-value{font-size:14px}
+}
+
+
+/* Ver.1.9.0u: next-plan urgency colors */
+.next-card.is-tomorrow .next-plan-item{
+  background:#fff4d6;
+  border:1px solid rgba(240,180,41,.55);
+}
+.next-card.is-tomorrow .section-label{color:#9a6400}
+.next-card.is-today .next-plan-item{
+  background:#ffead8;
+  border:1px solid rgba(224,120,35,.5);
+}
+.next-card.is-today .section-label{color:#b45309}
+
+/* Ver.1.9.0ze: KYRO情報集約・メンバーカード導線 */
+.kyro-stats-grid>.kyro-stat-card{
+  padding:13px;
+  border:1px solid #e0e6ed;
+  border-radius:15px;
+  background:#fff;
+}
+.kyro-stats-grid>.kyro-stat-card-button{
+  width:100%;
+  text-align:left;
+  font:inherit;
+  cursor:pointer;
+  appearance:none;
+  -webkit-appearance:none;
+}
+.kyro-stats-grid>.kyro-stat-card-button:active{transform:scale(.985)}
+.kyro-stats-grid>.kyro-stat-card-button:focus-visible{outline:3px solid rgba(23,115,230,.25);outline-offset:2px}
+.kyro-page-card .season-detail-kyro{margin-top:12px}
+
+
+/* Ver.1.9.0zf: SRC-KYRO個人記録の利用者表示 */
+.season-detail-kyro-user{display:flex;align-items:center;gap:7px;min-width:0;white-space:nowrap}
+.season-detail-kyro-person{font-size:18px;line-height:1}
+#seasonDetailKyroMemberName{font-weight:900;color:#1d4f83}
+#seasonDetailKyroUserName{font-size:13px;color:#4e7196;font-weight:800;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:390px){
+  .season-detail-kyro-user{gap:5px}
+  .season-detail-kyro-person{font-size:16px}
+  #seasonDetailKyroMemberName{font-size:15px}
+  #seasonDetailKyroUserName{font-size:11px}
+}
+
+
+/* Ver.1.9.0zg: KYRO個人見出しを2行化し利用者名を強調 */
+.kyro-page-card .season-detail-kyro-heading{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  justify-content:center;
+  gap:10px;
+}
+.kyro-page-card .season-detail-kyro-user{
+  width:100%;
+  justify-content:center;
+  gap:10px;
+  white-space:nowrap;
+}
+.kyro-page-card .season-detail-kyro-person{font-size:20px}
+.kyro-page-card #seasonDetailKyroMemberName,
+.kyro-page-card #seasonDetailKyroUserName{
+  font-size:18px;
+  line-height:1.1;
+  font-weight:950;
+  color:#1d4f83;
+  overflow:visible;
+  text-overflow:clip;
+}
+.kyro-page-card .season-detail-kyro-period{
+  display:block;
+  width:100%;
+  text-align:center;
+  font-size:13px;
+  line-height:1.3;
+  font-weight:900;
+  color:#4e7196;
+}
+@media(max-width:390px){
+  .kyro-page-card .season-detail-kyro-heading{gap:8px}
+  .kyro-page-card .season-detail-kyro-user{gap:8px}
+  .kyro-page-card .season-detail-kyro-person{font-size:18px}
+  .kyro-page-card #seasonDetailKyroMemberName,
+  .kyro-page-card #seasonDetailKyroUserName{font-size:17px}
+  .kyro-page-card .season-detail-kyro-period{font-size:12px}
+}
+
+
+/* Ver.1.9.0zk: クラブ・個人の更新日時を統一し個人最終更新カードを廃止 */
+.kyro-page-card .kyro-updated,
+.kyro-page-card .kyro-update-line{
+  font-size:14px;
+  line-height:1.35;
+  font-weight:850;
+  color:#607187;
+}
+.kyro-page-card .kyro-updated{
+  margin:2px 2px 13px;
+  text-align:left;
+}
+.kyro-page-card .kyro-personal-update{
+  display:block;
+  width:100%;
+  text-align:center;
+}
+.kyro-page-card .kyro-personal-update #seasonDetailKyroUpdated{
+  font:inherit;
+  color:inherit;
+}
+.kyro-page-card .season-detail-kyro-heading{gap:7px}
+@media(max-width:390px){
+  .kyro-page-card .kyro-updated,
+  .kyro-page-card .kyro-update-line{font-size:13px}
+}
+
+/* Ver.1.9.0zk: お知らせ投稿日自動設定の案内 */
+.announcement-auto-date-note {
+  margin: 10px 2px 12px;
+  color: #5f6f82;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+
+/* Ver.1.9.0zl: お知らせ管理一覧に投稿日を表示 */
+.announcement-admin-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.announcement-admin-title{min-width:0;flex:1}
+.announcement-admin-date{flex:0 0 auto;padding-top:2px;color:var(--muted);font-size:12px;font-weight:800;white-space:nowrap}
+@media (max-width:390px){.announcement-admin-date{font-size:11px}}
+
+
+/* Ver.1.9.0zm: シーズン活動記録の2桁回数表示を調整 */
+.season-activity-count strong{
+  display:inline-flex;
+  align-items:baseline;
+  justify-content:flex-end;
+  gap:1px;
+  letter-spacing:normal;
+}
+.season-activity-count .season-count-number{
+  font-size:1em;
+  line-height:1;
+}
+.season-activity-count .season-count-number-compact{
+  font-size:.88em;
+}
+.season-activity-count .season-count-unit{
+  margin-left:0;
+  font-size:.68em;
+  line-height:1;
+}
+
+/* Ver.1.9.0zn: 数字と「回」の間隔だけを通常に戻す */
+
+/* Ver.1.9.0zxc: KYRO個人順位の前回比表示。順位列を固定幅にして名前開始位置を統一 */
+
+/* Ver.1.9.0zxe: メンバー管理に最終利用日時を表示 */
+.member-admin-last-active{
+  margin-left:auto;
+  flex:0 0 auto;
+  text-align:right;
+  line-height:1.25;
+  color:#64748b;
+}
+.member-admin-last-active span{
+  display:block;
+  font-size:11px;
+  font-weight:850;
+}
+.member-admin-last-active strong{
+  display:block;
+  margin-top:2px;
+  font-size:12px;
+  font-weight:900;
+  white-space:nowrap;
+  color:#475569;
+}
+@media(max-width:520px){
+  .member-admin-summary{gap:8px}
+  .member-admin-last-active strong{font-size:11px}
+}
+
+
+/* Ver.1.9.0zxe: お知らせをトップ見出し表示 + 全件モーダルへ変更 */
+#announcementCard{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  box-sizing:border-box;
+  cursor:pointer;
+  overflow:hidden;
+  outline:none;
+}
+#announcementCard:focus-visible{
+  box-shadow:0 0 0 3px rgba(28,103,207,.18),var(--shadow);
+}
+.announcement-card-main{
+  display:block;
+  flex:1;
+  min-width:0;
+}
+.announcement-card-chevron{
+  flex:0 0 auto;
+  color:#64748b;
+  font-size:34px;
+  font-weight:700;
+  line-height:1;
+}
+#announcementList{
+  max-height:none !important;
+  overflow:visible !important;
+  padding-right:0 !important;
+}
+.announcement-preview-list{
+  display:grid;
+  gap:0;
+  margin-top:8px;
+}
+.announcement-preview-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  min-height:30px;
+  padding:6px 0;
+  border-top:1px solid #e7edf4;
+}
+.announcement-preview-item:first-child{border-top:0}
+.announcement-preview-title{
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  color:var(--charcoal);
+  font-size:14px;
+  font-weight:850;
+  text-align:left;
+}
+.announcement-preview-date{
+  flex:0 0 auto;
+  color:var(--muted);
+  font-size:11px;
+  font-weight:800;
+  white-space:nowrap;
+}
+#announcementPublicModal .announcement-public-modal-card{
+  display:flex;
+  flex-direction:column;
+  max-height:calc(100dvh - var(--member-modal-top,180px) - 50px);
+  overflow:hidden;
+}
+.announcement-public-note{
+  margin:0 0 10px;
+  color:var(--muted);
+  font-size:13px;
+  font-weight:750;
+}
+.announcement-public-list{
+  display:grid;
+  gap:10px;
+  min-height:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  padding:2px 3px 6px 0;
+}
+.announcement-public-item{
+  padding:13px 14px;
+  border:1px solid #f0d48b;
+  border-radius:15px;
+  background:#fff8e6;
+}
+.announcement-public-item-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:10px;
+}
+.announcement-public-item-title{
+  min-width:0;
+  margin:0;
+  color:var(--charcoal);
+  font-size:16px;
+  font-weight:900;
+  line-height:1.35;
+}
+.announcement-public-item-date{
+  flex:0 0 auto;
+  padding-top:2px;
+  color:var(--muted);
+  font-size:11px;
+  font-weight:800;
+  white-space:nowrap;
+}
+.announcement-public-item-body{
+  margin-top:6px;
+  color:var(--muted);
+  font-size:14px;
+  font-weight:650;
+  line-height:1.55;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.announcement-public-empty{
+  padding:20px 8px;
+  color:var(--muted);
+  font-weight:800;
+  text-align:center;
+}
+@media(max-width:390px){
+  .announcement-preview-title{font-size:13px}
+  .announcement-preview-date{font-size:10px}
+  .announcement-public-item-title{font-size:15px}
+}
+
+
+/* Ver.1.9.0zxg: 4件以上のお知らせがある場合だけ「…」を表示 */
+.announcement-more-indicator{
+  display:block;
+  margin-top:0;
+  padding:0 2px 0 0;
+  color:var(--muted);
+  font-size:20px;
+  font-weight:900;
+  line-height:.75;
+  letter-spacing:2px;
+  text-align:right;
+}
+.announcement-more-indicator.hidden{display:none!important}
+
+
+/* Ver.1.9.0zxg: current user identity layout */
+.user-menu-card{
+  align-items:center;
+}
+.user-menu-card-main{
+  overflow:hidden;
+}
+.user-menu-card .current-user{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-top:4px;
+}
+.user-menu-card .current-user-emoji{
+  flex:0 0 auto;
+  font-size:28px;
+  line-height:1;
+}
+.current-user-identity{
+  min-width:0;
+  flex:1 1 auto;
+}
+.user-menu-card .current-user-name-button{
+  display:block;
+  max-width:100%;
+  border:0;
+  padding:0;
+  background:transparent;
+  color:var(--text);
+  text-align:left;
+  cursor:pointer;
+}
+.user-menu-card .current-user-name-button strong{
+  font-size:22px;
+  line-height:1.1;
+}
+.current-user-meta{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  min-width:0;
+  margin-top:5px;
+  color:#536273;
+  font-size:11px;
+  font-weight:800;
+  line-height:1.2;
+  white-space:nowrap;
+}
+.current-user-src{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  flex:0 0 auto;
+}
+.current-user-separator{
+  flex:0 0 auto;
+  color:#cbd5e1;
+  font-weight:700;
+}
+.current-user-src-dot{
+  width:8px;
+  height:8px;
+  border-radius:999px;
+  background:#20b83b;
+  box-shadow:0 0 0 2px rgba(32,184,59,.08);
+}
+.current-user-kyro{
+  flex:0 0 auto;
+  margin:0;
+  padding:2px 7px 3px;
+  border-radius:6px;
+  font-size:10px;
+  line-height:1;
+}
+.current-user-nickname{
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  color:#64748b;
+  font-size:11px;
+  font-weight:800;
+}
+@media(max-width:360px){
+  .user-menu-card .current-user{gap:7px}
+  .user-menu-card .current-user-emoji{font-size:25px}
+  .user-menu-card .current-user-name-button strong{font-size:20px}
+  .current-user-meta{gap:5px;font-size:10px}
+  .current-user-kyro{font-size:9px;padding:2px 6px}
+  .current-user-nickname{font-size:10px}
+}
+
+
+/* Ver.1.9.0zxi: current-user detail row refinements */
+.current-user-card{
+  position:relative;
+}
+.current-user-main{
+  min-width:0;
+  padding-right:0;
+}
+.current-user-subrow{
+  gap:6px;
+  min-width:0;
+  width:calc(100% + 190px);
+  max-width:none;
+  overflow:visible;
+}
+.current-user-src{
+  gap:4px;
+  flex:0 0 auto;
+}
+.current-user-separator{
+  margin:0 1px;
+  flex:0 0 auto;
+}
+.current-user-kyro{
+  flex:0 0 auto;
+}
+.current-user-nickname{
+  flex:1 1 auto;
+  min-width:0;
+  max-width:none;
+  overflow:visible;
+  text-overflow:clip;
+  white-space:nowrap;
+}
+.current-user-menu{
+  position:relative;
+  z-index:2;
+}
+
+@media(max-width:640px){
+  .current-user-subrow{
+    width:calc(100% + 150px);
+    gap:5px;
+  }
+  .current-user-separator{
+    margin:0;
+  }
+  .current-user-nickname{
+    font-size:14px;
+  }
+}
+
+
+/* Ver.1.9.0zxj: current-user card — menu独立配置 / metadata全幅 */
+.user-menu-card{
+  position:relative;
+  display:block;
+  align-items:initial;
+  justify-content:initial;
+}
+.user-menu-card-main{
+  width:100%;
+  min-width:0;
+  overflow:visible;
+}
+.user-menu-card .current-user{
+  width:100%;
+  min-width:0;
+  padding-right:0;
+}
+.current-user-identity{
+  width:calc(100% - 38px);
+  min-width:0;
+}
+.user-menu-card .current-user-name-button{
+  max-width:calc(100% - 150px);
+}
+.current-user-meta{
+  width:100%;
+  max-width:none;
+  gap:4px;
+  overflow:visible;
+  padding-right:0;
+}
+.current-user-separator{
+  margin:0;
+}
+.current-user-nickname{
+  flex:0 1 auto;
+  max-width:none;
+  overflow:visible;
+  text-overflow:clip;
+  white-space:nowrap;
+}
+.user-card-menu-button{
+  position:absolute;
+  right:14px;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:2;
+}
+@media(max-width:360px){
+  .user-card-menu-button{right:12px}
+  .user-menu-card .current-user-name-button{max-width:calc(100% - 126px)}
+  .current-user-meta{gap:3px}
+}
+
+
+/* Ver.1.9.0zxk: お知らせ一覧の日付表示を全行で完全統一 */
+.notice-date,
+.notice-item-date,
+.announcement-date,
+.announcement-item-date,
+.notice-preview-date,
+.notice-row time,
+.announcement-row time {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0 !important;
+  font-variant-numeric: tabular-nums !important;
+  font-feature-settings: "tnum" 1 !important;
+  white-space: nowrap !important;
+}
+
+
+/* Ver.1.9.0zxl: ラン＆ウォーク以外のイベントを薄い黄色〜オレンジで識別 */
+.day-cell.other-run-event:not(.cancelled-event){
+  background:#fff7e6;
+  border-color:#f4c26b;
+}
+.day-cell.other-run-event:not(.cancelled-event)::after{
+  background:#f59e0b;
+}
+.day-cell.other-run-event:not(.cancelled-event) .day-note{
+  color:#b45309;
+  font-weight:900;
+}
+.day-cell.other-run-event:not(.cancelled-event) .calendar-event-label{
+  background:#fffaf0;
+  color:#9a5a00;
+}
+/* 中止イベントは種類にかかわらず従来の赤表示を優先 */
+.day-cell.other-run-event.cancelled-event{
+  background:#fcebea;
+  border-color:rgba(214,69,69,.45);
+}
+.day-cell.other-run-event.cancelled-event::after{
+  background:var(--red);
+}
+.day-cell.other-run-event.cancelled-event .day-note{
+  color:var(--red);
+}
+
+
+/* Ver.1.9.0zxo: TOP GYM QUEST */
+.gym-quest-card{margin-bottom:14px;padding:15px 16px;border-radius:22px;background:#fff;box-shadow:var(--shadow);border:1px solid #e8edf3}
+.gym-quest-card.gym-quest-compact{background:linear-gradient(135deg,#fff,#fff9ec);border-color:#f4d58b}
+.gym-quest-card.gym-quest-candidate{background:linear-gradient(135deg,#fffaf0,#fff4dc);border-color:#f0c66c}
+.gym-quest-card.gym-quest-mine{background:linear-gradient(135deg,#f8fbff,#eef6ff);border-color:#bfdcff}
+.gym-quest-card.gym-quest-subsidy{box-shadow:0 12px 30px rgba(31,157,85,.13);border-color:#9fd8b8}
+.gym-quest-heading{color:#0f5fc8;font-size:15px;font-weight:900;margin-bottom:7px}
+.gym-quest-candidate .gym-quest-heading{color:#c26700}
+.gym-quest-content{color:var(--text);font-weight:800;line-height:1.45}
+.gym-quest-main{font-size:15px;font-weight:900}.gym-quest-sub{margin-top:4px;color:var(--muted);font-size:12px;font-weight:800}.gym-quest-date{font-size:14px;font-weight:900}.gym-quest-participants{margin-top:5px;font-size:13px;color:var(--muted);font-weight:900}.gym-quest-participants span{color:#c26700}.gym-quest-subsidy .gym-quest-participants span{color:var(--green)}
+.gym-quest-action{width:100%;margin-top:10px;border:0;border-radius:14px;padding:11px 13px;background:#eef4fb;color:#0f5fc8;font-weight:900;text-align:right}.gym-quest-candidate .gym-quest-action{background:#fff0d6;color:#b45309}.gym-quest-mine .gym-quest-action{background:#e7f1ff;color:#0f5fc8}
+.gym-quest-selected{margin-top:9px;padding:10px 12px;border-radius:14px;background:#fff;border:1px solid #d8e8fb;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center}.gym-quest-selected span{grid-column:1/-1;color:var(--muted);font-size:11px}.gym-quest-selected strong{font-size:15px}.gym-quest-selected small{color:var(--muted);font-weight:700}.gym-quest-selected.empty strong{grid-column:1/-1;color:var(--muted)}
+.gym-quest-modal-card{max-height:86vh}.gym-quest-modal-lead{margin:12px 0;color:var(--muted);font-weight:800}.gym-quest-option-list{display:grid;gap:9px}.gym-quest-option{width:100%;display:grid;grid-template-columns:38px 1fr 26px;gap:10px;align-items:center;border:1px solid var(--border);border-radius:16px;background:#fff;padding:12px;text-align:left;color:var(--text)}.gym-quest-option.selected{border:2px solid #f0b429;background:#fff9e8}.gym-quest-option-icon{font-size:24px;text-align:center}.gym-quest-option-copy{display:grid;gap:2px}.gym-quest-option-copy strong{font-size:14px}.gym-quest-option-copy small{font-size:12px;color:var(--muted);font-weight:700}.gym-quest-option-check{color:#d88a00;font-size:20px;font-weight:900;text-align:center}
+@media(max-width:360px){.gym-quest-card{padding:13px 14px}.gym-quest-main{font-size:14px}.gym-quest-option{grid-template-columns:32px 1fr 22px;padding:10px}.gym-quest-option-icon{font-size:21px}}
+
+
+/* Ver.1.9.0zxp: GYM QUEST card navigation / compact action */
+.gym-quest-card{cursor:pointer}
+.gym-quest-card:focus-visible{outline:3px solid rgba(15,95,200,.25);outline-offset:2px}
+.gym-quest-action{
+  margin-top:6px !important;
+  padding:5px 10px !important;
+  min-height:28px;
+  border-radius:10px !important;
+  font-size:12px;
+  line-height:1.15;
+}
+
+
+/* Ver.1.9.0zxq: prevent long event-detail text / URLs from overflowing */
+.event-detail-view,
+.event-detail-view *,
+.event-detail-card,
+.event-detail-card *,
+.event-detail-memo,
+.event-detail-note {
+  min-width: 0;
+}
+.event-detail-memo,
+.event-detail-note,
+.event-detail-view .memo,
+.event-detail-view .note,
+.event-detail-view .settings-note {
+  max-width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+
+/* Ver.1.9.0zxr: 「このイベントを開く」遷移先でも長いURLを折り返す */
+#detailView,
+#detailView *,
+#eventDetailView,
+#eventDetailView *,
+#eventDetailModal,
+#eventDetailModal *,
+.event-detail-view,
+.event-detail-view *,
+.event-detail-screen,
+.event-detail-screen *,
+.detail-view,
+.detail-view * {
+  min-width: 0;
+}
+
+#detailMemo,
+#eventMemo,
+#eventDetailMemo,
+#detailView .memo,
+#detailView .note,
+#eventDetailView .memo,
+#eventDetailView .note,
+#eventDetailModal .memo,
+#eventDetailModal .note,
+.event-detail-view .memo,
+.event-detail-view .note,
+.event-detail-screen .memo,
+.event-detail-screen .note,
+.detail-view .memo,
+.detail-view .note {
+  max-width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* opened event views sometimes render memo text without a dedicated memo class */
+#detailView p,
+#detailView div,
+#eventDetailView p,
+#eventDetailView div,
+.event-detail-screen p,
+.event-detail-screen div {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Ver.1.9.0zxs: compact QUEST action + level/XP */
+.gym-quest-action-hidden{display:none!important}
+.gym-quest-selected-head{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
+.gym-quest-selected-head>span{grid-column:auto;min-width:0}
+.gym-quest-inline-action{appearance:none;border:0;background:transparent;padding:4px 0 4px 8px;margin:0;color:#0f5fc8;font-size:12px;line-height:1.2;font-weight:900;white-space:nowrap;cursor:pointer}
+.gym-quest-level{margin-top:6px;padding:0 2px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:#334155;font-size:12px;line-height:1.3;font-weight:900}
+.gym-quest-level span{color:#64748b;white-space:nowrap}
+@media(max-width:360px){.gym-quest-inline-action{font-size:11px}.gym-quest-level{gap:7px;font-size:11px}}
+
+
+/* Ver.1.9.0zxu: TOP「みんなのおすすめ」最大3件プレビュー */
+.recommendation-mini-main{gap:5px}
+.recommendation-mini-title{display:block}
+.recommendation-mini-preview.recommendation-mini-list{display:grid;align-items:stretch;gap:0;overflow:visible}
+.recommendation-mini-item{min-width:0;min-height:27px;padding:5px 0;border-top:1px solid #e7edf4;display:flex;align-items:center;justify-content:space-between;gap:8px;color:#425466;font-size:12px;font-weight:850}
+.recommendation-mini-item:first-child{border-top:0}
+.recommendation-mini-item-title{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.recommendation-mini-likes{flex:0 0 auto;color:var(--blue);white-space:nowrap;font-size:11px}
+.recommendation-mini-empty{display:block;color:#425466}
+.recommendation-more-indicator{display:block;margin-top:-1px;padding-right:2px;text-align:right;color:var(--muted);font-size:19px;line-height:.75;font-weight:900;letter-spacing:2px}
+.recommendation-more-indicator.hidden{display:none!important}
+@media(max-width:380px){.recommendation-mini-item{font-size:11px;min-height:25px;padding:4px 0}.recommendation-mini-likes{font-size:10px}}
+
+
+/* Ver.1.9.0zxv: イベント「メモ」内URLをクリック可能にする */
+.event-message,
+.event-detail-memo{
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+}
+.event-memo-link{
+  color:#0f63c9;
+  text-decoration:underline;
+  text-underline-offset:2px;
+  overflow-wrap:anywhere;
+  word-break:break-all;
+}
+.event-memo-link:visited{color:#0f63c9}
+
+
+/* Ver.1.9.0zya: FITNESS POINT Phase 1（画面骨格） */
+.fitness-point-card{
+  width:100%;margin:0 0 14px;padding:12px 14px;border:1px solid #cfe0ff;border-radius:16px;
+  background:#f7faff;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  text-align:left;box-shadow:0 5px 14px rgba(20,55,95,.06);cursor:pointer
+}
+.fitness-point-card-main{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;flex:1}
+.fitness-point-card-title{font-size:13px;font-weight:950;color:#1d3557;white-space:nowrap}
+.fitness-point-card-value{font-size:12px;color:#52647a;white-space:nowrap}
+.fitness-point-card-value strong{font-size:14px;color:#0f63c9}
+.fitness-point-card-chevron{font-size:24px;color:#6b7d91;line-height:1}
+.fitness-point-modal-card{max-width:430px}
+.fitness-point-season{text-align:center;font-weight:900;color:#44566d;margin:2px 0 10px}
+.fitness-point-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#eef3f9;padding:4px;border-radius:12px;margin-bottom:12px}
+.fitness-point-tab{border:0;background:transparent;border-radius:9px;padding:9px 6px;font-weight:900;color:#68788b}
+.fitness-point-tab.active{background:#fff;color:#0f63c9;box-shadow:0 1px 5px rgba(20,55,95,.12)}
+.fitness-point-panel{min-height:240px}
+.fitness-point-placeholder{padding:14px;border:1px dashed #bfd0e5;border-radius:13px;background:#fbfdff;color:#52647a}
+.fitness-point-placeholder strong{display:block;color:#26384d;margin-bottom:5px}
+.fitness-point-placeholder p{margin:0;font-size:12px;line-height:1.6}
+.fitness-point-ranking-demo{margin-top:10px;border:1px solid #e0e7f0;border-radius:13px;overflow:hidden}
+.fitness-point-ranking-demo div{display:flex;justify-content:space-between;padding:10px 12px;border-top:1px solid #edf1f5;font-size:13px}
+.fitness-point-ranking-demo div:first-child{border-top:0;background:#fffaf0}
+.fitness-point-ranking-demo strong{color:#0f63c9}
+.fitness-point-note{font-size:11px;color:#77879a;margin:9px 2px}
+.fitness-point-summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.fitness-point-summary-grid div{background:#f7faff;border:1px solid #d9e6f7;border-radius:12px;padding:11px}
+.fitness-point-summary-grid span{display:block;font-size:11px;color:#66778b;font-weight:800}
+.fitness-point-summary-grid strong{display:block;margin-top:3px;font-size:18px;color:#0f63c9}
+.fitness-point-history{min-height:105px}
+.fitness-point-rule-mini{display:grid;gap:4px;margin-top:12px;padding:11px 12px;background:#fff8e9;border:1px solid #f2ddb0;border-radius:12px;font-size:11px;color:#675a40}
+.fitness-point-rule-mini strong{font-size:12px;color:#4d422d}
+@media(max-width:380px){
+  .fitness-point-card{padding:10px 12px}
+  .fitness-point-card-main{align-items:flex-start;flex-direction:column;gap:3px}
+}
+
+.fitness-point-record-button{width:100%;margin-top:10px;border:1px solid #bcd6f7;border-radius:13px;background:#eef6ff;color:#0f63c9;padding:12px;font-weight:950}.fitness-point-record-modal-card{max-width:430px}.fitness-point-record-date{text-align:center;font-weight:900;color:#52647a;margin:-2px 0 8px}.fitness-point-record-lead{font-size:12px;color:#66778b}.fitness-point-check-row{display:flex;align-items:center;gap:10px;padding:11px 10px;margin:7px 0;border:1px solid #dfe7f1;border-radius:12px}.fitness-point-check-row input{width:19px;height:19px}.fitness-point-check-row span{flex:1;font-size:13px;font-weight:800}.fitness-point-check-row strong{font-size:12px;color:#0f63c9}.fitness-point-machine-box{padding:11px 10px;margin:7px 0;border:1px solid #dfe7f1;border-radius:12px}.fitness-point-machine-box>div:first-child{display:flex;justify-content:space-between}.fitness-point-machine-options{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}.fitness-point-machine-options label{font-size:12px;background:#f6f8fb;border-radius:9px;padding:8px}.fitness-point-quest-row{background:#fff9ea;border-color:#f0d99b}.fitness-point-quest-row small{display:block;font-size:9px}.fitness-point-total{display:flex;align-items:end;justify-content:space-between;margin:13px 0;padding:13px;border-radius:13px;background:#eef6ff}.fitness-point-total strong{font-size:25px;color:#0f63c9}
+
+/* Ver.1.9.0zye: QUEST参加時の操作フィードバック */
+#confirmGymQuestButton.is-saving{opacity:.75;cursor:wait}
+#confirmGymQuestButton.is-success{background:#1f9d55;border-color:#1f9d55;color:#fff}
+.app-toast{
+  position:fixed;left:50%;bottom:max(22px,calc(env(safe-area-inset-bottom) + 16px));
+  transform:translate(-50%,14px);z-index:9999;width:min(calc(100% - 32px),430px);
+  padding:12px 15px;border-radius:14px;background:rgba(27,39,53,.96);color:#fff;
+  box-shadow:0 12px 30px rgba(0,0,0,.22);font-size:13px;line-height:1.45;text-align:left;
+  opacity:0;transition:opacity .18s ease,transform .18s ease;pointer-events:none
+}
+.app-toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Ver.1.9.0zza: FITNESS POINT registration */
+#saveFitnessPointButton:disabled{opacity:.72;cursor:default}
+
+/* Ver.1.9.0zzb: admin POINT test entry */
+.fitness-point-test-notice{
+  margin:0 0 10px;
+  padding:8px 10px;
+  border:1px solid #ead39a;
+  border-radius:10px;
+  background:#fff8e8;
+  color:#735b23;
+  font-size:11px;
+  font-weight:800;
+  line-height:1.5;
+}
+
+/* Ver.1.9.0zze: isolated FITNESS POINT season aggregation */
+.fitness-point-ranking-list{display:grid;gap:7px}
+.fitness-point-ranking-row{
+  display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:9px;align-items:center;
+  padding:10px 11px;border:1px solid #e2e9f2;border-radius:12px;background:#fff;
+}
+.fitness-point-ranking-row.is-me{border-color:#9ec7fa;background:#eef6ff}
+.fitness-point-ranking-position{font-size:12px;font-weight:950;color:#5c6c80}
+.fitness-point-ranking-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:900;color:#27394d}
+.fitness-point-ranking-score{font-size:14px;font-weight:950;color:#0f63c9;white-space:nowrap}
+.fitness-point-ranking-empty{padding:18px 12px;text-align:center;color:#718198;font-size:12px}
+.fitness-point-history-list{display:grid;gap:7px}
+.fitness-point-history-row{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:9px;align-items:center;
+  padding:10px 11px;border:1px solid #e2e9f2;border-radius:12px;background:#fff;
+}
+.fitness-point-history-date{font-size:11px;font-weight:900;color:#617287;white-space:nowrap}
+.fitness-point-history-main{min-width:0}
+.fitness-point-history-main strong{display:block;font-size:12px;color:#34475d}
+.fitness-point-history-main small{display:block;margin-top:2px;font-size:10px;color:#78889b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fitness-point-history-score{font-size:14px;font-weight:950;color:#0f63c9;white-space:nowrap}
+
+/* Ver.1.9.0zzf: admin-only aggregate test */
+.fitness-point-admin-test{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin:0 0 10px;padding:8px 10px;border:1px solid #ead39a;border-radius:10px;
+  background:#fff8e8;color:#735b23;font-size:11px;font-weight:800;
+}
+.fitness-point-admin-test button{
+  border:1px solid #d6a933;border-radius:9px;background:#fff;color:#7d5a00;
+  padding:7px 9px;font-size:11px;font-weight:900;
+}
+.fitness-point-admin-test button.is-active{background:#fff0b8;border-color:#bd8500}
+
+/* Ver.1.9.0zzh: お知らせカードを目立たせる配色 */
+.announcement-card{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(180deg,#fffaf0 0%,#fff6df 100%);
+  border:1px solid #f0c96f;
+  box-shadow:0 8px 22px rgba(161,112,0,.10);
+}
+.announcement-card::before{
+  content:"";
+  position:absolute;
+  left:0;top:0;bottom:0;
+  width:5px;
+  background:#e9a400;
+}
+.announcement-card .section-label,
+#announcementHeading{
+  color:#c77700;
+  font-weight:950;
+}
+.announcement-card #announcementList{color:#27313d;}
+.announcement-card .announcement-more-indicator,
+.announcement-card .announcement-card-chevron{color:#c77700;}
+.announcement-card:hover{border-color:#e5b347;}
+
+/* Ver.1.9.0zzj: イベント詳細の自動ステータス欄 */
+.event-detail-status-notice{
+  margin-top:10px;padding:10px 12px;border-radius:10px;background:#fff;
+  color:#536176;font-size:12px;font-weight:900;line-height:1.5;
+}
+.event-detail-memo{margin-top:8px}
+
+/* Ver.1.9.0zzm: FITNESS POINT「自分の記録」を活動記録として強化 */
+.fitness-point-activity-card{
+  margin:12px 0 10px;
+  padding:14px;
+  border:1px solid #dbe5ef;
+  border-radius:14px;
+  background:#f8fbfe;
+}
+.fitness-point-activity-card h3{
+  margin:0 0 10px;
+  color:#34465a;
+  font-size:14px;
+  font-weight:950;
+}
+.fitness-point-activity-list{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+.fitness-point-activity-list div{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:9px 10px;
+  border-radius:10px;
+  background:#fff;
+  font-size:12px;
+}
+.fitness-point-activity-list strong{
+  white-space:nowrap;
+  color:#214c78;
+  font-size:14px;
+}
+.fitness-point-activity-list div:last-child:nth-child(odd){
+  grid-column:1 / -1;
+}
+.fitness-point-history-heading{
+  margin:14px 2px 8px;
+  color:#42566d;
+  font-size:13px;
+  font-weight:950;
+}
+
+/* Ver.1.9.0zzr: ヘルプ内のフォント・文字ウェイト統一 */
+#helpModal,
+#helpModal .help-content,
+#helpModal .help-content *{
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic","Segoe UI",sans-serif;
+}
+
+#helpModal .help-section p,
+#helpModal .help-section li{
+  color:var(--muted);
+  font-size:13px;
+  font-weight:700;
+  line-height:1.75;
+}
+
+#helpModal .help-section h3{
+  margin:18px 0 10px;
+  color:var(--charcoal);
+  font-size:15px;
+  font-weight:900;
+  line-height:1.5;
+}
+
+#helpModal .help-section h4{
+  margin:16px 0 8px;
+  color:var(--charcoal);
+  font-size:13px;
+  font-weight:900;
+  line-height:1.5;
+}
+
+#helpModal .help-steps{
+  color:var(--muted);
+  font-size:13px;
+  font-weight:700;
+  line-height:1.75;
+}
+
+#helpModal .help-steps li{
+  margin-bottom:9px;
+}
+
+#helpModal .help-section strong{
+  font-family:inherit;
+  font-weight:900;
+  color:inherit;
+}
+
+/* Ver.1.9.0zzs: お知らせ既読/未読（端末localStorage） */
+.announcement-card-compact{
+  min-height:68px;
+  display:flex;
+  align-items:center;
+  background:#fff;
+  border:1px solid #dce5ef;
+  box-shadow:0 7px 20px rgba(30,54,82,.07);
+}
+.announcement-card-compact::before{display:none}
+.announcement-card-compact.has-unread{
+  background:linear-gradient(180deg,#fff9e9 0%,#fff3d5 100%);
+  border-color:#efc45a;
+  box-shadow:0 8px 22px rgba(161,112,0,.12);
+}
+.announcement-card-compact.has-unread::before{
+  content:"";display:block;position:absolute;left:0;top:0;bottom:0;width:5px;background:#e9a400;
+}
+.announcement-card-compact.all-read{background:#fff;border-color:#dce5ef}
+.announcement-card-compact .announcement-card-main{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-width:0;
+}
+.announcement-card-compact #announcementHeading{color:#194f93;font-weight:950;white-space:nowrap}
+.announcement-card-compact.has-unread #announcementHeading{color:#bb7100}
+.announcement-card-status{font-size:12px;font-weight:850;color:#66778c;text-align:right;white-space:nowrap}
+.announcement-unread-count{color:#c87300;font-weight:950}
+.announcement-read-complete{color:#3f7b59;font-weight:900}
+.announcement-card-compact .announcement-card-chevron{color:#55708d;font-size:25px}
+.announcement-card-compact.has-unread .announcement-card-chevron{color:#c77700}
+
+.announcement-public-list{display:grid;gap:9px}
+.announcement-public-item.announcement-read-item{
+  padding:0;overflow:hidden;border-radius:13px;border:1px solid #dfe7ef;background:#fff;
+}
+.announcement-public-item.announcement-read-item.is-unread{
+  background:#fff5d9;border-color:#efc45a;
+}
+.announcement-public-item-toggle{
+  width:100%;border:0;background:transparent;padding:12px 13px;display:flex;align-items:center;gap:10px;text-align:left;color:inherit;
+}
+.announcement-public-item-head{flex:1;min-width:0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.announcement-public-title-wrap{min-width:0;display:flex;align-items:center;gap:7px}
+.announcement-read-badge{flex:0 0 auto;font-size:10px;font-weight:950;color:#77869a}
+.is-unread .announcement-read-badge{color:#c77700}
+.announcement-public-item-title{font-size:13px;font-weight:950;color:#253548;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.announcement-public-item-date{flex:0 0 auto;font-size:10px;font-weight:800;color:#78879a}
+.announcement-item-chevron{flex:0 0 auto;font-size:20px;font-weight:900;color:#60758d}
+.announcement-public-item-body.announcement-item-body-collapsed{
+  padding:0 13px 13px;font-size:12px;font-weight:700;line-height:1.75;color:#536479;white-space:pre-wrap;
+}
+.announcement-public-item-body.hidden{display:none}
+
+/* Ver.1.9.0zzt: お知らせは未読なしでも淡い専用色を維持 */
+.announcement-card,
+.announcement-summary-card{
+  background:linear-gradient(180deg,#fffaf1 0%,#fff7e6 100%);
+  border-color:#efd18d;
+}
+.announcement-card.has-unread,
+.announcement-summary-card.has-unread{
+  background:linear-gradient(180deg,#fff4d8 0%,#ffedc2 100%);
+  border-color:#e7b949;
+  box-shadow:0 8px 22px rgba(161,112,0,.12);
+}
+.announcement-card.no-unread,
+.announcement-summary-card.no-unread{
+  background:linear-gradient(180deg,#fffaf1 0%,#fff7e6 100%);
+  border-color:#efd18d;
+}
+
+/* Ver.1.9.0zzv: TOPカードの「>」表示を統一 */
+.announcement-card-chevron,
+.fitness-point-card-chevron,
+.season-activity-chevron,
+.kyro-mini-chevron,
+.message-board-chevron,
+.recommendation-mini-chevron,
+.dashboard-next-arrow{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif !important;
+  font-size:28px !important;
+  font-weight:800 !important;
+  line-height:1 !important;
+  width:24px;
+  min-width:24px;
+  text-align:center;
+  letter-spacing:0;
+  font-style:normal;
+}
+
+
+/* Ver.1.9.0zzz: TOP current-user card refresh row */
+.user-menu-card{
+  padding-bottom:12px;
+}
+.user-card-menu-button{
+  top:31px;
+  transform:none;
+}
+.portal-refresh-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  width:100%;
+  margin-top:11px;
+  padding:7px 8px 7px 10px;
+  border:1px solid #cfe3fb;
+  border-radius:14px;
+  background:#eef6ff;
+}
+.portal-last-updated{
+  min-width:0;
+  color:#274f7f;
+  font-size:11px;
+  font-weight:850;
+  white-space:nowrap;
+  letter-spacing:-.15px;
+}
+.portal-refresh-button{
+  flex:0 0 auto;
+  border:0;
+  border-radius:999px;
+  padding:8px 13px;
+  background:#1677ed;
+  color:#fff;
+  font-size:11px;
+  font-weight:900;
+  line-height:1.2;
+  box-shadow:0 2px 7px rgba(22,119,237,.22);
+  cursor:pointer;
+}
+.portal-refresh-button:active{opacity:.76;transform:translateY(1px)}
+.portal-refresh-button:disabled{opacity:.62;cursor:default;transform:none}
+@media(max-width:390px){
+  .portal-refresh-row{gap:5px;padding-left:8px}
+  .portal-last-updated{font-size:10px;letter-spacing:-.3px}
+  .portal-refresh-button{padding:8px 10px;font-size:10px}
+}
+
+
+/* Ver.1.9.0zzzd: 管理者向け活動実績CSV */
+.activity-csv-box{margin-top:16px}
+.activity-csv-note{margin:8px 0 12px}
+.activity-csv-period{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.activity-csv-period .admin-form-label{margin:0}
+.activity-csv-period .admin-input{margin-top:6px}
+.activity-csv-actions{display:grid;grid-template-columns:1fr 1.35fr;gap:10px;margin-top:10px}
+.activity-csv-actions .secondary-button,.activity-csv-actions .primary-button{margin-top:0}
+@media(max-width:420px){.activity-csv-period,.activity-csv-actions{grid-template-columns:1fr}}
+
+
+/* Ver.1.9.4a: FITNESS POINT modal close button alignment */
+.fitness-point-modal-card .modal-header{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+}
+.fitness-point-modal-card .modal-header h2{
+  min-width:0;
+  margin:0;
+  padding-top:2px;
+  line-height:1.35;
+}
+.fitness-point-modal-card .modal-header .modal-header-close-button{
+  margin-left:auto;
+  flex:0 0 34px;
+}
+
+
+/* Ver.1.9.7: 2026年度上期 SRCありがとう抽選会 */
+.raffle-banner{position:relative;overflow:hidden;margin:0 0 16px;border-radius:18px;border:2px solid #f5c542;background:linear-gradient(135deg,#fff4a8 0%,#ffd62f 48%,#ffb20f 100%);box-shadow:0 8px 22px rgba(120,78,0,.18);cursor:pointer;color:#082c68}
+.raffle-banner::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 15% 20%,rgba(255,255,255,.8) 0 2px,transparent 3px),radial-gradient(circle at 80% 30%,rgba(255,255,255,.75) 0 2px,transparent 3px);background-size:45px 45px,60px 60px;pointer-events:none}
+.raffle-banner-ribbon{position:relative;z-index:2;display:inline-block;margin:8px 0 0 12px;padding:4px 16px;background:linear-gradient(#f21d25,#c80712);color:#fff;font-weight:900;border-radius:4px 4px 10px 10px;box-shadow:0 3px 8px rgba(120,0,0,.2)}
+.raffle-banner-body{position:relative;z-index:2;display:flex;align-items:center;min-height:104px;padding:4px 12px 10px;gap:8px}
+.raffle-banner-copy{flex:1;min-width:0}.raffle-banner-title{font-size:clamp(22px,6vw,34px);line-height:1;font-weight:1000;letter-spacing:-1.5px;text-shadow:0 2px 0 #fff}.raffle-banner-title span{color:#062e70}.raffle-banner-title strong{color:#e10b18;margin-left:2px}.raffle-banner-countdown{display:inline-block;margin-top:10px;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.92);font-size:13px;font-weight:900;color:#111}.raffle-banner-countdown strong{font-size:17px;color:#e10b18}
+.raffle-banner-prizes{display:flex;align-items:center;justify-content:center;width:36%;gap:3px}.raffle-banner-prizes img{width:50%;max-height:78px;object-fit:contain;filter:drop-shadow(0 4px 4px rgba(0,0,0,.2))}.raffle-banner-arrow{font-size:34px;font-weight:900;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.25)}
+.raffle-modal-card{max-width:520px}.raffle-lead{text-align:center;font-size:17px;font-weight:800;color:#15335e}.raffle-prize-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.raffle-prize-card{background:#fff8d7;border:1px solid #f1cf55;border-radius:14px;padding:10px;text-align:center;font-weight:900}.raffle-prize-card img{width:100%;height:110px;object-fit:contain}.raffle-date-box{background:#f4f7fb;border-radius:12px;padding:12px;margin:12px 0;line-height:1.7}.raffle-result-button{width:100%;border:0;border-radius:14px;padding:15px;background:linear-gradient(135deg,#ef1827,#bd0010);color:#fff;font-size:18px;font-weight:900;box-shadow:0 5px 12px rgba(170,0,10,.22)}.raffle-result-panel{text-align:center;padding:20px 12px;border-radius:16px;background:#fff9d8}.raffle-win-title{font-size:26px;font-weight:1000;color:#d20b18}.raffle-lose-title{font-size:23px;font-weight:1000}.raffle-result-prize{font-size:21px;font-weight:1000;color:#082c68;margin:12px 0}.raffle-message{line-height:1.8}.raffle-board-button{display:block;width:100%;margin-top:14px;border:0;border-radius:12px;padding:13px;background:#eaf3ff;color:#0759b7;font-weight:900}.raffle-winners{display:grid;gap:10px;margin-top:14px}.raffle-winner{padding:13px;border-radius:12px;background:#fff8d7;border:1px solid #f1cf55}.raffle-test-badge{display:inline-block;padding:4px 9px;border-radius:999px;background:#6b4eff;color:#fff;font-size:12px;font-weight:900;margin-bottom:8px}.raffle-test-settings{margin-top:14px;padding:12px;border:1px dashed #8b75ff;border-radius:12px;background:#f8f6ff}
+@media(max-width:480px){.raffle-banner-body{min-height:92px;padding-left:10px}.raffle-banner-title{font-size:23px}.raffle-banner-prizes{width:34%}.raffle-banner-prizes img{max-height:62px}.raffle-banner-countdown{font-size:11px;padding:5px 7px}.raffle-banner-countdown strong{font-size:14px}.raffle-prize-card img{height:90px}}
+
+/* Ver.1.9.7a: approved raffle artwork used directly; live countdown overlays artwork */
+.raffle-banner.raffle-banner-image{position:relative;display:block;overflow:hidden;margin:0 0 16px;padding:0;border:0;border-radius:18px;background:#ffd52a;box-shadow:0 8px 22px rgba(120,78,0,.18);cursor:pointer;aspect-ratio:1637/670}
+.raffle-banner.raffle-banner-image.hidden{display:none}
+.raffle-banner.raffle-banner-image::after{display:none}
+.raffle-banner-art{display:block;width:100%;height:100%;object-fit:cover}
+.raffle-banner-live-countdown{position:absolute;left:15.5%;bottom:4.6%;width:43.5%;min-height:23.5%;display:flex;align-items:center;justify-content:center;padding:5px 8px;border-radius:12px;background:#fff;color:#111;font-size:clamp(10px,2.9vw,17px);font-weight:900;text-align:center;line-height:1.25;box-sizing:border-box;z-index:3}
+.raffle-banner-live-countdown strong{font-size:1.35em;color:#e10b18}
+@media(max-width:480px){.raffle-banner.raffle-banner-image{border-radius:16px}.raffle-banner-live-countdown{left:15%;bottom:4.5%;width:44%;padding:3px 5px;border-radius:9px;font-size:clamp(9px,2.75vw,13px)}}
+
+/* Ver.1.9.7b: raffle countdown display omits seconds for a cleaner single-line mobile banner. */
+
+
+/* Ver.1.9.7c: two-line raffle countdown to prevent mobile wrapping. */
+.raffle-banner.raffle-banner-image{aspect-ratio:12/5}
+.raffle-banner-live-countdown{left:15.4%;bottom:4.7%;width:46.2%;min-height:29.2%;display:flex;flex-direction:column;gap:1px;align-items:center;justify-content:center;padding:3px 8px;border-radius:14px;line-height:1.08;white-space:nowrap}
+.raffle-countdown-label{display:block;font-size:.92em;font-weight:900;color:#111}
+.raffle-banner-live-countdown .raffle-countdown-value{display:block;font-size:1.22em;color:#e10b18;white-space:nowrap}
+@media(max-width:480px){.raffle-banner-live-countdown{left:15.3%;bottom:4.6%;width:46.3%;min-height:29.4%;padding:2px 4px;border-radius:9px;font-size:clamp(8px,2.65vw,12px);gap:2px}.raffle-countdown-label{font-size:.92em}.raffle-banner-live-countdown .raffle-countdown-value{font-size:1.16em}}
+
+/* Ver.1.9.7g: Lucky Chance copy, raffle detail transition, admin eligibility/group check */
+.raffle-banner-title-overlay{position:absolute;left:2.6%;top:25%;width:64%;height:28%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(90deg,rgba(255,238,91,.98),rgba(255,247,185,.98));transform:rotate(-1deg);z-index:2;pointer-events:none}
+.raffle-banner-title-overlay strong{font-size:clamp(20px,5.6vw,36px);font-weight:1000;color:#082c68;line-height:1;text-shadow:0 2px 0 #fff}
+.raffle-banner-title-overlay span{margin-top:5px;font-size:clamp(10px,2.8vw,17px);font-weight:900;color:#7b2b00}
+#upperHalfRaffleModal{opacity:0;transition:opacity .22s ease}
+#upperHalfRaffleModal .raffle-modal-card{opacity:0;transform:scale(.94) translateY(8px);transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .22s ease}
+#upperHalfRaffleModal.raffle-modal-open{opacity:1}
+#upperHalfRaffleModal.raffle-modal-open .raffle-modal-card{opacity:1;transform:scale(1) translateY(0)}
+.raffle-admin-check-button{width:100%;margin:10px 0 2px;border:1px solid #cfd8e3;border-radius:12px;padding:11px;background:#f7f9fb;color:#243b53;font-weight:900}
+.raffle-admin-modal-card{max-width:520px}.raffle-admin-row{display:grid;grid-template-columns:minmax(0,1fr) 145px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #e8edf3}.raffle-admin-row>div{min-width:0}.raffle-admin-row strong{display:block}.raffle-admin-row small{display:block;margin-top:2px;color:#687385}.raffle-admin-row .admin-input{margin:0;padding:9px}.raffle-admin-row.excluded{opacity:.65}.raffle-admin-row.excluded span{text-align:center;font-weight:900}
+@media(max-width:480px){.raffle-banner-title-overlay{left:2.5%;top:25.5%;width:64.5%;height:27.5%}.raffle-banner-title-overlay strong{font-size:clamp(17px,5.3vw,27px)}.raffle-banner-title-overlay span{font-size:clamp(9px,2.65vw,14px)}.raffle-admin-row{grid-template-columns:minmax(0,1fr) 125px}}
+@media(prefers-reduced-motion:reduce){#upperHalfRaffleModal,#upperHalfRaffleModal .raffle-modal-card{transition:none}}
+
+/* Ver.1.9.7g: use finished Lucky Chance banner artwork directly; only countdown remains live */
+.raffle-banner.raffle-banner-image{aspect-ratio:20/9}
+.raffle-banner-live-countdown{left:15.1%;bottom:13.4%;width:45.0%;min-height:27.0%;padding:3px 8px;border-radius:14px;background:#fff;flex-direction:column;gap:1px;line-height:1.08;white-space:nowrap}
+.raffle-banner-live-countdown .raffle-countdown-value{font-size:1.22em;white-space:nowrap}
+@media(max-width:480px){.raffle-banner-live-countdown{left:15.1%;bottom:13.3%;width:45.1%;min-height:27.2%;padding:2px 4px;border-radius:9px;font-size:clamp(8px,2.65vw,12px);gap:2px}.raffle-countdown-label{font-size:.92em}.raffle-banner-live-countdown .raffle-countdown-value{font-size:1.16em}}
+
+/* Ver.1.9.7g: match the finished banner countdown panel without an extra floating box */
+.raffle-banner-live-countdown{
+  left:14.7%; bottom:6.7%; width:45.1%; min-height:28.7%;
+  padding:2px 5px; border-radius:14px;
+  background:#fffdf4; box-shadow:none;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:1px; line-height:1.05; white-space:nowrap;
+  color:#111; font-weight:900; text-align:center;
+}
+.raffle-banner-live-countdown .raffle-countdown-label{
+  display:block; font-size:.95em; color:#111; line-height:1.05;
+}
+.raffle-banner-live-countdown .raffle-countdown-value{
+  display:block; font-size:1.34em; color:#e60012; line-height:1.05; white-space:nowrap;
+}
+@media(max-width:480px){
+  .raffle-banner-live-countdown{
+    left:14.7%; bottom:6.6%; width:45.2%; min-height:28.9%;
+    padding:1px 3px; border-radius:9px; gap:1px;
+    font-size:clamp(8px,2.55vw,12px);
+  }
+  .raffle-banner-live-countdown .raffle-countdown-label{font-size:.94em}
+  .raffle-banner-live-countdown .raffle-countdown-value{font-size:1.30em}
+}
+\n\n/* Ver.1.9.7g: preserve the full finished artwork and match its countdown typography */\n.raffle-banner.raffle-banner-image{aspect-ratio:1944/809}\n.raffle-banner-art{width:100%;height:100%;object-fit:contain;object-position:center}\n.raffle-banner-live-countdown{\n  left:14.7%;bottom:6.7%;width:45.1%;min-height:28.7%;\n  padding:2px 5px;border-radius:14px;background:#fffdf4;box-shadow:none;\n  display:flex;flex-direction:column;align-items:center;justify-content:center;\n  gap:2px;line-height:1;white-space:nowrap;color:#111;text-align:center;\n}\n.raffle-banner-live-countdown .raffle-countdown-label{display:block;font-size:1.10em;font-weight:900;color:#111;line-height:1.05}\n.raffle-banner-live-countdown .raffle-countdown-value{display:flex;align-items:baseline;justify-content:center;gap:.08em;color:#111;white-space:nowrap;line-height:1}\n.raffle-banner-live-countdown .raffle-countdown-prefix{font-size:1.05em;font-weight:900;color:#111;margin-right:.08em}\n.raffle-banner-live-countdown .raffle-countdown-number{font-size:2.05em;font-weight:900;color:#e60012;letter-spacing:-.04em}\n.raffle-banner-live-countdown .raffle-countdown-unit{font-size:1.02em;font-weight:900;color:#111;margin-right:.08em}\n@media(max-width:480px){\n  .raffle-banner.raffle-banner-image{aspect-ratio:1944/809}\n  .raffle-banner-live-countdown{left:14.7%;bottom:6.7%;width:45.1%;min-height:28.7%;padding:1px 2px;border-radius:9px;gap:1px;font-size:clamp(7px,2.35vw,11px)}\n  .raffle-banner-live-countdown .raffle-countdown-label{font-size:1.08em}\n  .raffle-banner-live-countdown .raffle-countdown-prefix{font-size:1.00em}\n  .raffle-banner-live-countdown .raffle-countdown-number{font-size:2.00em}\n  .raffle-banner-live-countdown .raffle-countdown-unit{font-size:.98em}\n}\n
+/* Ver.1.9.7h: exact artwork ratio; no crop. Cover the complete baked countdown panel. */
+.raffle-banner.raffle-banner-image{
+  width:100%;
+  height:auto;
+  aspect-ratio:1944 / 809 !important;
+  overflow:hidden;
+  box-sizing:border-box;
+}
+.raffle-banner.raffle-banner-image .raffle-banner-art{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100% !important;
+  height:100% !important;
+  object-fit:contain !important;
+  object-position:50% 50% !important;
+}
+.raffle-banner.raffle-banner-image .raffle-banner-live-countdown{
+  /* Match the cream panel in the 1944x809 artwork, including its left edge. */
+  left:11.25% !important;
+  bottom:5.8% !important;
+  width:48.55% !important;
+  min-height:30.0% !important;
+  padding:2px 8px !important;
+  border-radius:14px !important;
+  background:#fffdf4 !important;
+  box-shadow:none !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:3px !important;
+  color:#111 !important;
+  line-height:1 !important;
+  white-space:nowrap !important;
+  box-sizing:border-box !important;
+  z-index:4 !important;
+}
+.raffle-banner-live-countdown .raffle-countdown-label{
+  display:block !important;
+  color:#111 !important;
+  font-size:1.18em !important;
+  font-weight:900 !important;
+  line-height:1 !important;
+}
+.raffle-banner-live-countdown .raffle-countdown-value{
+  display:flex !important;
+  align-items:baseline !important;
+  justify-content:center !important;
+  gap:.04em !important;
+  color:#111 !important;
+  white-space:nowrap !important;
+  line-height:1 !important;
+}
+.raffle-banner-live-countdown .raffle-countdown-prefix{
+  color:#111 !important;
+  font-size:1.08em !important;
+  font-weight:900 !important;
+  margin-right:.08em !important;
+}
+.raffle-banner-live-countdown .raffle-countdown-number{
+  color:#e60012 !important;
+  font-size:2.20em !important;
+  font-weight:1000 !important;
+  letter-spacing:-.05em !important;
+}
+.raffle-banner-live-countdown .raffle-countdown-unit{
+  color:#111 !important;
+  font-size:1.05em !important;
+  font-weight:900 !important;
+  margin-right:.08em !important;
+}
+@media(max-width:480px){
+  .raffle-banner.raffle-banner-image .raffle-banner-live-countdown{
+    left:11.25% !important;
+    bottom:5.8% !important;
+    width:48.55% !important;
+    min-height:30.0% !important;
+    padding:1px 3px !important;
+    border-radius:9px !important;
+    gap:2px !important;
+    font-size:clamp(7px,2.32vw,11px) !important;
+  }
+  .raffle-banner-live-countdown .raffle-countdown-label{font-size:1.15em !important}
+  .raffle-banner-live-countdown .raffle-countdown-prefix{font-size:1.05em !important}
+  .raffle-banner-live-countdown .raffle-countdown-number{font-size:2.15em !important}
+  .raffle-banner-live-countdown .raffle-countdown-unit{font-size:1.02em !important}
+}
+
+/* Ver.1.9.7i: raffle detail modal typography/layout matched to approved mockup. */
+#upperHalfRaffleModal .raffle-modal-card{
+  width:min(94vw,520px);
+  padding:20px 20px 18px;
+  border-radius:28px;
+}
+#upperHalfRaffleModal .dialog-header{
+  align-items:flex-start;
+  gap:10px;
+  margin-bottom:14px;
+}
+#upperHalfRaffleModal .dialog-header h2{
+  flex:1;
+  min-width:0;
+  font-size:clamp(25px,6.2vw,34px);
+  line-height:1.12;
+  font-weight:1000;
+  letter-spacing:-.04em;
+  white-space:nowrap;
+}
+#upperHalfRaffleModal .dialog-header .modal-header-close-button{flex:0 0 auto}
+#upperHalfRaffleModal .raffle-intro{text-align:center;color:#15335e}
+#upperHalfRaffleModal .raffle-lead{margin:18px 0 22px;font-size:clamp(24px,5.7vw,32px);line-height:1.2;font-weight:1000;color:#0d3d78}
+#upperHalfRaffleModal .raffle-intro-copy{margin:0 0 18px;font-size:clamp(17px,4.2vw,22px);line-height:1.45;color:#15335e}
+#upperHalfRaffleModal .raffle-winner-count{margin:0;font-size:clamp(22px,5.2vw,28px);line-height:1.2;font-weight:1000;color:#15335e}
+#upperHalfRaffleModal .raffle-winner-count strong{font-size:1.35em;color:#df0712}
+#upperHalfRaffleModal .raffle-prize-copy{margin:5px 0 12px;font-size:clamp(18px,4.4vw,23px);color:#15335e}
+#upperHalfRaffleModal .raffle-prize-card{font-size:clamp(16px,4vw,21px);line-height:1.25}
+#upperHalfRaffleModal .raffle-date-box{padding:16px 14px;line-height:1.45}
+#upperHalfRaffleModal .raffle-target-row,#upperHalfRaffleModal .raffle-date-row{display:flex;align-items:baseline;gap:7px;margin:4px 0}
+#upperHalfRaffleModal .raffle-target-row{font-size:clamp(15px,3.8vw,19px);margin-bottom:12px}
+#upperHalfRaffleModal .raffle-target-row strong,#upperHalfRaffleModal .raffle-date-row strong{flex:0 0 auto;color:#172b4d}
+#upperHalfRaffleModal .raffle-date-row{font-size:clamp(18px,4.5vw,24px);font-weight:900}
+#upperHalfRaffleModal .raffle-date-row span{color:#df0712;font-size:1.08em;font-weight:1000;letter-spacing:-.025em}
+#upperHalfRaffleModal .raffle-result-guide{margin-top:14px;padding-top:14px;border-top:1px solid #ccd8e5;text-align:center;font-size:clamp(15px,3.7vw,19px);line-height:1.55}
+@media(max-width:390px){
+  #upperHalfRaffleModal .raffle-modal-card{padding:18px 16px 16px}
+  #upperHalfRaffleModal .dialog-header h2{font-size:clamp(23px,6.0vw,28px);letter-spacing:-.055em}
+  #upperHalfRaffleModal .raffle-date-box{padding:14px 10px}
+  #upperHalfRaffleModal .raffle-date-row{gap:4px;font-size:clamp(16px,4.25vw,20px)}
+}
+
+/* Ver.1.9.7k: keep raffle announcement dates on one line on iPhone. */
+#upperHalfRaffleModal .raffle-date-row span{
+  white-space:nowrap;
+  font-size:.96em;
+  letter-spacing:-.04em;
+}
+@media(max-width:390px){
+  #upperHalfRaffleModal .raffle-date-row{
+    gap:3px;
+    font-size:clamp(15px,3.95vw,18px);
+  }
+  #upperHalfRaffleModal .raffle-date-row span{
+    font-size:.94em;
+    letter-spacing:-.055em;
+  }
+}
+
+
+/* Ver.1.9.7k: raffle result readability and winning prize presentation */
+.raffle-result-ready{display:block;font-size:1.38em;font-weight:1000;color:#d20b18;white-space:nowrap;line-height:1.05}
+.raffle-win-title{white-space:nowrap;font-size:clamp(21px,6.2vw,30px);letter-spacing:-.035em}
+.raffle-result-prize{font-size:clamp(22px,6vw,30px);line-height:1.25;margin:16px 0 10px}
+.raffle-result-hit{display:inline-block;color:#e10b18;font-size:1.45em;margin-top:5px}
+.raffle-result-image{display:block;width:min(72%,300px);max-height:260px;object-fit:contain;margin:8px auto 14px}
+.raffle-delivery-message{font-size:17px;font-weight:800;margin:8px 0 16px}
+.raffle-brag-message{font-size:16px;line-height:1.65;margin:0 0 14px}
+.raffle-board-button{font-size:18px;padding:15px}
+@media(max-width:380px){
+  .raffle-result-ready{font-size:1.25em}
+  .raffle-win-title{font-size:20px}
+  .raffle-brag-message{font-size:15px}
+}
+
+/* Ver.1.9.7l: enlarge the post-draw banner call-to-action only. */
+.raffle-banner-live-countdown .raffle-result-ready{
+  font-size:1.90em !important;
+  font-weight:1000;
+  letter-spacing:-.035em;
+  line-height:1;
+  white-space:nowrap;
+}
+@media(max-width:480px){
+  .raffle-banner-live-countdown .raffle-result-ready{
+    font-size:1.78em !important;
+  }
+}
+
+/* Ver.1.9.7m: winner shortName on the winning screen. */
+.raffle-winner-name{display:table;width:auto;max-width:100%;box-sizing:border-box;margin:12px auto 8px;padding:8px 22px;border-radius:14px;background:#fff0f2;color:#08346f;font-size:clamp(24px,7vw,34px);font-weight:1000;line-height:1.2;white-space:nowrap}
+.raffle-winner-name span{font-size:.58em;margin-left:2px}
+.raffle-winner-name.is-medium{font-size:clamp(21px,6vw,30px);padding-left:16px;padding-right:16px}
+.raffle-winner-name.is-long{font-size:clamp(18px,5.2vw,26px);padding-left:12px;padding-right:12px}
+
+
+/* Ver.1.9.7n: published banner CTA matches the draw-result CTA; add prize images to the published results. */
+.raffle-banner-live-countdown .raffle-published-ready{
+  font-size:1.90em !important;
+  font-weight:1000;
+  letter-spacing:-.055em;
+  line-height:1;
+  white-space:nowrap;
+}
+.raffle-published-winner{display:flex;flex-direction:column;align-items:center;gap:8px}
+.raffle-published-prize-image{display:block;width:min(78%,240px);height:150px;object-fit:contain;margin:6px auto 2px}
+@media(max-width:480px){
+  .raffle-banner-live-countdown .raffle-published-ready{font-size:1.78em !important}
+  .raffle-published-prize-image{width:min(82%,220px);height:135px}
+}
+
+/* Ver.1.9.7q: approved banner artwork with baked blank countdown base.
+   Only the live countdown/result text is overlaid by the app. */
+.raffle-banner.raffle-banner-image{
+  aspect-ratio:1992 / 736 !important;
+}
+.raffle-banner.raffle-banner-image .raffle-banner-live-countdown{
+  left:12.55% !important;
+  bottom:5.30% !important;
+  width:46.05% !important;
+  min-height:27.20% !important;
+  background:transparent !important;
+  border-radius:0 !important;
+  padding:2px 8px !important;
+}
+@media(max-width:480px){
+  .raffle-banner.raffle-banner-image{
+    aspect-ratio:1992 / 736 !important;
+  }
+  .raffle-banner.raffle-banner-image .raffle-banner-live-countdown{
+    left:12.55% !important;
+    bottom:5.30% !important;
+    width:46.05% !important;
+    min-height:27.20% !important;
+    background:transparent !important;
+    border-radius:0 !important;
+    padding:1px 3px !important;
+  }
+}
+
+/* Ver.1.9.7r: move the live banner overlay slightly downward so
+   「抽選開始まで」 stays fully inside the baked white base. */
+.raffle-banner.raffle-banner-image .raffle-banner-live-countdown{
+  transform:translateY(5%) !important;
+}
+
+/* Ver.1.9.7s: short suspense effect before revealing an already-determined raffle result. */
+.raffle-suspense-panel{
+  min-height:300px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:34px 18px;
+  border-radius:18px;
+  background:#fff9d8;
+}
+.raffle-suspense-gift{
+  font-size:64px;
+  line-height:1;
+  margin-bottom:22px;
+  transform-origin:50% 80%;
+  animation:raffleGiftSuspense .72s ease-in-out infinite;
+}
+.raffle-suspense-text{
+  font-size:clamp(22px,5.8vw,29px);
+  line-height:1.35;
+  font-weight:1000;
+  color:#17345c;
+  white-space:nowrap;
+}
+.raffle-suspense-dots{display:flex;gap:9px;margin-top:22px}
+.raffle-suspense-dots span{
+  width:9px;height:9px;border-radius:50%;background:currentColor;color:#d20b18;
+  animation:raffleDotSuspense .9s ease-in-out infinite;
+}
+.raffle-suspense-dots span:nth-child(2){animation-delay:.15s}
+.raffle-suspense-dots span:nth-child(3){animation-delay:.30s}
+@keyframes raffleGiftSuspense{
+  0%,100%{transform:translateY(0) rotate(0deg) scale(1)}
+  25%{transform:translateY(-5px) rotate(-5deg) scale(1.04)}
+  50%{transform:translateY(0) rotate(0deg) scale(1)}
+  75%{transform:translateY(-5px) rotate(5deg) scale(1.04)}
+}
+@keyframes raffleDotSuspense{0%,100%{opacity:.25;transform:scale(.75)}50%{opacity:1;transform:scale(1.15)}}
+@media(max-width:380px){.raffle-suspense-text{font-size:20px}.raffle-suspense-gift{font-size:58px}}
+@media(prefers-reduced-motion:reduce){.raffle-suspense-gift,.raffle-suspense-dots span{animation:none}}
+
+
+/* Ver.1.9.7w: emphasize the public raffle eligibility condition. */
+#upperHalfRaffleModal .raffle-target-highlight{
+  margin:0 0 15px;
+  padding:12px 12px 13px;
+  border:2px solid #f1c84b;
+  border-radius:14px;
+  background:#fff8d7;
+  text-align:center;
+  color:#172b4d;
+}
+#upperHalfRaffleModal .raffle-target-title{
+  margin-bottom:5px;
+  font-size:clamp(17px,4.2vw,21px);
+  font-weight:1000;
+}
+#upperHalfRaffleModal .raffle-target-text{
+  font-size:clamp(16px,4vw,20px);
+  line-height:1.45;
+  font-weight:900;
+}
+
+
+/* Ver.1.9.7zb: MY ACTIVITY 第1段階（SRC活動の自動表示） */
+.my-activity-card{width:100%;border:1px solid #d8e1ea;border-radius:16px;background:#fff;padding:14px 16px;margin:12px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;color:#17324d;box-shadow:0 2px 8px rgba(22,50,77,.06)}
+.my-activity-card-main{display:flex;flex-direction:column;gap:5px;min-width:0}.my-activity-card-heading{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.my-activity-card-copy{font-size:14px;color:#60758a}.my-activity-card-chevron{font-size:30px;color:#6d7f90;line-height:1}
+.my-activity-modal-card{max-width:560px}.my-activity-lead{text-align:center;color:#60758a;margin:2px 0 14px}.my-activity-nav{display:grid;grid-template-columns:72px 1fr 72px;align-items:center;gap:8px;margin:8px 0 12px}.my-activity-nav strong{text-align:center;font-size:20px;color:#17324d}.my-activity-nav button{min-height:42px;border:1px solid #ccd8e4;border-radius:10px;background:#fff;color:#27445f;font-weight:700}.my-activity-nav button:disabled{opacity:.35}
+.my-activity-weekdays,.my-activity-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.my-activity-weekdays{margin-bottom:4px;color:#60758a;font-size:12px;text-align:center;font-weight:700}.my-activity-day{min-height:58px;border:1px solid #e0e7ee;border-radius:9px;padding:5px 3px;background:#fff;display:flex;flex-direction:column;align-items:center;gap:4px}.my-activity-day-blank{border-color:transparent;background:transparent}.my-activity-day.today{outline:2px solid #8aa7c0;outline-offset:-2px}.my-activity-date{font-size:13px;color:#52677b}.my-activity-stamps{display:flex;flex-wrap:wrap;justify-content:center;gap:1px;font-size:19px;line-height:1.05}.my-activity-summary{margin-top:16px;padding:14px;border-radius:14px;background:#f5f8fb;border:1px solid #dce5ed}.my-activity-summary h3{margin:0 0 8px;text-align:center;color:#17324d}.my-activity-days{text-align:center;margin-bottom:10px;color:#52677b}.my-activity-days strong{font-size:22px;color:#17324d}.my-activity-summary-row{display:flex;justify-content:space-between;gap:10px;padding:7px 2px;border-top:1px solid #e0e7ee;color:#314d67}.my-activity-note{font-size:12px;line-height:1.55;color:#718395;margin:12px 2px 0}
+@media(max-width:380px){.my-activity-day{min-height:52px;padding:4px 2px}.my-activity-stamps{font-size:17px}.my-activity-nav{grid-template-columns:64px 1fr 64px}.my-activity-nav strong{font-size:18px}}
+
+
+/* Ver.1.9.7zd: MY ACTIVITY close position and SRC marker */
+.my-activity-modal-card .modal-header{display:grid;grid-template-columns:minmax(0,1fr) 34px;align-items:start;gap:12px}
+.my-activity-modal-card .modal-header h2{margin:0;min-width:0;padding-top:2px;line-height:1.35}
+.my-activity-modal-card .modal-header .modal-header-close-button{justify-self:end;margin-left:0}
+.my-activity-src-stamp{display:inline-flex;align-items:center;gap:1px}
+.my-activity-src-dot{display:inline-block;width:5px;height:5px;min-width:5px;border-radius:50%;background:#1677ff;vertical-align:middle;margin:0 3px 0 0}
+.my-activity-src-stamp .my-activity-src-dot{margin:0 0 0 1px;align-self:flex-start;margin-top:2px}
+.my-activity-summary-row span{display:inline-flex;align-items:center;min-width:0}
+.my-activity-src-legend{margin:7px 3px 0;text-align:right;font-size:11px;color:#718395}
+
+
+/* Ver.1.9.7ze: MY ACTIVITY 個人活動スタンプ */
+.my-activity-day:not(.my-activity-day-blank){appearance:none;width:100%;font:inherit;color:inherit;cursor:pointer}
+.my-activity-day.future{cursor:default;opacity:.55}
+.my-activity-day:disabled{color:inherit}
+.my-activity-summary-divider{height:8px;border-top:2px solid #d5e0e9;margin-top:7px}
+.my-activity-stamp-modal-card{max-width:500px}
+.my-activity-stamp-modal-card .modal-header{display:grid;grid-template-columns:minmax(0,1fr) 34px;align-items:start;gap:12px}
+.my-activity-stamp-modal-card .modal-header h2{margin:0;min-width:0;padding-top:2px;line-height:1.35}
+.my-activity-stamp-modal-card .modal-header .modal-header-close-button{justify-self:end;margin-left:0}
+.my-activity-stamp-lead{text-align:center;color:#52677b;font-weight:700;margin:14px 0 10px}
+.my-activity-stamp-src{padding:10px 12px;margin:10px 0;border-radius:12px;background:#f2f7fc;border:1px solid #d8e5f0;color:#314d67;font-size:13px;line-height:1.7}
+.my-activity-stamp-src strong{display:block;color:#17324d;margin-bottom:2px}
+.my-activity-stamp-src div{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.my-activity-stamp-src div>*{display:inline-flex;align-items:center}
+.my-activity-stamp-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0 10px}
+.my-activity-stamp-option{min-height:88px;border:2px solid #dce5ed;border-radius:14px;background:#fff;color:#314d67;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:8px 4px}
+.my-activity-stamp-option-icon{font-size:30px;line-height:1}
+.my-activity-stamp-option.selected{border-color:#4b86b4;background:#edf6fd;box-shadow:0 0 0 2px rgba(75,134,180,.10) inset}
+.my-activity-stamp-option.selected::after{content:"✓";font-size:12px;line-height:1;color:#2c6c9e}
+.my-activity-other-note{font-size:12px;line-height:1.5;color:#718395;margin:8px 2px 14px;text-align:center}
+@media(max-width:430px){.my-activity-stamp-options{grid-template-columns:repeat(2,minmax(0,1fr))}.my-activity-stamp-option{min-height:82px}}
+
+
+/* Ver.1.9.7zo: calendar participant count / SNS capture mode */
+.sns-calendar-mode-button{width:100%;margin:-4px 0 10px;border:1px solid #cbd7e3;border-radius:12px;background:#f7f9fb;color:#27445f;padding:8px 10px;font-size:12px;font-weight:900}
+.sns-calendar-mode-button.active{background:#eaf3ff;border-color:#8bb9ef;color:#0f5fc8}
+
+/* Ver.1.9.7zv: SNS掲載モード - フィットネス活動なしの日付をグレー表示 */
+.day-cell.sns-gym-no-activity .day-number{color:#9aa5b1}
+
+/* Message board: posting timestamp (display only) */
+.message-board-posted-at{margin-top:7px;color:var(--muted);font-size:11px;font-weight:500}
