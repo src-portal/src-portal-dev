@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SRC Portal DEV</title>
+<link rel="stylesheet" href="css/style.css?v=2.0.0a">
+  <link rel="icon" href="images/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
+  <link rel="apple-touch-icon" href="images/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+
+<style>
+  /* 起動スプラッシュ（最初の描画から表示） */
+  body.splash-active { overflow: hidden; }
+  .startup-splash {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .4s ease, visibility .4s ease;
+  }
+  .startup-splash.is-hiding {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .startup-splash-logo {
+    display: block;
+    width: min(72vw, 340px);
+    height: auto;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+</style>
+</head>
+<body class="splash-active">
+<div class="startup-splash" id="startupSplash" aria-hidden="true">
+  <img class="startup-splash-logo" src="images/src-logo-splash.png" alt="">
+</div>
+<div class="app-shell">
+  <header class="app-header app-header-image">
+    <img src="images/src-header.jpg" alt="SRC Keep Moving Forward — Run Walk Gym Together" class="header-banner-image">
+  </header>
+
+  <main class="main-content" id="homeView">
+    <section class="raffle-banner raffle-banner-image hidden" id="upperHalfRaffleBanner" role="button" tabindex="0" aria-label="2026年度 上期 SRCラッキーチャンスを開く">
+      <img class="raffle-banner-art" src="images/raffle-banner.png" alt="2026年度 上期 SRCラッキーチャンス　筋膜ローラー・イヤーカフイヤホンが当たるプレゼント抽選">
+      <div class="raffle-banner-live-countdown" id="upperHalfRaffleCountdown">抽選開始まで --</div>
+    </section>
+    <section class="connection-card hidden" id="connectionCard"><span id="connectionStatus">🟡 Firebase 接続確認中</span></section>
+    <section class="user-card user-menu-card" aria-label="現在のユーザーとメニュー">
+      <div class="user-menu-card-main">
+        <div class="small-label">現在のユーザー</div>
+        <div class="current-user">
+          <span class="current-user-emoji" aria-hidden="true">😊</span>
+          <div class="current-user-identity">
+            <button class="current-user-name-button" id="currentUserLabel" type="button"><strong>未設定</strong></button>
+            <div class="current-user-meta" id="currentUserMeta">
+              <span class="current-user-src" id="currentUserSrcMember"><span class="current-user-src-dot" aria-hidden="true"></span>SRCメンバー</span>
+              <span class="current-user-separator hidden" id="currentUserKyroSeparator" aria-hidden="true">｜</span>
+              <span class="kyro-badge current-user-kyro hidden" id="currentUserKyroBadge">KYRO</span>
+              <span class="current-user-nickname" id="currentUserNickname"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="user-card-menu-button" id="mainMenuButton" type="button" aria-label="メニューを開く">☰ メニュー</button>
+      <button class="hidden" id="changeUserButton" type="button" tabindex="-1">変更</button>
+      <div class="portal-refresh-row" aria-label="SRC Portal全体の最新情報を取得">
+        <span class="portal-last-updated" id="portalLastUpdated">🕒 最終更新 ----/--/-- --:--</span>
+        <button class="portal-refresh-button" id="refreshPortalTopButton" type="button">🔄 最新版に更新</button>
+      </div>
+    </section>
+
+    <section class="dashboard-card dashboard-card-smart" id="dashboardCard">
+  <div class="dashboard-heading"><div class="section-label">📊 SRC Dashboard</div></div>
+  <div class="dashboard-grid">
+    <button class="dashboard-stat dashboard-stat-button" id="dashboardMembersButton" type="button"><div class="dashboard-icon members">👥</div><div class="dashboard-label">登録メンバー</div><div class="dashboard-value" id="dashboardMemberCount">--</div></button>
+    <button class="dashboard-stat dashboard-stat-button" id="dashboardRunButton" type="button"><div class="dashboard-icon run">🏃</div><div class="dashboard-label">今月ラン参加者数</div><div class="dashboard-value" id="dashboardRunCount">--</div></button>
+    <button class="dashboard-stat dashboard-stat-button" id="dashboardGymButton" type="button"><div class="dashboard-icon gym">🏋️</div><div class="dashboard-label">今月フィットネス参加者数</div><div class="dashboard-value" id="dashboardGymCount">--</div></button>
+    <button class="dashboard-stat dashboard-stat-button dashboard-next-event" id="nextEventCard" type="button" aria-label="次回イベントをカレンダーで開く"><div class="dashboard-icon next-event">📅</div><div class="dashboard-label">次回イベント</div><div class="dashboard-value dashboard-next-event-content" id="nextEventContent">--</div></button>
+  </div>
+</section>
+
+    <section class="announcement-card announcement-card-compact" id="announcementCard" role="button" tabindex="0" aria-label="お知らせを開く">
+      <span class="announcement-card-main">
+        <span class="section-label" id="announcementHeading">📢 お知らせ</span>
+        <span class="announcement-card-status" id="announcementList">0件　✓ 未読なし</span>
+      </span>
+      <span class="announcement-card-chevron" aria-hidden="true">›</span>
+    </section>
+
+    <section class="next-card next-card-link" id="nextPlanCard" role="button" tabindex="0" aria-label="次回参加予定をカレンダーで開く"><div class="section-label">✨ あなたの次回参加予定</div><div id="nextPlanContent" class="next-plan-empty">参加予定はまだありません。</div></section>
+
+    <section class="gym-quest-card gym-quest-compact" id="gymQuestCard" role="button" tabindex="0" aria-live="polite" aria-label="フィットネスのカレンダーを開く">
+      <div class="gym-quest-heading" id="gymQuestHeading">🎮 GYM QUEST</div>
+      <div class="gym-quest-content" id="gymQuestContent">次のフィットネス、誰が最初に動く？</div>
+      <button class="gym-quest-action" id="gymQuestActionButton" type="button">フィットネス行きたい！ ＞</button>
+    </section>
+
+    <button class="fitness-point-card" id="fitnessPointCard" type="button" aria-label="FITNESS POINTランキングを開く">
+      <span class="fitness-point-card-main">
+        <span class="fitness-point-card-title">🏆 FITNESS POINT</span>
+        <span class="fitness-point-card-value">今季 <strong id="fitnessPointTopTotal">--pt</strong>　現在 <strong id="fitnessPointTopRank">--位</strong></span>
+      </span>
+      <span class="fitness-point-card-chevron">›</span>
+    </button>
+
+    <button class="season-activity-card hidden" id="seasonActivityCard" type="button" aria-live="polite" aria-label="シーズン活動記録の詳細を開く">
+      <div class="season-activity-heading">
+        <div class="section-label">📈 シーズン活動記録（今季）</div>
+        <div class="season-activity-heading-right"><span class="season-activity-admin-badge hidden" id="seasonActivityAdminBadge">管理者確認中</span><span class="season-activity-chevron">›</span></div>
+      </div>
+      <div class="season-activity-period" id="seasonActivityPeriod">シーズンを確認中...</div>
+      <div class="season-activity-count-grid">
+        <div class="season-activity-count"><span>🏃 ラン＆ウォーク</span><strong id="seasonActivityRunCount">--回</strong></div>
+        <div class="season-activity-count season-activity-count-gym"><span>🏋️ フィットネス</span><strong id="seasonActivityGymCount">--回</strong></div>
+      </div>
+    </button>
+
+    <button class="my-activity-card hidden" id="myActivityCard" type="button" aria-label="MY ACTIVITYを開く">
+      <span class="my-activity-card-main">
+        <span class="my-activity-card-heading"><span class="section-label">📅 MY ACTIVITY</span><span class="season-activity-admin-badge hidden" id="myActivityAdminBadge">管理者確認中</span></span>
+        <span class="my-activity-card-copy">自分の活動をカレンダーで振り返る</span>
+      </span>
+      <span class="my-activity-card-chevron">›</span>
+    </button>
+
+    <button class="kyro-mini-card" id="kyroMiniCard" type="button" aria-label="SRC-KYRO情報を開く">
+      <span class="kyro-mini-content">
+        <span class="kyro-mini-heading">
+          <span class="kyro-mini-title">SRC-KYRO-Club</span>
+          <span class="kyro-mini-updated" id="kyroMiniUpdated">🕒 ----/--/--</span>
+        </span>
+        <span class="kyro-mini-status" id="kyroMiniStatus">
+          <span id="kyroMiniJapanRank">🏆 全国順位を確認中...</span>
+          <span id="kyroMiniArea">🗺 領土を確認中...</span>
+        </span>
+      </span>
+      <span class="kyro-mini-chevron">›</span>
+    </button>
+
+
+    <button class="message-board-card" id="messageBoardCard" type="button" aria-label="みんなの伝言板を開く">
+      <span class="message-board-card-main">
+        <span class="section-label">💬 みんなの伝言板</span>
+        <span id="messageBoardPreview" class="message-board-empty">伝言はまだありません。</span>
+      </span>
+      <span class="message-board-chevron">›</span>
+    </button>
+
+    <button class="recommendation-mini-card" id="recommendationMiniCard" type="button" aria-label="みんなのおすすめを開く">
+      <span class="recommendation-mini-main">
+        <span class="recommendation-mini-title" id="recommendationMiniTitle">⭐ みんなのおすすめ（0件）</span>
+        <span class="recommendation-mini-preview" id="recommendationMiniPreview">おすすめはまだありません。</span>
+        <span id="recommendationMoreIndicator" class="recommendation-more-indicator hidden" aria-hidden="true">…</span>
+      </span>
+      <span class="recommendation-mini-chevron">›</span>
+    </button>
+    <section class="reminder-card hidden" id="reminderCard" aria-live="polite">
+      <div class="section-label">🔔 リマインダー</div>
+      <div id="reminderContent" class="reminder-content"></div>
+    </section>
+    <section class="event-switch-card"><div class="event-tabs"><button class="event-tab active" id="runTab" type="button">🏃 ラン＆ウォーク</button><button class="event-tab" id="gymTab" type="button">🏋️ フィットネス</button></div></section>
+    <section class="event-info-card"><h1 id="eventTitle">ラン＆ウォーク</h1><p class="event-summary" id="eventSummary">イベント管理で登録された開催日を表示します。</p><div class="event-main-info"><div><span id="eventPlace">📍 落合公園</span></div><div>🕖 <span id="eventTime">19:00〜</span></div></div><div class="rule-strip"><div class="rule-title" id="ruleTitle">開催状態</div><div class="rule-value" id="ruleValue">管理者が設定</div></div></section>
+    <section class="calendar-card"><div class="calendar-header"><button class="month-button" id="prevMonthButton" type="button">‹</button><button class="calendar-title-button" id="calendarTitle" type="button" aria-label="表示する年月を選択">----</button><button class="month-button" id="nextMonthButton" type="button">›</button></div><button class="sns-calendar-mode-button hidden" id="snsCalendarModeButton" type="button">📷 SNS掲載モード OFF</button><div class="weekday-row"><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span><span>日</span></div><div class="calendar-grid" id="calendarGrid"></div><div class="calendar-legend" id="calendarLegend"></div></section>
+  </main>
+
+  <main class="main-content detail-view hidden" id="detailView">
+    <section class="detail-card"><button class="back-button" id="backButton" type="button">← カレンダーへ戻る</button><div class="detail-date" id="detailDate">----</div><div class="detail-event" id="detailEvent">----</div><div class="detail-time" id="detailTime">----</div><div class="detail-place" id="detailPlace">----</div><div class="progress-box" id="progressBox"><div class="progress-text" id="progressText">----</div><div class="progress-bar" id="progressBar"><div class="progress-fill" id="progressFill"></div></div></div><div class="event-message hidden" id="eventMessage"></div><div class="participants-box"><h2 id="participantTitle">参加者（0名）</h2><ul class="participant-list" id="participantList"></ul></div><div class="action-box"><p class="my-status" id="myStatus">まだ参加していません。</p><button class="primary-button" id="joinButton" type="button">参加する</button><button class="secondary-button hidden" id="cancelButton" type="button">参加取消</button><button class="fitness-point-record-button hidden" id="fitnessPointRecordButton" type="button">🏆 今日のPOINTを記録 ＞</button></div></section>
+  </main>
+  <footer class="app-footer">
+  <div class="footer-product-name">SRC Portal DEV</div>
+  <button class="version-admin-trigger" id="versionAdminTrigger" type="button">Version 2.0.0a</button>
+  <div class="official-release-label">Development Build</div>
+  <div class="release-date">2026.07.31</div>
+  <div class="build-info" id="buildInfo">Build 2026/12/28 2.0.0a JST</div>
+  <div class="credit">Admin mode / Firebase connected</div>
+</footer>
+</div>
+
+<div class="modal-overlay hidden" id="fitnessPointModal">
+  <div class="modal-card fitness-point-modal-card">
+    <div class="modal-header">
+      <h2>🏆 FITNESS POINT</h2>
+      <button class="modal-header-close-button" id="closeFitnessPointModalButton" type="button" aria-label="閉じる"></button>
+    </div>
+    <div class="fitness-point-season" id="fitnessPointSeasonLabel">シーズンを確認中...</div>
+    <div class="fitness-point-admin-test hidden" id="fitnessPointAdminTestBox">
+      <span>🧪 管理者 集計テスト</span>
+      <button id="fitnessPointIncludeTestButton" type="button" aria-pressed="false">テスト記録を含める</button>
+    </div>
+    <div class="fitness-point-tabs" role="tablist">
+      <button class="fitness-point-tab active" id="fitnessPointRankingTab" type="button">ランキング</button>
+      <button class="fitness-point-tab" id="fitnessPointMyTab" type="button">自分の記録</button>
+    </div>
+    <section id="fitnessPointRankingPanel" class="fitness-point-panel">
+      <div class="fitness-point-ranking-list" id="fitnessPointRankingList">
+        <div class="fitness-point-placeholder">
+          <strong>シーズンランキング</strong>
+          <p>ランキングを集計中...</p>
+        </div>
+      </div>
+      <p class="fitness-point-note">同POINTは同順位。管理者テスト記録は集計対象外です。</p>
+    </section>
+    <section id="fitnessPointMyPanel" class="fitness-point-panel hidden">
+      <div class="fitness-point-summary-grid">
+        <div><span>今季POINT</span><strong id="fitnessPointMyTotal">-- pt</strong></div>
+        <div><span>フィットネス</span><strong id="fitnessPointMyVisits">-- 回</strong></div>
+        <div><span>QUEST達成</span><strong id="fitnessPointMyQuestCount">-- 回</strong></div>
+        <div><span>平均</span><strong id="fitnessPointMyAverage">-- pt</strong></div>
+      </div>
+
+      <div class="fitness-point-activity-card">
+        <h3>🏃 今季の活動</h3>
+        <div class="fitness-point-activity-list">
+          <div><span>🚪 来館</span><strong id="fitnessPointActivityVisits">-- 回</strong></div>
+          <div><span>❤️ 有酸素運動</span><strong id="fitnessPointActivityCardio">-- 回</strong></div>
+          <div><span>🧘 柔軟運動</span><strong id="fitnessPointActivityStretch">-- 回</strong></div>
+          <div><span>🏋️ マシン</span><strong id="fitnessPointActivityMachines">-- 台</strong></div>
+          <div><span>🎯 QUEST達成</span><strong id="fitnessPointActivityQuest">-- 回</strong></div>
+        </div>
+      </div>
+
+      <div class="fitness-point-history-heading">📅 活動履歴</div>
+      <div class="fitness-point-history-list" id="fitnessPointHistoryList">
+        <div class="fitness-point-placeholder fitness-point-history">
+          <strong>参加履歴・POINT推移</strong>
+          <p>記録を集計中...</p>
+        </div>
+      </div>
+    </section>
+    <div class="fitness-point-rule-mini">
+      <strong>POINTルール</strong>
+      <span>来館 +1 / 有酸素10分 +1 / 柔軟 +1 / マシン最大 +3 / BONUS QUEST +1〜2</span>
+      <span>1回 最大8pt</span>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="myActivityModal">
+  <div class="modal-card my-activity-modal-card">
+    <div class="modal-header">
+      <h2>📅 MY ACTIVITY</h2>
+      <button class="modal-header-close-button" id="closeMyActivityModalButton" type="button" aria-label="閉じる"></button>
+    </div>
+    <p class="my-activity-lead">自分の活動を振り返るカレンダー</p>
+    <div class="my-activity-nav">
+      <button id="myActivityPrevMonth" type="button" aria-label="前の月">‹ 前</button>
+      <strong id="myActivityMonthLabel">----</strong>
+      <button id="myActivityNextMonth" type="button" aria-label="次の月">次 ›</button>
+    </div>
+    <div class="my-activity-weekdays"><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span><span>日</span></div>
+    <div class="my-activity-grid" id="myActivityGrid"></div>
+    <section class="my-activity-summary">
+      <h3>今月のMY ACTIVITY</h3>
+      <div class="my-activity-days">活動した日 <strong id="myActivityActiveDays">0日</strong></div>
+      <div class="my-activity-summary-row"><span>🏃<i class="my-activity-src-dot" aria-hidden="true"></i> SRC ラン＆ウォーク</span><strong id="myActivityRunCount">0回</strong></div>
+      <div class="my-activity-summary-row"><span>🏋️<i class="my-activity-src-dot" aria-hidden="true"></i> SRC フィットネス</span><strong id="myActivityGymCount">0回</strong></div>
+      <div class="my-activity-summary-divider"></div>
+      <div class="my-activity-summary-row"><span>🏃 個人 ラン</span><strong id="myActivityPersonalRunCount">0回</strong></div>
+      <div class="my-activity-summary-row"><span>🚶 個人 ウォーク</span><strong id="myActivityPersonalWalkCount">0回</strong></div>
+      <div class="my-activity-summary-row"><span>🏋️ 個人 フィットネス</span><strong id="myActivityPersonalFitnessCount">0回</strong></div>
+      <div class="my-activity-summary-row"><span>✨ 個人 その他</span><strong id="myActivityPersonalOtherCount">0回</strong></div>
+    </section>
+    <div class="my-activity-src-legend"><i class="my-activity-src-dot" aria-hidden="true"></i>＝SRC活動</div>
+    <p class="my-activity-note">日付をタップすると個人活動を記録・変更できます。未来の日付には登録できません。</p>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="myActivityStampModal">
+  <div class="modal-card my-activity-stamp-modal-card">
+    <div class="modal-header">
+      <h2 id="myActivityStampTitle">MY ACTIVITY</h2>
+      <button class="modal-header-close-button" id="closeMyActivityStampModalButton" type="button" aria-label="閉じる"></button>
+    </div>
+    <div class="my-activity-stamp-src hidden" id="myActivityStampSrc"></div>
+    <p class="my-activity-stamp-lead">今日の活動をスタンプ</p>
+    <div class="my-activity-stamp-options" id="myActivityStampOptions">
+      <button type="button" class="my-activity-stamp-option" data-activity="run"><span class="my-activity-stamp-option-icon">🏃</span><span>ラン</span></button>
+      <button type="button" class="my-activity-stamp-option" data-activity="walk"><span class="my-activity-stamp-option-icon">🚶</span><span>ウォーク</span></button>
+      <button type="button" class="my-activity-stamp-option" data-activity="fitness"><span class="my-activity-stamp-option-icon">🏋️</span><span>フィットネス</span></button>
+      <button type="button" class="my-activity-stamp-option" data-activity="other"><span class="my-activity-stamp-option-icon">✨</span><span>その他</span></button>
+    </div>
+    <p class="my-activity-other-note">※「その他」はラン・ウォーク・フィットネス以外の運動です</p>
+    <button class="primary-button" id="saveMyActivityStampButton" type="button">保存する</button>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="seasonActivityModal">
+  <div class="modal-card season-activity-modal-card">
+    <div class="modal-header">
+      <h2>📈 シーズン活動記録</h2>
+      <button class="modal-header-close-button" id="closeSeasonActivityModalButton" type="button" aria-label="閉じる"></button>
+    </div>
+    <div class="season-detail-period" id="seasonDetailPeriod">--</div>
+    <div class="season-detail-user">👤 <strong id="seasonDetailUserName">--</strong></div>
+    <div class="season-detail-navigation">
+      <button id="seasonDetailPreviousButton" type="button">‹ 前</button>
+      <strong id="seasonDetailNavigationLabel">--</strong>
+      <button id="seasonDetailNextButton" type="button">次 ›</button>
+    </div>
+    <div class="season-detail-list">
+      <section class="season-detail-type season-detail-run">
+        <h3>🏃 ラン＆ウォーク</h3>
+        <div class="season-detail-comparison">
+          <div><span class="season-detail-label">今季</span><strong id="seasonDetailRunCurrent">--回</strong></div>
+          <div><span class="season-detail-label">前期</span><strong id="seasonDetailRunPrevious">--回</strong></div>
+          <div class="season-detail-difference" id="seasonDetailRunDifference">--</div>
+        </div>
+        <p class="season-detail-message" id="seasonDetailRunMessage"></p>
+      </section>
+      <section class="season-detail-type season-detail-gym">
+        <h3>🏋️ フィットネス</h3>
+        <div class="season-detail-comparison">
+          <div><span class="season-detail-label">今季</span><strong id="seasonDetailGymCurrent">--回</strong></div>
+          <div><span class="season-detail-label">前期</span><strong id="seasonDetailGymPrevious">--回</strong></div>
+          <div class="season-detail-difference" id="seasonDetailGymDifference">--</div>
+        </div>
+        <p class="season-detail-message" id="seasonDetailGymMessage"></p>
+      </section>
+    </div>
+    <div class="season-detail-team">
+      <span>👥 参加したメンバー <strong id="seasonDetailTeamMembers">--人</strong></span>
+      <span>平均参加回数 <strong id="seasonDetailTeamAverage">--回</strong></span>
+    </div>
+    <div class="season-detail-rules">
+      <strong>💡 集計ルール</strong>
+      <p>ラン：ラン＆ウォーク・大会・駅伝の参加実績</p>
+      <p>フィットネス：実際に参加した日の実績</p>
+      <p>シーズン：上期（4～9月）／下期（10～3月）</p>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal-overlay hidden" id="kyroDistanceListModal">
+  <div class="modal-card kyro-distance-list-modal-card">
+    <div class="dialog-header">
+      <h2>🏃 KYRO累積走行距離</h2>
+      <button class="modal-header-close-button" id="closeKyroDistanceListButton" type="button" aria-label="閉じる"></button>
+    </div>
+    <p class="kyro-distance-list-note">累積走行距離の多い順です。<br>KYRO参加者の最新取込データを表示します。</p>
+    <p class="kyro-distance-list-updated">🕒 最終更新：<strong id="kyroDistanceUpdated">----</strong></p>
+    <div class="kyro-distance-list" id="kyroDistanceList"></div>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="setupModal">
+  <div class="modal-card user-change-fixed-modal-card">
+    <div class="dialog-header">
+      <h2 id="setupModalTitle" class="setup-admin-unlock-target">👤 ユーザー変更</h2>
+      <button class="modal-header-close-button" id="closeSetupModalButton" type="button" aria-label="閉じる"></button>
+    </div>
+    <p class="setup-text" id="setupModalText">自分の名前を選んでください。</p>
+    <div class="name-button-grid" id="nameButtonGrid"></div>
+  </div>
+</div>
+<div class="modal-overlay hidden" id="announcementPublicModal">
+  <div class="modal-card announcement-public-modal-card">
+    <div class="dialog-header">
+      <h2 id="announcementPublicModalTitle">📢 お知らせ</h2>
+      <button class="modal-header-close-button" id="closeAnnouncementPublicButton" type="button" aria-label="閉じる"></button>
+    </div>
+    <p class="announcement-public-note">管理者からのお知らせを新しい順に表示します。</p>
+    <div class="announcement-public-list" id="announcementPublicList"></div>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="messageBoardModal">
+  <div class="modal-card message-board-modal-card">
+    <div class="dialog-header">
+      <h2>💬 みんなの伝言板</h2>
+      <button class="modal-header-close-button" id="closeMessageBoardButton" type="button" aria-label="閉じる"></button>
+    </div>
+    <div class="message-board-post-box">
+      <label class="admin-form-label" for="messageBoardTextInput">伝言</label>
+      <textarea id="messageBoardTextInput" class="admin-input admin-textarea" maxlength="200" placeholder="例：日曜朝7時から小牧山を走ります。参加できる方どうぞ！"></textarea>
+      <div class="message-board-form-row">
+        <label for="messageBoardExpirySelect">掲載期間</label>
+        <select id="messageBoardExpirySelect" class="admin-input">
+          <option value="3">3日間</option>
+          <option value="7" selected>7日間</option>
+          <option value="14">14日間</option>
+        </select>
+      </div>
+      <p class="form-error hidden" id="messageBoardError">現在のユーザーと伝言を確認してください。</p>
+      <button class="primary-button" id="postMessageBoardButton" type="button">伝言を投稿</button>
+      <p class="settings-note">テキストのみ・200文字まで。期限を過ぎた伝言は自動的に非表示になります。</p>
+    </div>
+    <div id="messageBoardList" class="message-board-list"></div>
+  </div>
+</div>
+<div class="modal-overlay hidden" id="helpModal"><div class="modal-card">
+    <div class="dialog-header">
+      <h2>📘 ヘルプ</h2>
+      <button class="modal-header-close-button" id="closeHelpButton" type="button" aria-label="閉じる"></button>
+    </div>
+
+    <div class="help-content">
+      <section class="help-section">
+        <h3>📖 SRC Portalについて</h3>
+        <p>SRCメンバーのラン＆ウォークやフィットネスへの参加予定を共有し、仲間と楽しく運動を続けるためのアプリです。</p>
+      </section>
+
+      <section class="help-section">
+        <h3>📋 使い方</h3>
+        <ol class="help-steps">
+          <li>現在のユーザーを選択します。</li>
+          <li>「ラン＆ウォーク」または「フィットネス」を選択します。</li>
+          <li>参加したい日付をタップします。</li>
+          <li>ラン＆ウォークは「参加する」、フィットネスはQUESTを選択して参加登録します。登録後は必要に応じて「参加取消」を押せます。</li>
+        </ol>
+        <p>参加人数や参加者はリアルタイムで更新されます。ダッシュボードの「次回イベント」をタップすると、該当月のカレンダーへ移動します。</p>
+        <p>今日または明日に参加予定がある場合は、「あなたの次回参加予定」のタイトルと背景色が変わり、予定を目立たせて表示します。参加予定のイベントは名称・日時・場所を表示します。未回答のイベントや、ほかのメンバーが参加登録している翌日のフィットネスがある場合は、別途リマインダーで参加登録を案内します。</p>
+        <h3>📈 シーズン活動記録</h3>
+        <p>上期（4～9月）・下期（10～3月）ごとに、自分のラン＆ウォークとフィットネスの参加回数を確認できます。トップ画面には今期の回数を表示し、カードをタップすると前期との比較やチームの参考値を確認できます。</p>
+        <p>増加した場合は少し強調し、同じ場合は穏やかに表示します。減少した場合は評価せず、回数の事実だけを表示します。ラン＆ウォークとフィットネスの個人順位は表示しません。</p>
+        <p>ラン＆ウォークには通常活動・大会・駅伝を含みます。中止イベントと「行けなくなりました」は集計から除外します。フィットネスは実際に参加登録が残っている日を実績として集計します。</p>
+
+        <h3>📅 MY ACTIVITY（自分の活動カレンダー）</h3>
+        <p>トップ画面の「MY ACTIVITY」をタップすると、自分の活動を月ごとのカレンダーで振り返れます。SRCのラン＆ウォーク・フィットネスへの参加記録は自動で表示されます。</p>
+        <p>個人で行った運動は、日付をタップして「🏃 ラン」「🚶 ウォーク」「🏋️ フィットネス」「✨ その他」から選び、「保存する」で記録できます。同じ日に複数種類の活動を記録できます。未来の日付には登録できません。</p>
+        <p>カレンダーのスタンプで活動内容を確認できます。SRCの活動には小さな青い印が付き、個人の活動と区別できます。月ごとの集計では、SRC活動の参加回数と個人活動の種類別回数を確認できます。複数の活動を行った日も「活動した日」は1日として数えます。</p>
+        <p>MY ACTIVITYは運動の距離・時間・ペース・消費カロリーを入力する機能ではなく、気軽に活動を振り返るための記録です。管理者が公開設定を確認中の場合は、一般メンバーには表示されません。</p>
+
+        <h3>🏋️ フィットネスの参加・GYM QUEST</h3>
+        <p>フィットネストレーニングは定期開催ではありません。行きたいメンバーがカレンダーから参加を表明すると、その日が「次回フィットネス開催候補」として共有されます。基本の開始時刻は19:00です。</p>
+        <p>トップ画面の「GYM QUEST」カードでは、次回フィットネス開催候補、参加人数、補助対象までの人数、自分が選んだQUESTを確認できます。カード本体をタップするとフィットネスのカレンダーへ移動します。</p>
+        <h3>🎮 GYM QUESTの参加方法</h3>
+        <ol class="help-steps">
+          <li>フィットネスのカレンダーで参加したい日を選びます。</li>
+          <li>最初の参加者は「フィットネス行きたい！」、すでに参加希望者がいる場合は「参加する」を押します。</li>
+          <li>「YOUR GYM QUEST」で好きなQUESTを1つ選びます。</li>
+          <li>「このQUESTで参加する」を押すと参加確定です。</li>
+        </ol>
+        <p>QUESTは、普段のトレーニングに小さな遊びを加えるための軽いチャレンジです。トレーニング開始前までは、トップ画面の「あなたのQUEST」にある「QUESTを変更 ＞」から選び直せます。</p>
+        <p>トップ画面には「GYM QUEST Lv.」とXPもコンパクトに表示します。QUESTのクリアによるXP・レベル・称号・バッジなどの詳細な成長ルールは現在検討中です。</p>
+
+        <h3>🏆 FITNESS POINT</h3>
+        <p>FITNESS POINTは、フィットネスで取り組んだ内容を自分で記録し、シーズンごとの活動を振り返るためのポイントです。ポイント登録は本人の自己申告で行います。</p>
+        <p><strong>2026年度上期（4月1日～9月30日）は、景品を設定せず「活動記録」として運用します。</strong> ランキングは競争を目的としたものではなく、みんなで楽しく運動を続けるための参考表示です。</p>
+
+        <h4>POINTのつき方</h4>
+        <ul>
+          <li>フィットネスに参加：+1pt</li>
+          <li>有酸素運動を10分：+1pt</li>
+          <li>柔軟・ストレッチ：+1pt</li>
+          <li>マシン：1台につき+1pt（最大3pt）</li>
+          <li>BONUS QUEST達成：+1～2pt</li>
+        </ul>
+        <p>1回のフィットネスで獲得できるPOINTは最大8ptです。実際に参加登録が残っている日の記録だけがシーズン集計の対象になります。</p>
+
+        <h4>POINTの記録方法</h4>
+        <ol class="help-steps">
+          <li>フィットネスに参加登録します。</li>
+          <li>トレーニング開始後、対象日の画面から「今日のPOINTを記録」を開きます。</li>
+          <li>その日に行った有酸素・柔軟・マシン・QUEST達成を自分で入力します。</li>
+          <li>内容を確認して保存します。保存後も、自分の記録は必要に応じて修正できます。</li>
+        </ol>
+
+        <h4>ランキングと自分の記録</h4>
+        <p>FITNESS POINTカードを開くと、シーズンのランキングと「自分の記録」を確認できます。同じPOINTの場合は同順位です。</p>
+        <p>「自分の記録」では、今季POINT、フィットネス回数、QUEST達成回数、平均POINTに加えて、来館回数、有酸素運動、柔軟運動、マシン累計台数、QUEST達成回数、日ごとの活動履歴を確認できます。</p>
+        <p>シーズンは上期（4～9月）・下期（10～3月）で区切ります。参加を取り消した日のPOINTは集計には含まれません。</p>
+
+        <h3>💰 ジムの料金・補助</h3>
+        <p>ジムは1人から利用できます。3人以上集まった場合は、ジム利用料300円／人をクラブ費から補助します。「開催決定」ではなく、3名以上になった時点で「補助対象」として表示します。</p>
+        <ul>
+          <li>登録カード料：初回のみ200円</li>
+          <li>ロッカー利用料：50円</li>
+          <li>ジム利用料：300円（3人以上でクラブ費補助）</li>
+        </ul>
+        <p>登録カード料とロッカー利用料は補助対象外です。サンフロッグ春日井の場所と休場日は、ジム画面のリンクから確認できます。</p>
+        <h3>📍 場所・休場日のリンク</h3>
+        <p>ラン＆ウォークの「落合公園」と、ジムの「サンフロッグ春日井」をタップすると地図を開きます。ジムの「休場日を確認」から施設カレンダーを確認できます。</p><p>ラン＆ウォークの開催後は、イベント詳細の「🏃 今日の練習」でグループ別の距離・周回・ペースを確認できます。管理者は過去のイベントを含め、1グループ1行で入力・修正できます。</p>
+        <h3>📢 お知らせ</h3>
+        <p>管理者からの正式な連絡です。トップ画面では見出しを確認し、「お知らせ」をタップすると全件の詳細を表示できます。</p>
+        <h3>💬 みんなの伝言板</h3>
+        <p>トップ画面の「みんなの伝言板」カード、または☰メニューの「みんなの伝言板」から開けます。伝言と掲載期間（3日・7日・14日）を選んで投稿してください。自分の投稿は削除でき、管理者はすべての投稿を削除できます。期限切れの投稿は表示されません。</p>
+        <h3>⭐ みんなのおすすめ</h3>
+        <p>トップ画面の「みんなのおすすめ」カード、または☰メニューの「みんなのおすすめ」から開けます。SRCメンバーがおすすめするコース・お店・大会・グッズなどを共有でき、カテゴリで絞り込み、「新着順」と「人気順」を切り替えられます。</p>
+        <p>投稿項目はカテゴリ、タイトル、おすすめコメント、場所（任意）、リンク（任意）です。投稿者名と投稿日は自動表示され、写真は使用しません。自分の投稿は編集・削除でき、管理者はすべての投稿を削除できます。</p>
+        <p>「👍 いいね」は1人1回押すことができ、もう一度押すと取り消せます。誰が押したかは表示せず、合計数だけを表示します。</p>
+        <h3>🗺 SRC-KYRO</h3>
+        <p>トップのSRC-KYRO-Clubカードから、クラブ全体の全国順位・愛知県順位・領土・最新ニュース・次の目標を確認できます。</p>
+        <p>その下には、現在のユーザーがKYRO参加者の場合、2026/05/01からの個人累計として、累積走行距離、前回更新比、前回更新日、現在順位、最終更新日時を表示します。KYRO個人データが未取込の場合は表示されません。</p>
+        <p>上部の「メンバー」または個人記録内の「全員の距離を見る」をタップすると、KYRO参加者全員の累積走行距離一覧と最終更新日時を確認できます。登録メンバー一覧では、KYROメンバーの名前の横に黄色の「KYRO」バッジが表示されます。</p>
+        <h3>🤖 AI連携（管理者）</h3>
+        <p>管理者メニューの「AI連携」から、KYROメンバー一覧のスクリーンショットをこのAIで読み取るための依頼文をコピーできます。AIが返した「KYROネーム,累積走行距離」のデータを貼り付け、内容を確認してからFirestoreへ反映します。</p>
+        <p>取込前に、メンバー管理でKYRO参加をONにし、KYROネームを登録してください。取込時は未登録名、重複、数値不正、今回のデータに含まれないKYROメンバーを確認できます。順位は累積走行距離の多い順にSRC Portalが自動計算し、同じ距離は同順位になります。前回取込から順位が変動した場合は、一覧の順位横に「↑2」「↓1」のように変動幅を表示します。</p>
+        <p>更新頻度は自由です。新しい日付で取り込むと、前回の距離と更新日を保存し、前回更新比を自動計算します。同じ取得日で再取込した場合は、前回データとして扱いません。</p>
+        <h3>🔐 招待コードとユーザー設定</h3>
+        <p>初回登録やユーザーの再設定では、管理者から案内された招待コードを入力してください。登録後は同じ端末で通常利用する限り、毎回の入力は不要です。招待コードは本人以外へ共有しないでください。</p>
+        <h3>👤 自己紹介</h3>
+        <p>登録メンバー一覧で名前をタップすると、そのメンバーの自己紹介を確認できます。自分の自己紹介を開いた場合だけ「自分の自己紹介を編集」ボタンが表示されます。</p>
+        <p><strong>必須項目：</strong>ニックネーム、ひとこと<br><strong>任意項目：</strong>所属、趣味・好きなこと、ランニング歴、ベストタイム、現在の目標</p>
+        <p>ランニングをしていない方は、ランニング歴やベストタイムを空欄のまま登録できます。入力した自己紹介はほかの登録メンバーにも表示されます。</p>
+        <p>自己紹介画面には、本人の今月のラン＆ウォーク回数とジム回数を表示します。KYRO参加者は、個人KYRO情報も確認できます。</p>
+      </section>
+
+      <details class="help-details">
+        <summary>📄 利用規約</summary>
+        <div class="help-document">
+          <p>SRC Portalをご利用いただきありがとうございます。</p>
+          <p>みんなが気持ちよく利用できるよう、以下の内容をご確認ください。</p>
+          <h4>1. 利用できる人</h4>
+          <p>SRCメンバーとして管理者が登録した方が利用できます。</p>
+          <h4>2. 利用について</h4>
+          <ul>
+            <li>参加登録・取消はご本人が行ってください。</li>
+            <li>みんなが気持ちよく利用できるよう、ご協力をお願いします。</li>
+          </ul>
+          <h4>3. やってはいけないこと</h4>
+          <ul>
+            <li>他人になりすまして利用すること</li>
+            <li>他人の参加情報を勝手に変更すること</li>
+            <li>アプリの正常な運営を妨げること</li>
+            <li>その他、管理者が不適切と判断する行為</li>
+          </ul>
+          <h4>4. 利用停止について</h4>
+          <p>次の場合は、管理者の判断で利用を停止（無効化）することがあります。</p>
+          <ul>
+            <li>SRCメンバーでなくなった場合</li>
+            <li>1年以上利用がない場合</li>
+            <li>利用ルールを守っていただけない場合</li>
+            <li>その他、運営上必要と判断した場合</li>
+          </ul>
+          <p>再度利用したい場合は、管理者までお気軽にご連絡ください。</p>
+          <h4>5. アプリについて</h4>
+          <p>本アプリは、必要に応じて機能の追加・変更・停止を行うことがあります。</p>
+          <h4>6. 個人情報について</h4>
+          <p>アプリでは、運営に必要な範囲でメンバー名や参加情報などを管理します。</p>
+          <p>取得した情報は、SRC Portalの運営以外の目的には利用しません。</p>
+          <h4>7. 利用規約の変更</h4>
+          <p>必要に応じて、本利用規約を変更する場合があります。</p>
+          <p class="help-document-date">最終更新：2026年7月21日</p>
+        </div>
+      </details>
+
+      <details class="help-details">
+        <summary>🔒 プライバシーポリシー</summary>
+        <div class="help-document">
+          <p>SRC Portalでは、運営に必要な範囲で次の情報を取り扱います。</p>
+          <ul>
+            <li>メンバー名、管理者設定、招待・登録状況</li>
+            <li>イベントへの参加・取消・当日連絡</li>
+            <li>登録日時、最終利用日時などの運用情報</li>
+          </ul>
+          <p>これらの情報は、参加予定の共有、開催判断、メンバー管理およびアプリ改善のために利用し、法令に基づく場合を除いて目的外で第三者へ提供しません。</p>
+          <p>アプリ利用時には、Firebase Authenticationが匿名の識別番号（UID）を自動発行します。匿名認証のために、氏名やメールアドレスをFirebase Authenticationへ登録するものではありません。</p>
+          <p>端末には、選択したユーザーや招待認証に必要な情報が保存される場合があります。共用端末では利用後の管理に注意してください。</p>
+          <p class="help-document-date">最終更新：2026年8月5日</p>
+        </div>
+      </details>
+
+      <details class="help-details">
+        <summary>📝 リリースノート</summary>
+        <div class="help-document">
+          <h4>Version 1.9.x</h4>
+          <ul>
+            <li>氏名表示を用途別に整理：通常表示はshortName、本人確認を重視する表示はfullName、TOP・ユーザー変更はnameを維持</li>
+            <li>メンバー管理に短縮名（shortName）の登録・更新欄を追加。表示側の氏名切替は未実施</li>
+            <li>管理者のイベント管理に「活動実績CSV」を追加。期間を指定して、開催日・種別・イベント名・参加人数・参加者をPCへ書き出せるようにしました</li>
+            <li>TOPの現在ユーザーカードに「最終更新」と「最新版に更新」を追加し、Portal全体の最新情報をすぐ取得できるようにしました</li>
+            <li>Firebase匿名認証を追加し、認証完了後にFirestoreへ接続する方式へ変更</li>
+            <li>Firebase認証とデータアクセスの安全性を改善</li>
+            <li>自己紹介に今月のラン＆ウォーク回数・ジム回数を表示</li>
+            <li>今日・明日の参加予定を次回参加予定カードへ統合し、タイトルと背景色で強調表示</li>
+            <li>シーズン活動記録のシーズン切替UIを整理</li>
+            <li>起動時に黒背景とSRCロゴを表示し、トップ表示後のカウントアップを調整</li>
+            <li>管理者向け「AI連携」を追加し、KYROスクリーンショットから個人データを取り込めるようにしました</li>
+            <li>KYRO個人データをSRC-KYRO-Club画面へ集約し、2026/05/01からの累計を表示</li>
+            <li>KYROの累積走行距離・現在順位・前回更新比・前回更新日・最終更新日時を表示</li>
+            <li>上部の「メンバー」または「全員の距離を見る」から、KYRO参加者全員の累積走行距離一覧を確認可能</li>
+            <li>ランイベント詳細に、管理者が過去日を含めて入力できる「今日の練習」を追加</li>
+          </ul>
+          <h4>Version 1.8.x</h4>
+          <ul>
+            <li>上期・下期ごとの「シーズン活動記録」を追加</li>
+            <li>トップ画面に今期の参加回数を表示し、詳細画面で前期比較とチーム参考値を確認可能</li>
+            <li>管理者のみ表示／全員公開の切替に対応</li>
+            <li>ジムの3人条件を開催条件から利用料補助条件へ変更</li>
+            <li>ラン・ジムの集合場所リンクと、ジム休場日カレンダーへのリンクを追加</li>
+            <li>伝言板に掲載期間を表示</li>
+          </ul>
+          <h4>Version 1.7.x</h4>
+          <ul>
+            <li>「みんなのおすすめ」を追加</li>
+            <li>カテゴリ別の投稿・編集・削除、新着順／人気順表示に対応</li>
+            <li>1人1回の「👍 いいね」と取消に対応</li>
+            <li>トップ画面に最新投稿といいね数を表示するミニカードを追加</li>
+            <li>次回参加予定をコンパクトな1行表示にし、タップで対象月のカレンダーへ移動</li>
+          </ul>
+          <h4>Version 1.6.x</h4>
+          <ul>
+            <li>SRC-KYRO-Club情報ページとKYROメンバーバッジを追加</li>
+            <li>管理者がKYRO情報とKYROメンバー設定を更新可能</li>
+          </ul>
+          <h4>Version 1.5.x</h4>
+          <ul>
+            <li>登録メンバーの自己紹介（プロフィール）機能を追加</li>
+            <li>自分のプロフィールを編集し、ほかのメンバーのプロフィールを閲覧可能</li>
+            <li>必須項目と任意項目を分け、ランニングをしないメンバーにも対応</li>
+          </ul>
+          <h4>Version 1.4.x</h4>
+          <ul>
+            <li>翌日の参加予定を知らせるリマインダー機能を追加</li>
+            <li>参加未回答のイベントやジム予定を案内</li>
+          </ul>
+          <h4>Version 1.3.x</h4>
+          <ul>
+            <li>「みんなの伝言板」を追加</li>
+            <li>次回イベントをダッシュボードカードへ集約</li>
+            <li>お知らせを件数表示・スクロール対応に整理</li>
+          </ul>
+          <h4>Version 1.2.x</h4>
+          <ul>
+            <li>登録メンバー一覧に今月・先月の参加回数切替を追加</li>
+            <li>多言語表示の翻訳漏れを再点検・修正</li>
+          </ul>
+          <h4>Version 1.1.x</h4>
+          <ul>
+            <li>端末・ブラウザの言語を自動判定</li>
+            <li>日本語・英語・韓国語・中国語の基本操作固定文言に対応</li>
+          </ul>
+          <h4>Version 1.0.x — Development Build</h4>
+          <ul>
+            <li>正式版として公開</li>
+            <li>Help、利用規約、プライバシーポリシー、リリースノートを整備</li>
+            <li>招待コードによる初回登録に対応</li>
+          </ul>
+          <p class="help-document-date">更新日：2026年9月2日</p>
+        </div>
+      </details>
+
+      <section class="help-section">
+        <h3>ℹ️ バージョン情報</h3>
+        <p><strong>SRC Portal DEV<br>Version 2.0.0a<br>Development Build<br>2026.12.28</strong></p>
+      </section>
+    </div>
+</div></div>
+
+
+<div class="modal-overlay hidden" id="memberOverviewModal">
+  <div class="modal-card member-overview-modal-card">
+    <div class="dialog-header">
+      <h2>👥 SRC Members</h2>
+      <button class="modal-header-close-button" id="closeMemberOverviewButton" type="button"></button>
+    </div>
+    <div class="member-overview-controls">
+      <label for="memberOverviewMonthSelect">参加回数</label>
+      <select id="memberOverviewMonthSelect" aria-label="参加回数の表示月">
+        <option value="0">今月</option>
+        <option value="-1">先月</option>
+      </select>
+    </div>
+    <div class="member-overview-summary" id="memberOverviewSummary">登録メンバーを確認中...</div>
+    <div class="member-overview-legend">
+      <div class="member-legend-row">
+        <span>● 今日参加予定</span>
+        <span>○ 今日参加予定なし</span>
+      </div>
+      <div class="member-legend-row">
+        <span id="memberOverviewTotalLegend">🔥 今月参加合計</span>
+        <span>🏃 ラン</span>
+        <span>🏋️ フィットネス</span>
+      </div>
+      <div class="member-legend-row member-kyro-legend-row">
+        <span class="kyro-badge">KYRO</span><span>＝ SRC-KYRO-Clubメンバー</span>
+      </div>
+    </div>
+    <div class="member-overview-list" id="memberOverviewList"></div>
+    <p class="member-overview-note">閲覧専用です。メンバー情報の編集はできません。</p>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="memberProfileModal">
+  <div class="modal-card member-profile-modal-card">
+    <div class="dialog-header"><h2>👤 自己紹介</h2><button class="modal-header-close-button" id="closeMemberProfileButton" type="button" aria-label="閉じる"></button></div>
+    <div id="memberProfileContent"></div>
+    <button class="primary-button hidden" id="editOwnProfileButton" type="button">自分の自己紹介を編集</button>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="memberProfileEditModal">
+  <div class="modal-card member-profile-edit-modal-card">
+    <div class="dialog-header"><h2>✏️ 自分の自己紹介を編集</h2><button class="modal-header-close-button" id="closeMemberProfileEditButton" type="button" aria-label="閉じる"></button></div>
+    <p class="profile-edit-note">必須項目は2つだけです。ランニングをしていない方は、ランニング関連の項目を空欄のまま保存できます。</p>
+    <label class="admin-form-label" for="profileNicknameInput">ニックネーム（必須）</label>
+    <input id="profileNicknameInput" class="admin-input" type="text" maxlength="30" placeholder="例：ヒロ">
+    <label class="admin-form-label" for="profileIntroductionInput">ひとこと（必須）</label>
+    <textarea id="profileIntroductionInput" class="admin-input admin-textarea" maxlength="100" placeholder="例：みんなで楽しく運動しましょう！"></textarea>
+    <label class="admin-form-label" for="profileDepartmentInput">所属（任意）</label>
+    <input id="profileDepartmentInput" class="admin-input" type="text" maxlength="50" placeholder="例：LIS">
+    <label class="admin-form-label" for="profileHobbiesInput">趣味・好きなこと（任意）</label>
+    <textarea id="profileHobbiesInput" class="admin-input admin-textarea" maxlength="150" placeholder="例：旅行、食べ歩き、ウォーキング"></textarea>
+    <label class="admin-form-label" for="profileRunningHistoryInput">ランニング歴（任意）</label>
+    <input id="profileRunningHistoryInput" class="admin-input" type="text" maxlength="50" placeholder="例：15年">
+    <label class="admin-form-label" for="profileBestTimeInput">ベストタイム（任意）</label>
+    <textarea id="profileBestTimeInput" class="admin-input admin-textarea" maxlength="100" placeholder="例：フル 3時間52分／ハーフ 1時間42分"></textarea>
+    <label class="admin-form-label" for="profileGoalInput">現在の目標（任意）</label>
+    <textarea id="profileGoalInput" class="admin-input admin-textarea" maxlength="100" placeholder="例：健康維持、フルマラソン完走"></textarea>
+    <p class="admin-error hidden" id="profileEditError">ニックネームとひとことを入力してください。</p>
+    <button class="primary-button" id="saveProfileButton" type="button">保存する</button>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="userChangeConfirmModal">
+  <div class="modal-card compact-confirm-card">
+    <h2>現在のユーザーを変更しますか？</h2>
+    <div class="confirm-actions">
+      <button id="cancelUserChangeButton" type="button">キャンセル</button>
+      <button id="confirmUserChangeButton" type="button">変更する</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal-overlay hidden" id="sameDayStatusModal">
+  <div class="modal-card same-day-status-card">
+    <div class="dialog-header">
+      <h2>当日の状況</h2>
+      <button class="modal-header-close-button" id="closeSameDayStatusButton" type="button" aria-label="閉じる"></button>
+    </div>
+    <p class="same-day-status-user" id="sameDayStatusUser"></p>
+    <div class="same-day-status-options">
+      <button type="button" data-same-day-status="late">⏰ 遅れます</button>
+      <button type="button" data-same-day-status="absent">❌ 行けなくなりました</button>
+      <button type="button" data-same-day-status="leaveEarly">🏃 先に帰ります</button>
+      <button type="button" data-same-day-status="">連絡を取り消す</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal-overlay hidden" id="monthJumpModal">
+  <div class="modal-card month-jump-card">
+    <div class="dialog-header">
+      <h2>表示する年月</h2>
+      <button class="modal-header-close-button" id="closeMonthJumpButton" type="button" aria-label="閉じる"></button>
+    </div>
+
+    <div class="month-jump-fields">
+      <label>
+        <span>年</span>
+        <select id="monthJumpYear"></select>
+      </label>
+      <label>
+        <span>月</span>
+        <select id="monthJumpMonth">
+          <option value="0">1月</option><option value="1">2月</option>
+          <option value="2">3月</option><option value="3">4月</option>
+          <option value="4">5月</option><option value="5">6月</option>
+          <option value="6">7月</option><option value="7">8月</option>
+          <option value="8">9月</option><option value="9">10月</option>
+          <option value="10">11月</option><option value="11">12月</option>
+        </select>
+      </label>
+    </div>
+
+    <button class="month-jump-current-button" id="monthJumpCurrentButton" type="button">今月へ戻る</button>
+
+    <div class="month-jump-actions">
+      <button id="cancelMonthJumpButton" type="button">キャンセル</button>
+      <button id="applyMonthJumpButton" type="button">OK</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal-overlay hidden" id="setupAdminUnlockModal">
+  <div class="modal-card compact-confirm-card">
+    <div class="dialog-header">
+      <h2>管理者確認</h2>
+      <button class="modal-header-close-button" id="closeSetupAdminUnlockButton" type="button" aria-label="閉じる"></button>
+    </div>
+    <label class="admin-pin-label" for="setupAdminUnlockPin">管理者PIN</label>
+    <input id="setupAdminUnlockPin" type="password" inputmode="numeric" autocomplete="off">
+    <p class="error-message hidden" id="setupAdminUnlockError">PINが違います。</p>
+    <button id="applySetupAdminUnlockButton" type="button">確認</button>
+  </div>
+</div>
+
+
+<div class="modal-overlay hidden" id="mainMenuModal">
+  <div class="modal-card menu-modal-card">
+    <div class="dialog-header"><h2>☰ メニュー</h2><button class="modal-header-close-button" id="closeMainMenuButton" type="button" aria-label="閉じる"></button></div>
+    <div class="main-menu-list">
+      <button id="helpButton" type="button">❓ ヘルプ</button>
+      <button id="refreshPortalFromMenuButton" type="button">🔄 最新版に更新</button>
+      <button id="openRecommendationsButton" type="button">⭐ みんなのおすすめ</button>
+      <button id="openMessageBoardFromMenuButton" type="button">💬 みんなの伝言板</button>
+      <button class="hidden" id="openAdminFromMainMenuButton" type="button">⚙️ 管理者メニュー</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="recommendationsModal">
+  <div class="modal-card recommendations-modal-card">
+    <div class="dialog-header">
+      <h2>⭐ みんなのおすすめ</h2>
+      <button class="modal-header-close-button" id="closeRecommendationsButton" type="button" aria-label="閉じる"></button>
+    </div>
+    <p class="recommendations-intro">SRCメンバーのおすすめを共有するページです。</p>
+    <div class="recommendations-toolbar">
+      <select id="recommendationCategoryFilter" aria-label="カテゴリで絞り込み">
+        <option value="all">すべてのカテゴリ</option>
+        <option value="course">🏃 コース・運動</option>
+        <option value="cafe">☕ カフェ・グルメ</option>
+        <option value="event">🏆 大会・イベント</option>
+        <option value="goods">👟 グッズ・用品</option>
+        <option value="kyro">🗺 KYRO</option>
+        <option value="relax">♨ 温泉・リラックス</option>
+        <option value="season">🌸 季節</option>
+        <option value="other">💡 その他</option>
+      </select>
+      <div class="recommendation-sort" role="group" aria-label="並び順">
+        <button id="recommendationNewestButton" class="active" type="button">新着順</button>
+        <button id="recommendationPopularButton" type="button">人気順</button>
+      </div>
+    </div>
+    <button class="primary-button recommendation-open-form-button" id="openRecommendationFormButton" type="button">＋ おすすめを投稿</button>
+    <div class="recommendation-form-box hidden" id="recommendationFormBox">
+      <div class="member-add-title" id="recommendationFormTitle">＋ おすすめを投稿</div>
+      <label class="admin-form-label" for="recommendationCategoryInput">カテゴリ（必須）</label>
+      <select id="recommendationCategoryInput" class="admin-input">
+        <option value="course">🏃 コース・運動</option>
+        <option value="cafe">☕ カフェ・グルメ</option>
+        <option value="event">🏆 大会・イベント</option>
+        <option value="goods">👟 グッズ・用品</option>
+        <option value="kyro">🗺 KYRO</option>
+        <option value="relax">♨ 温泉・リラックス</option>
+        <option value="season">🌸 季節</option>
+        <option value="other">💡 その他</option>
+      </select>
+      <label class="admin-form-label" for="recommendationTitleInput">タイトル（必須）</label>
+      <input id="recommendationTitleInput" class="admin-input" type="text" maxlength="60" placeholder="例：小牧山ランニングコース">
+      <label class="admin-form-label" for="recommendationCommentInput">おすすめコメント（必須）</label>
+      <textarea id="recommendationCommentInput" class="admin-input admin-textarea recommendation-comment-input" maxlength="200" placeholder="おすすめのポイントを200文字以内で入力してください"></textarea>
+      <label class="admin-form-label" for="recommendationLocationInput">場所（任意）</label>
+      <input id="recommendationLocationInput" class="admin-input" type="text" maxlength="80" placeholder="例：小牧市堀の内">
+      <label class="admin-form-label" for="recommendationUrlInput">リンク（任意）</label>
+      <input id="recommendationUrlInput" class="admin-input" type="url" maxlength="300" inputmode="url" placeholder="地図・大会・商品のURLなど">
+      <p class="admin-error hidden" id="recommendationFormError">現在のユーザー、タイトル、コメントを確認してください。</p>
+      <button class="primary-button" id="saveRecommendationButton" type="button">投稿する</button>
+      <button class="recommendation-cancel-button" id="cancelRecommendationFormButton" type="button">キャンセル</button>
+      <p class="settings-note">写真なし・1人20件まで。自分の投稿は編集・削除できます。</p>
+    </div>
+    <div class="recommendations-summary" id="recommendationsSummary"></div>
+    <div class="recommendations-list" id="recommendationsList"><div class="recommendations-empty">おすすめはまだありません。</div></div>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="kyroPageModal">
+  <div class="modal-card kyro-page-card">
+    <div class="dialog-header"><h2>🗺 SRC-KYRO-Club</h2><button class="modal-header-close-button" id="closeKyroPageButton" type="button" aria-label="閉じる"></button></div>
+    <p class="kyro-updated" id="kyroUpdatedAt"></p>
+    <div class="kyro-stats-grid">
+      <button class="kyro-stat-card kyro-stat-card-button" id="kyroMemberCountButton" type="button" aria-label="KYRO累積走行距離一覧を表示"><span>👥 メンバー</span><strong id="kyroMemberCount">--</strong></button>
+      <div class="kyro-stat-card"><span>🗺 領土</span><strong id="kyroArea">--</strong></div>
+      <div class="kyro-stat-card"><span>🏆 全国順位</span><strong id="kyroJapanRank">--</strong></div>
+      <div class="kyro-stat-card"><span>🏅 愛知県順位</span><strong id="kyroAichiRank">--</strong></div>
+    </div>
+    <section class="kyro-info-section"><h3>📢 最新ニュース</h3><p id="kyroNews">未登録です。</p></section>
+    <section class="kyro-info-section"><h3>🎯 次の目標</h3><p id="kyroGoal">未登録です。</p></section>
+    <section class="season-detail-kyro hidden" id="seasonDetailKyroSection">
+      <div class="season-detail-kyro-heading"><strong class="season-detail-kyro-user"><span class="season-detail-kyro-person" aria-hidden="true">👤</span><span id="seasonDetailKyroMemberName">--</span><span class="season-detail-kyro-badge">KYRO</span><span id="seasonDetailKyroUserName">--</span></strong><span class="kyro-update-line kyro-personal-update">🕒 個人更新　<span id="seasonDetailKyroUpdated">----</span></span><span class="season-detail-kyro-period">2026/05/01からの累計</span></div>
+      <div class="season-detail-kyro-grid">
+        <div><span>🏃 累積走行距離</span><strong id="seasonDetailKyroDistance">-- km</strong></div>
+        <div><span>📈 前回更新比</span><strong id="seasonDetailKyroDifference">-- km</strong></div>
+        <div><span>📅 前回更新日</span><strong id="seasonDetailKyroPreviousDate">----</strong></div>
+        <button class="season-detail-kyro-rank-card" id="seasonDetailKyroRankCard" type="button" aria-label="KYRO累積走行距離一覧を表示"><span>🏆 現在順位</span><strong id="seasonDetailKyroRank">--位</strong><small>全員の距離を見る ›</small></button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="adminKyroModal">
+  <div class="modal-card admin-fixed-modal-card">
+    <div class="dialog-header"><h2>🗺 SRC-KYRO情報管理</h2><button class="modal-header-close-button" id="closeAdminKyroButton" type="button" aria-label="閉じる"></button></div>
+    <label class="admin-form-label" for="kyroAreaInput">領土（km²）</label><input id="kyroAreaInput" class="admin-input" type="number" min="0" step="0.1" inputmode="decimal" placeholder="例：385.8">
+    <label class="admin-form-label" for="kyroJapanRankInput">全国順位（数字のみ）</label><input id="kyroJapanRankInput" class="admin-input" type="number" min="1" step="1" inputmode="numeric" placeholder="例：6">
+    <label class="admin-form-label" for="kyroAichiRankInput">愛知県順位（数字のみ）</label><input id="kyroAichiRankInput" class="admin-input" type="number" min="1" step="1" inputmode="numeric" placeholder="例：1">
+    <label class="admin-form-label" for="kyroNewsInput">最新ニュース</label><textarea id="kyroNewsInput" class="admin-input admin-textarea" maxlength="150" placeholder="例：全国トップ10に入りました！"></textarea>
+    <label class="admin-form-label" for="kyroGoalInput">次の目標</label><textarea id="kyroGoalInput" class="admin-input admin-textarea" maxlength="150" placeholder="例：全国5位・領土200㎢"></textarea>
+    <button class="primary-button" id="saveKyroInfoButton" type="button">保存する</button>
+    <p class="settings-note">順位・領土の矢印は、保存前の値と比較して自動表示されます。メンバー数はメンバー管理のKYRO設定から自動表示されます。</p>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="adminKyroImportModal">
+  <div class="modal-card admin-fixed-modal-card kyro-import-card">
+    <div class="dialog-header"><h2>🤖 AI連携</h2><button class="modal-header-close-button" id="closeAdminKyroImportButton" type="button" aria-label="閉じる"></button></div>
+    <p class="settings-note">KYRO画像をこのAIで読み取り、返されたデータを貼り付けて確認後にFirestoreへ反映します。</p>
+    <button class="secondary-button ai-prompt-copy-button" id="copyKyroAiPromptButton" type="button">📋 AI依頼文をコピー</button>
+    <p class="settings-note">コピーした依頼文をこのAIへ貼り付け、KYROのスクリーンショットを添付してください。</p>
+    <label class="admin-form-label" for="kyroImportDateInput">取得日</label>
+    <input id="kyroImportDateInput" class="admin-input" type="date">
+    <label class="admin-form-label" for="kyroImportTextInput">取込データ</label>
+    <textarea id="kyroImportTextInput" class="admin-input admin-textarea kyro-import-textarea" spellcheck="false" placeholder="例：
+TEST1,267.88
+TEST2,100.86"></textarea>
+    <p class="settings-note">1行につき「KYROネーム, 累積走行距離km」。カンマまたはタブ区切りに対応します。</p>
+    <div class="kyro-import-actions">
+      <button class="secondary-button" id="previewKyroImportButton" type="button">内容を確認</button>
+      <button class="primary-button" id="applyKyroImportButton" type="button" disabled>Firestoreへ反映</button>
+    </div>
+    <p class="admin-error hidden" id="kyroImportError"></p>
+    <div id="kyroImportSummary" class="kyro-import-summary hidden"></div>
+    <div id="kyroImportPreview" class="kyro-import-preview"></div>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="upperHalfRaffleModal">
+  <div class="modal-card raffle-modal-card">
+    <div class="dialog-header"><h2>🎁 SRCラッキーチャンス！</h2><button class="modal-header-close-button" id="closeUpperHalfRaffleButton" type="button" aria-label="閉じる"></button></div>
+    <div id="upperHalfRaffleContent"></div>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="adminPinModal">
+  <div class="modal-card admin-fixed-modal-card">
+    <div class="dialog-header">
+      <h2>👑 管理者PIN</h2>
+      
+    <button class="modal-header-close-button" id="closeAdminPinButton" type="button" aria-label="閉じる"></button></div>
+    <p class="setup-text">管理者PINを入力してください。</p>
+    <input id="adminPinInput" class="admin-input" type="password" inputmode="numeric" placeholder="PIN">
+    <button class="primary-button" id="adminPinSubmitButton" type="button">管理者モードへ</button>
+    <p class="admin-error hidden" id="adminPinError">PINが違います。</p>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="adminMenuModal">
+  <div class="modal-card admin-fixed-modal-card">
+    <div class="dialog-header">
+      <h2>👑 管理者メニュー</h2>
+      
+    <button class="modal-header-close-button" id="closeAdminMenuButton" type="button" aria-label="閉じる"></button></div>
+    <div class="admin-menu-list">
+      <button class="admin-menu-button" id="adminChangeUserButton" type="button">👤 ユーザー変更</button>
+      <button class="admin-menu-button" id="adminMemberListButton" type="button">👥 メンバー管理</button>
+      <button class="admin-menu-button" id="adminInvitePreviewButton" type="button">📨 招待コード準備</button>
+      <button class="admin-menu-button" id="adminAnnouncementManageButton" type="button">📢 お知らせ管理</button>
+      <button class="admin-menu-button" id="adminEventManageButton" type="button">📅 イベント管理</button>
+      <button class="admin-menu-button" id="adminSystemSettingsButton" type="button">⚙️ システム設定</button>
+      <button class="admin-menu-button" id="adminKyroManageButton" type="button">🗺 SRC-KYRO情報管理</button>
+      <button class="admin-menu-button" id="adminKyroImportButton" type="button">🤖 AI連携</button>
+      <button class="admin-menu-button" id="adminRaffleHistoryButton" type="button">🎁 抽選履歴</button>
+    </div>
+    <p class="setup-text">管理者入口：画面下の Version 表示を2秒長押し。</p>
+  <button class="admin-menu-button" id="grantLegacyGymPointsButton" type="button">🏆 8/6 来館POINT一括付与</button>
+</div>
+</div>
+
+
+<div class="modal-overlay hidden" id="adminMemberModal">
+  <div class="modal-card admin-fixed-modal-card">
+    <div class="dialog-header">
+      <h2>👥 メンバー管理</h2>
+      
+    <button class="modal-header-close-button" id="closeAdminMemberButton" type="button" aria-label="閉じる"></button></div>
+    <div class="member-add-box">
+      <div class="member-add-title">＋ メンバー追加</div>
+      <label class="admin-form-label" for="newMemberShortNameInput">短縮名（shortName）</label>
+      <input id="newMemberShortNameInput" class="admin-input" type="text" placeholder="例：山田(太)">
+      <label class="admin-form-label" for="newMemberFullNameInput">フルネーム（fullName）</label>
+      <input id="newMemberFullNameInput" class="admin-input" type="text" placeholder="例：山田太郎">
+      <label class="admin-check-label">
+        <input id="newMemberAdminCheck" type="checkbox">
+        管理者にする
+      </label>
+      <label class="admin-check-label">
+        <input id="newMemberKyroCheck" type="checkbox">
+        SRC-KYRO-Clubメンバー
+      </label>
+      <div id="newMemberKyroNameRow" class="kyro-name-row hidden">
+        <label class="admin-form-label" for="newMemberKyroNameInput">KYROネーム</label>
+        <input id="newMemberKyroNameInput" class="admin-input" type="text" maxlength="60" placeholder="例：TEST1">
+      </div>
+      <div class="invite-code-create-row">
+        <input id="newMemberInviteCodeInput" class="admin-input invite-code-input" type="text" readonly placeholder="招待コード">
+        <button class="member-small-button" id="generateInviteCodeButton" type="button">自動生成</button>
+      </div>
+      <button class="primary-button" id="addMemberButton" type="button">メンバーを追加して招待準備</button>
+      <p class="admin-error hidden" id="addMemberError">短縮名・フルネーム・招待コードを確認してください。</p>
+    </div>
+
+    <div class="member-admin-list" id="memberAdminList"></div>
+    <p class="setup-text">新規メンバーは招待コード付きで追加されます。招待情報は一覧からコピーできます。</p>
+  </div>
+</div>
+
+
+
+<div class="modal-overlay hidden" id="eventDetailModal">
+  <div class="modal-card">
+    <div class="dialog-header">
+      <h2>📅 イベント詳細</h2>
+      <button class="modal-header-close-button" id="closeEventDetailButton" type="button"></button>
+    </div>
+    <div id="eventDetailContent" class="event-detail-content"></div>
+    <button class="primary-button" id="eventDetailJoinButton" type="button">このイベントを開く</button>
+  </div>
+</div>
+
+
+
+<div class="modal-overlay hidden" id="announcementManageModal">
+  <div class="modal-card admin-fixed-modal-card">
+    <div class="dialog-header">
+      <h2>📢 お知らせ管理</h2>
+      
+    <button class="modal-header-close-button" id="closeAnnouncementManageButton" type="button" aria-label="閉じる"></button></div>
+    <div class="announcement-admin-box">
+      <div class="member-add-title">＋ 新しいお知らせ</div>
+      <label class="admin-form-label">タイトル</label>
+      <input id="announcementTitleInput" class="admin-input" type="text" placeholder="例：ナイトランについて">
+      <label class="admin-form-label">本文</label>
+      <textarea id="announcementBodyInput" class="admin-input admin-textarea" placeholder="例：小雨決行です。"></textarea>
+      <label class="announcement-check-label"><input id="announcementEnabledInput" type="checkbox" checked> 表示する</label>
+      <p class="announcement-auto-date-note">※ 投稿日時は保存時に自動設定されます。</p>
+      <button class="primary-button" id="addAnnouncementButton" type="button">お知らせを追加</button>
+      <p class="admin-error hidden" id="addAnnouncementError">タイトルまたは本文を入力してください。</p>
+    </div>
+    <div class="announcement-admin-list" id="announcementAdminList"></div>
+    <p class="setup-text">有効なお知らせはトップ画面に新しい順で最大3件表示されます。</p>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="eventManageModal">
+  <div class="modal-card admin-fixed-modal-card">
+    <div class="dialog-header">
+      <h2>📅 イベント管理</h2>
+      
+    <button class="modal-header-close-button" id="closeEventManageButton" type="button" aria-label="閉じる"></button></div>
+
+    <div class="event-admin-box">
+      <div class="member-add-title">＋ イベント追加</div>
+
+      <label class="admin-form-label">種別</label>
+      <select id="eventTypeInput" class="admin-input">
+        <option value="run">ラン＆ウォーク</option>
+      </select>
+
+      <label class="admin-form-label">開催日</label>
+      <input id="eventDateInput" class="admin-input" type="date">
+
+      <label class="admin-form-label">タイトル</label>
+      <input id="eventTitleInput" class="admin-input" type="text" placeholder="例：フィットネストレーニング">
+
+      <label class="admin-form-label">開始時刻</label>
+      <input id="eventTimeInput" class="admin-input" type="time" value="19:00">
+
+      <label class="admin-form-label">場所</label>
+      <input id="eventPlaceInput" class="admin-input" type="text" placeholder="例：サンフロッグ春日井">
+
+      <label class="admin-form-label">状態</label>
+      <select id="eventStatusInput" class="admin-input">
+        <option value="scheduled">開催予定</option>
+        <option value="cancelled">中止</option>
+      </select>
+
+      <label class="admin-form-label">メモ</label>
+      <textarea id="eventMemoInput" class="admin-input admin-textarea" placeholder="例：通常どおり開催予定です。"></textarea>
+
+      <button class="primary-button" id="addEventButton" type="button">イベントを追加</button>
+
+      <p class="admin-error hidden" id="addEventError">種別・開催日は必須です。</p>
+    </div>
+
+    <div class="event-admin-box activity-csv-box">
+      <div class="member-add-title">📥 活動実績CSV</div>
+      <p class="setup-text activity-csv-note">開催済みで参加者がいる活動を出力します（中止を除く）。後半の集計には登録メンバー全員を表示し、期間内の参加がない人は0回とします。</p>
+      <div class="activity-csv-period">
+        <label class="admin-form-label">開始日
+          <input id="activityCsvStartDate" class="admin-input" type="date">
+        </label>
+        <label class="admin-form-label">終了日
+          <input id="activityCsvEndDate" class="admin-input" type="date">
+        </label>
+      </div>
+      <div class="activity-csv-actions">
+        <button class="secondary-button activity-csv-season-button" id="activityCsvSeasonButton" type="button">今シーズン</button>
+        <button class="primary-button activity-csv-export-button" id="activityCsvExportButton" type="button">CSVを書き出す</button>
+      </div>
+      <p class="setup-text">KYROは前期末以前の最新履歴を基準に、最新の取込日までの差分を表示します。期末当日の履歴がない場合は参考値です。2026年度下期は登録済みの9/28を使います。期をまたぐ場合、最新の取込日が終了日を過ぎた場合、基準値がない場合は空欄です。</p>
+      <details>
+        <summary>2026年度下期の基準CSV登録（初回のみ）</summary>
+        <p class="setup-text">2026/09/28の元の活動実績CSVを選択してください。差分には9月末までの走行も含まれるため参考値です。登録済みの基準は上書きしません。</p>
+        <input id="activityBaseFile" type="file" accept=".csv,text/csv" aria-label="9月28日の基準CSV" style="max-width:100%">
+        <p id="activityBaseStatus" role="status" class="setup-text"></p>
+      </details>
+      <p class="admin-error hidden" id="activityCsvError">期間を確認してください。</p>
+    </div>
+
+    <div class="event-section-title">📅 今後のイベント</div>
+    <div class="event-admin-list" id="eventAdminList"></div>
+    <details class="past-events-details" id="pastEventsDetails">
+      <summary>▶ 終了したイベント（<span id="pastEventCount">0</span>件）</summary>
+      <div class="event-admin-list" id="pastEventAdminList"></div>
+    </details>
+    <p class="setup-text">ラン＆ウォークはeventsで管理します。ジムは日付を自由に選んで参加登録し、3名以上で利用料300円／人が補助対象になります。</p>
+  </div>
+</div>
+
+
+
+<div class="modal-overlay hidden" id="fitnessPointRecordModal"><div class="modal-card fitness-point-record-modal-card">
+<div class="modal-header"><h2>🏁 TODAY'S FITNESS RESULT</h2><button class="modal-header-close-button" id="closeFitnessPointRecordModalButton" type="button" aria-label="閉じる"></button></div>
+<div class="fitness-point-record-date" id="fitnessPointRecordDate">--</div>
+    <div class="fitness-point-test-notice hidden" id="fitnessPointTestNotice">🧪 管理者テストモード｜この記録はシーズン集計には含めません</div><p class="fitness-point-record-lead">今日やったことをチェック！ POINTは自動計算されます。</p>
+<label class="fitness-point-check-row"><input type="checkbox" checked disabled><span>🏋️ フィットネスに来た</span><strong>+1pt</strong></label>
+<label class="fitness-point-check-row"><input id="fitnessPointCardio" type="checkbox"><span>🏃 有酸素運動10分</span><strong>+1pt</strong></label>
+<label class="fitness-point-check-row"><input id="fitnessPointStretch" type="checkbox"><span>🧘 柔軟・ストレッチ</span><strong>+1pt</strong></label>
+<div class="fitness-point-machine-box"><div><strong>💪 マシン</strong><span>最大3pt</span></div><div class="fitness-point-machine-options"><label><input type="radio" name="fitnessPointMachines" value="0" checked>0台</label><label><input type="radio" name="fitnessPointMachines" value="1">1台</label><label><input type="radio" name="fitnessPointMachines" value="2">2台</label><label><input type="radio" name="fitnessPointMachines" value="3">3台以上</label></div></div>
+<label class="fitness-point-check-row fitness-point-quest-row" id="fitnessPointQuestRow"><input id="fitnessPointQuestClear" type="checkbox"><span><small>BONUS QUEST</small><b id="fitnessPointQuestName">--</b></span><strong>+1pt</strong></label>
+<div class="fitness-point-total"><span>本日の獲得POINT</span><strong id="fitnessPointTodayTotal">1 pt</strong></div><button class="primary-button" id="saveFitnessPointButton" type="button">この内容で記録する</button>
+<p class="settings-note">現行QUESTでは1回最大7pt。同じ日の再保存は上書きします。</p></div></div><div class="modal-overlay hidden" id="gymQuestModal">
+  <div class="modal-card gym-quest-modal-card">
+    <div class="dialog-header">
+      <h2>🎮 GYM QUEST</h2>
+      <button class="modal-header-close-button" id="closeGymQuestModalButton" type="button" aria-label="閉じる"></button>
+    </div>
+    <p class="gym-quest-modal-lead" id="gymQuestModalLead">今回のQUESTを1つ選ぼう！</p>
+    <div class="gym-quest-option-list" id="gymQuestOptionList"></div>
+    <button class="primary-button" id="confirmGymQuestButton" type="button" disabled>このQUESTで参加する</button>
+    <p class="settings-note">QUESTはトレーニングの一部として楽しむ軽いチャレンジです。参加後もトレーニング開始前までは変更できます。</p>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="systemSettingsModal">
+  <div class="modal-card admin-fixed-modal-card">
+    <div class="dialog-header">
+      <h2>⚙️ システム設定</h2>
+      
+    <button class="modal-header-close-button" id="closeSystemSettingsButton" type="button" aria-label="閉じる"></button></div>
+    <div class="settings-section">
+      <h3>🏃 ラン＆ウォーク</h3>
+      <label class="admin-form-label">開始時刻</label>
+      <input id="settingsRunTime" class="admin-input" type="time" value="19:00">
+      <label class="admin-form-label">開催場所</label>
+      <input id="settingsRunPlace" class="admin-input" type="text" value="落合公園">
+      <label class="admin-form-label">ラン集合場所URL</label>
+      <input id="settingsRunMapUrl" class="admin-input" type="url" value="https://www.google.com/maps?q=35.2705363,136.9915385" placeholder="https://...">
+      <p class="settings-note">参加締切はありません。集合場所URLは場所変更時に更新できます。</p>
+    </div>
+    <div class="settings-section">
+      <h3>🏋️ フィットネス</h3>
+      <label class="admin-form-label">開始時刻</label>
+      <input id="settingsGymTime" class="admin-input" type="time" value="19:00">
+      <label class="admin-form-label">開催場所</label>
+      <input id="settingsGymPlace" class="admin-input" type="text" value="サンフロッグ春日井">
+      <label class="admin-form-label">補助対象人数</label>
+      <input id="settingsGymMinParticipants" class="admin-input" type="number" min="1" max="99" value="3">
+      <label class="admin-form-label">ジム集合場所URL</label>
+      <input id="settingsGymMapUrl" class="admin-input" type="url" value="https://maps.app.goo.gl/1eCRggPsgc3Z2HMKA" placeholder="https://...">
+      <label class="admin-form-label">休場日カレンダーURL</label>
+      <input id="settingsGymCalendarUrl" class="admin-input" type="url" value="https://www.spofure-kasugai.or.jp/sports/pool/calendar/" placeholder="https://...">
+      <p class="settings-note">3名以上で利用料300円/人を補助します。集合場所・休場日URLは変更時に更新できます。</p>
+    </div>
+    <div class="settings-section">
+      <h3>📈 新機能の公開設定</h3>
+      <label class="admin-form-label" for="settingsSeasonActivityVisibility">シーズン活動記録</label>
+      <select id="settingsSeasonActivityVisibility" class="admin-input">
+        <option value="admin">管理者のみ</option>
+        <option value="public">全員公開</option>
+      </select>
+      <p class="settings-note">初期状態は「管理者のみ」です。管理者は実データによる集計結果を確認できます。</p>
+      <label class="admin-form-label" for="settingsMyActivityVisibility">MY ACTIVITY</label>
+      <select id="settingsMyActivityVisibility" class="admin-input">
+        <option value="admin">管理者のみ</option>
+        <option value="public">全員公開</option>
+      </select>
+      <p class="settings-note">第1段階ではSRC活動への参加実績を自動表示します。個人活動スタンプの保存はまだ行いません。</p>
+      <label class="admin-form-label" for="settingsRaffleVisibility">上期 SRCラッキーチャンス</label>
+      <select id="settingsRaffleVisibility" class="admin-input">
+        <option value="admin">管理者のみ</option>
+        <option value="public">全員公開</option>
+      </select>
+      <div class="raffle-test-settings" id="raffleTestSettings">
+        <label class="admin-check-label"><input id="raffleTestModeCheck" type="checkbox"> 🧪 抽選会テストモード</label>
+        <label class="admin-form-label" for="raffleTestStageSelect">テスト表示</label>
+        <select id="raffleTestStageSelect" class="admin-input"><option value="before">① 抽選前</option><option value="draw">② 抽選開始後</option><option value="published">④ 全員発表</option></select>
+        <label class="admin-form-label" for="raffleTestResultSelect">管理者の結果表示</label>
+        <select id="raffleTestResultSelect" class="admin-input"><option value="lose">ハズレ</option><option value="roller">筋膜ローラー当選</option><option value="earbuds">イヤーカフイヤホン当選</option></select>
+        <button class="member-small-button" id="raffleTestResetButton" type="button">🔄 テストをリセット</button>
+        <p class="settings-note">テスト設定はこの端末内だけに保存され、本番抽選結果には影響しません。</p>
+      </div>
+    </div>
+    <button class="primary-button" id="saveSystemSettingsButton" type="button">設定を保存</button>
+    <p class="admin-error hidden" id="systemSettingsError">入力内容を確認してください。</p>
+  </div>
+</div>
+
+
+<div class="modal-overlay hidden" id="raffleAdminEligibilityModal">
+  <div class="modal-card raffle-admin-modal-card">
+    <div class="dialog-header"><h2>🔐 抽選対象・グループ確認</h2><button class="modal-header-close-button" id="closeRaffleAdminEligibilityButton" type="button" aria-label="閉じる"></button></div>
+    <p class="settings-note" id="raffleAdminEligibilitySummary"></p>
+    <p class="settings-note" id="raffleAdminEligibilityNote">活動実績は、上期のラン＆ウォーク・ジム・その他イベントへの実参加、またはKYRO累計走行距離0km超で判定します。活動実績があるメンバーはグループA・B・対象外を設定できます。DEV管理者は抽選対象外です。一般メンバーにはこの画面は表示されません。</p>
+    <div id="raffleAdminEligibilityList"></div>
+    <button class="primary-button" id="saveRaffleGroupsButton" type="button">グループ設定を保存</button>
+    <div class="raffle-date-box" id="raffleAdminDrawBox">
+      <strong>🎯 正式抽選（管理者のみ）</strong>
+      <p class="settings-note" id="raffleAdminDrawStatus">保存済み結果を確認しています…</p>
+      <button class="primary-button" id="raffleAdminDrawButton" type="button" disabled>🎯 正式抽選を実行</button>
+      <p class="settings-note">一度Firestoreへ保存された抽選結果は、この画面から再抽選できません。</p>
+    </div>
+  </div>
+</div>
+<div class="modal-overlay hidden" id="inviteAuthModal">
+  <div class="modal-card invite-auth-modal-card">
+    <div class="dialog-header">
+      <h2>🔐 招待コード確認</h2>
+      <button class="modal-header-close-button" id="closeInviteAuthButton" type="button" aria-label="閉じる"></button>
+    </div>
+    <p class="setup-text"><strong id="inviteAuthMemberName"></strong> さんの招待コードを入力してください。</p>
+    <label class="admin-form-label" for="inviteAuthCodeInput">招待コード</label>
+    <input id="inviteAuthCodeInput" class="admin-input invite-auth-code-input" type="text" inputmode="text" autocomplete="one-time-code" autocapitalize="characters" placeholder="例：ABCD-1234" maxlength="9" aria-describedby="inviteAuthCodeHelp">
+    <p class="invite-auth-help" id="inviteAuthCodeHelp">8文字入力すると<strong>「-」は自動で入ります。</strong></p>
+    <p class="admin-error hidden" id="inviteAuthError">招待コードが違います。管理者から案内されたコードを確認してください。</p>
+    <button class="primary-button" id="confirmInviteAuthButton" type="button">登録する</button>
+    <p class="settings-note">招待コードは管理者から届いたものを入力してください。登録後は次回から入力不要です。</p>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="invitePreviewModal">
+  <div class="modal-card admin-fixed-modal-card">
+    <div class="dialog-header">
+      <h2>📨 招待コード準備</h2>
+      
+    <button class="modal-header-close-button" id="closeInvitePreviewButton" type="button" aria-label="閉じる"></button></div>
+    <p class="setup-text">メンバー管理で新メンバーを追加すると、招待コードを自動生成できます。</p>
+    <div class="invite-preview-box">
+      ① 名前を入力<br>
+      ② 招待コードを自動生成<br>
+      ③ メンバー追加<br>
+      ④ 「招待情報をコピー」からLINE・メール・SMSで送信
+    </div>
+  </div>
+</div>
+
+<script type="module" src="js/app.js?v=2.0.0a"></script>
+  <div class="app-toast hidden" id="appToast" role="status" aria-live="polite"></div>
+</body>
+</html>
