@@ -5979,9 +5979,6 @@ renderNameButtons();updateUser();renderAll();renderFitnessPointHomeSummary();req
 
   document.addEventListener("DOMContentLoaded", () => {
     applyStaticTranslations();
-    renderAnnouncementsPublic();
-    renderMessageBoard();
-    renderReminder();
     document.querySelectorAll("#homeView,#detailView,#setupModal,#inviteAuthModal,#userChangeConfirmModal,#sameDayStatusModal,#monthJumpModal,#messageBoardModal").forEach(translateDynamicElement);
     const observer = new MutationObserver(records => {
       for (const record of records) {
